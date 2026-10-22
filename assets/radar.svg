@@ -1,5 +1,5 @@
-<svg role="img" aria-label="MOD-04 TELEMETRY ? detection radar and metrics" viewBox="-7.1 0 914.2 190" width="900" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New',Consolas,ui-monospace,monospace">
-  <title>MOD-04 // TELEMETRY ? detection radar</title>
+<svg role="img" aria-label="MOD-04 TELEMETRY — detection radar and metrics" viewBox="-7.1 0 914.2 190" width="900" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New',Consolas,ui-monospace,monospace">
+  <title>MOD-04 // TELEMETRY — detection radar</title>
   <defs>
     <linearGradient id="m4panel" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0d111a"/>
@@ -140,11 +140,11 @@
 
     <text x="270" y="120" fill="#9aa6b8">stars</text>
     <text x="330" y="120" fill="#566072" letter-spacing="2">.......................</text>
-    <text class="m4val" x="566" y="120" fill="#ffbd2e" font-weight="bold" filter="url(#m4soft)" style="animation-delay:-.6s">75</text>
+    <text class="m4val" x="566" y="120" fill="#ffbd2e" font-weight="bold" filter="url(#m4soft)" style="animation-delay:-.6s">85</text>
 
     <text x="270" y="140" fill="#9aa6b8">followers</text>
     <text x="375" y="140" fill="#566072" letter-spacing="2">...................</text>
-    <text class="m4val" x="566" y="140" fill="#e6edf3" font-weight="bold" style="animation-delay:-1.2s">22</text>
+    <text class="m4val" x="566" y="140" fill="#e6edf3" font-weight="bold" style="animation-delay:-1.2s">28</text>
 
     <text x="270" y="160" fill="#9aa6b8">focus</text>
     <text x="330" y="160" fill="#566072" letter-spacing="2">..............</text>

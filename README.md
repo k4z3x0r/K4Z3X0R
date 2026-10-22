@@ -38,7 +38,7 @@
 <!-- ─── STATS ──────────────────────────────────────────────────── -->
 
 <div align="center">
-  <img src="assets/stats.svg" width="100%" alt="MOD-05 · Git Log — stars 75 · repos 6 · followers 22 · top languages: JavaScript, Python, PowerShell"/>
+  <img src="assets/stats.svg" width="100%" alt="MOD-05 · Git Log — stars 85 · repos 6 · followers 28 · top languages: JavaScript, TypeScript, Python"/>
 </div>
 
 <br/>

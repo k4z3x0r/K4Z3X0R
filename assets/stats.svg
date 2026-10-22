@@ -1,4 +1,4 @@
-<svg viewBox="6.1 0 887.8 250" width="900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MOD-05 GIT LOG — stars 75, repos 6, followers 22, following 0; top languages JavaScript 50%, Python 26%, PowerShell 19%, Other 5%" font-family="'Courier New',Consolas,ui-monospace,monospace">
+<svg viewBox="6.1 0 887.8 250" width="900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MOD-05 GIT LOG — stars 85, repos 6, followers 28, following 0; top languages JavaScript 76.8%, TypeScript 9.0%, Python 7.8%, Other 6.4%" font-family="'Courier New',Consolas,ui-monospace,monospace">
   <title>MOD-05 // GIT LOG — profile stats &amp; top languages</title>
   <defs>
     <linearGradient id="m5panel" x1="0" y1="0" x2="0" y2="1">
@@ -133,7 +133,7 @@
     <text x="40" y="140" fill="#9aa6b8">stars</text>
     <line class="m5lead" x1="112" y1="136" x2="384" y2="136" stroke="#283246" stroke-width="1" stroke-dasharray="1 4"/>
     <g class="m5tw"><text x="392" y="140" fill="#ffbd2e" font-size="11" text-anchor="end">★</text></g>
-    <text class="m5val" x="418" y="140" fill="#ffbd2e" font-weight="bold" text-anchor="end" filter="url(#m5bloom)">75</text>
+    <text class="m5val" x="418" y="140" fill="#ffbd2e" font-weight="bold" text-anchor="end" filter="url(#m5bloom)">85</text>
     <!-- repos -->
     <text x="40" y="166" fill="#9aa6b8">repos</text>
     <line class="m5lead" x1="112" y1="162" x2="398" y2="162" stroke="#283246" stroke-width="1" stroke-dasharray="1 4"/>
@@ -141,7 +141,7 @@
     <!-- followers -->
     <text x="40" y="192" fill="#9aa6b8">followers</text>
     <line class="m5lead" x1="150" y1="188" x2="398" y2="188" stroke="#283246" stroke-width="1" stroke-dasharray="1 4"/>
-    <text x="418" y="192" fill="#e6edf3" font-weight="bold" text-anchor="end">22</text>
+    <text x="418" y="192" fill="#e6edf3" font-weight="bold" text-anchor="end">28</text>
     <!-- following -->
     <text x="40" y="218" fill="#9aa6b8">following</text>
     <line class="m5lead" x1="150" y1="214" x2="398" y2="214" stroke="#283246" stroke-width="1" stroke-dasharray="1 4"/>
@@ -160,10 +160,10 @@
   <!-- segments + gloss + sheen (clipped to rounded bar) -->
   <g clip-path="url(#m5bar)">
     <g class="m5segwrap">
-      <rect x="470" y="122" width="191" height="12" fill="#f7df1e"/>
-      <rect x="663" y="122" width="99"  height="12" fill="#3572A5"/>
-      <rect x="764" y="122" width="73"  height="12" fill="#5391fe"/>
-      <rect x="839" y="122" width="19"  height="12" fill="#566072"/>
+      <rect x="470" y="122" width="298" height="12" fill="#f7df1e"/>
+      <rect x="768" y="122" width="35"  height="12" fill="#3178c6"/>
+      <rect x="803" y="122" width="30"  height="12" fill="#3572A5"/>
+      <rect x="833" y="122" width="25"  height="12" fill="#566072"/>
       <rect x="470" y="122" width="388" height="12" fill="url(#m5gloss)"/>
     </g>
     <g class="m5shim"><rect x="470" y="122" width="120" height="12" fill="url(#m5sheen)"/></g>
@@ -174,18 +174,18 @@
     <!-- JavaScript -->
     <circle cx="478" cy="154" r="4" fill="#f7df1e"/>
     <text x="492" y="158" fill="#e6edf3">JavaScript</text>
-    <text x="858" y="158" fill="#9aa6b8" text-anchor="end">50.0%</text>
+    <text x="858" y="158" fill="#9aa6b8" text-anchor="end">76.8%</text>
+    <!-- TypeScript -->
+    <circle cx="478" cy="176" r="4" fill="#3178c6"/>
+    <text x="492" y="180" fill="#e6edf3">TypeScript</text>
+    <text x="858" y="180" fill="#9aa6b8" text-anchor="end">9.0%</text>
     <!-- Python -->
-    <circle cx="478" cy="176" r="4" fill="#3572A5"/>
-    <text x="492" y="180" fill="#e6edf3">Python</text>
-    <text x="858" y="180" fill="#9aa6b8" text-anchor="end">26.0%</text>
-    <!-- PowerShell -->
-    <circle cx="478" cy="198" r="4" fill="#5391fe"/>
-    <text x="492" y="202" fill="#e6edf3">PowerShell</text>
-    <text x="858" y="202" fill="#9aa6b8" text-anchor="end">19.0%</text>
+    <circle cx="478" cy="198" r="4" fill="#3572A5"/>
+    <text x="492" y="202" fill="#e6edf3">Python</text>
+    <text x="858" y="202" fill="#9aa6b8" text-anchor="end">7.8%</text>
     <!-- Other -->
     <circle cx="478" cy="220" r="4" fill="#566072"/>
     <text x="492" y="224" fill="#e6edf3">Other</text>
-    <text x="858" y="224" fill="#9aa6b8" text-anchor="end">5.0%</text>
+    <text x="858" y="224" fill="#9aa6b8" text-anchor="end">6.4%</text>
   </g>
 </svg>
