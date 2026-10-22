@@ -1,0 +1,14 @@
+# ════════════════════════════════════════════════════════════════
+# RFC 9116 Vulnerability Disclosure Policy & Security Contact
+# Identity : NGUYỄN NGỌC ANH TÚ (alias ekaznyra)
+# Scope    : https://github.com/ekaznyra · https://nguyenngocanhtu.software
+# ════════════════════════════════════════════════════════════════
+
+Contact: mailto:anhtunguyen.sec@proton.me
+Expires: 2028-12-31T23:59:59.000Z
+Encryption: https://github.com/ekaznyra.gpg
+Preferred-Languages: en, vi
+Canonical: https://raw.githubusercontent.com/ekaznyra/ekaznyra/main/.well-known/security.txt
+Policy: https://nguyenngocanhtu.software/
+Acknowledgments: https://github.com/ekaznyra
+Hiring: https://linkedin.com/in/ekaznyra
