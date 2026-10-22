@@ -88,9 +88,9 @@
   <!-- prompt -->
   <g font-size="12">
     <text x="30" y="78">
-      <tspan fill="#27c93f">ekaznyra@sec</tspan><tspan fill="#9aa6b8">:</tspan><tspan fill="#22d3ee">~$</tspan><tspan fill="#e6edf3"> ./threat_lab.sh --status=operational </tspan><tspan fill="#ff5cf2">--matrix=hardened</tspan>
+      <tspan fill="#27c93f">ekaznyra@sec</tspan><tspan fill="#9aa6b8">:</tspan><tspan fill="#22d3ee">~$</tspan><tspan fill="#e6edf3"> ./threat_lab.sh </tspan><tspan fill="#ff5cf2">--matrix=hardened</tspan>
     </text>
-    <rect class="m6caret" x="495" y="68" width="7" height="13" fill="#22d3ee"/>
+    <rect class="m6caret" x="376" y="68" width="7" height="13" fill="#22d3ee"/>
   </g>
 
   <!-- 4 Lab Nodes Grid (2x2) -->

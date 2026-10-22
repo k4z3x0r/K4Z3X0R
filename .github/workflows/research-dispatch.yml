@@ -43,10 +43,10 @@ jobs:
           
           # Default verified telemetry feed entries if remote endpoint is offline
           default_entries = [
-              "• <b>[CVE/RESEARCH]</b> Windows Internals & Direct Syscall Evasion (Halo's / Tartarus' Gate)",
-              "• <b>[MEM-FORENSICS]</b> Patchless In-Memory Blinding via VEH & Hardware Breakpoints (DR0-DR3)",
-              "• <b>[LAB-TELEMETRY]</b> Autonomous Zero-Residual Malware Triage Pipeline (FlareVM / Proxmox)",
-              "• <b>[DEFENSE-OPSEC]</b> Synthetic Call Stack Spoofing & Return Address Camouflage"
+              "[DISPATCH 01] CVE/RESEARCH  :: Windows Internals & Direct Syscall Evasion (Halo/Tartarus Gate)",
+              "[DISPATCH 02] MEM-FORENSICS :: Patchless VEH Blinding & Hardware Breakpoints (DR0-DR3)",
+              "[DISPATCH 03] LAB-TELEMETRY :: Autonomous Zero-Residual Malware Triage Pipeline (FlareVM)",
+              "[DISPATCH 04] DEFENSE-OPSEC :: Synthetic Call Stack Spoofing & Return Address Camouflage"
           ]
 
           feed_urls = [
@@ -63,10 +63,9 @@ jobs:
                       if resp.status == 200:
                           tree = ET.fromstring(resp.read())
                           items = tree.findall(".//item") or tree.findall(".//entry")
-                          for item in items[:4]:
+                          for idx, item in enumerate(items[:4], start=1):
                               title = item.findtext("title") or "Untitled Dispatch"
-                              link = item.findtext("link") or url
-                              entries.append(f"• <b>[DISPATCH]</b> <a href=\"{link}\">{title}</a>")
+                              entries.append(f"[DISPATCH 0{idx}] ADVISORY     :: {title}")
                           if entries:
                               break
               except Exception:
@@ -76,7 +75,8 @@ jobs:
               entries = default_entries
 
           now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-          rendered_block = "\n" + "\n".join(entries) + f"\n<br/>\n<sub><i>Last telemetry check: {now_utc} · Autonomous Pipeline</i></sub>\n"
+          dispatches_text = "\n".join(entries)
+          rendered_block = f"\n<pre><code>{dispatches_text}</code></pre>\n<sub><i>Telemetry refreshed automatically via GitHub Actions Pipeline ({now_utc})</i></sub>\n"
 
           new_content = re.sub(pattern, f"\\1{rendered_block}\\3", content, flags=re.DOTALL)
           if new_content != content:

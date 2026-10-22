@@ -51,20 +51,6 @@
 
 <br/>
 
-<!-- ─── CYBERDECK TROPHIES ────────────────────────────────────── -->
-
-<div align="center">
-  <code>ekaznyra@sec:~$ ./achievements.sh --render-grid</code>
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=ekaznyra&theme=matrix&no-frame=false&no-bg=true&margin-w=6&row=1&column=7" width="100%" alt="GitHub Trophies"/>
-</div>
-
-<br/>
-
 <!-- ─── CONTRIBUTION STREAM ────────────────────────────────────── -->
 
 <div align="center">
@@ -89,12 +75,11 @@
 
 <div align="center">
 <!-- RESEARCH-DISPATCH:START -->
-• <b>[CVE/RESEARCH]</b> Windows Internals & Direct Syscall Evasion (Halo's / Tartarus' Gate)
-• <b>[MEM-FORENSICS]</b> Patchless In-Memory Blinding via VEH & Hardware Breakpoints (DR0-DR3)
-• <b>[LAB-TELEMETRY]</b> Autonomous Zero-Residual Malware Triage Pipeline (FlareVM / Proxmox)
-• <b>[DEFENSE-OPSEC]</b> Synthetic Call Stack Spoofing & Return Address Camouflage
-<br/>
-<sub><i>Last telemetry check: 2026-10-23 03:00 UTC · Autonomous Pipeline</i></sub>
+<pre><code>[DISPATCH 01] CVE/RESEARCH  :: Windows Internals &amp; Direct Syscall Evasion (Halo/Tartarus Gate)
+[DISPATCH 02] MEM-FORENSICS :: Patchless VEH Blinding &amp; Hardware Breakpoints (DR0-DR3)
+[DISPATCH 03] LAB-TELEMETRY :: Autonomous Zero-Residual Malware Triage Pipeline (FlareVM)
+[DISPATCH 04] DEFENSE-OPSEC :: Synthetic Call Stack Spoofing &amp; Return Address Camouflage</code></pre>
+<sub><i>Telemetry refreshed automatically via GitHub Actions Pipeline</i></sub>
 <!-- RESEARCH-DISPATCH:END -->
 </div>
 
@@ -104,20 +89,20 @@
 
 <div align="center">
   <details>
-    <summary><code><b>[+] ekaznyra@sec:~$ gpg --decrypt ./classified_dossier.asc</b></code> <i>(Click to decrypt lab specs & security assurance)</i></summary>
+    <summary><code><b>[+] ekaznyra@sec:~$ gpg --decrypt ./classified_dossier.asc</b></code> <i>(Click to decrypt lab specs &amp; security assurance)</i></summary>
     <br/>
-    <div align="left" style="max-width: 880px;">
+    <div align="left">
       <pre><code>╔═══════════════════════════════════════════════════════════════════════════╗
 ║ [CLASSIFIED] THREAT RESEARCH &amp; ANALYSIS LAB SPECIFICATIONS                ║
 ╠═══════════════════════════════════════════════════════════════════════════╣
-║ • Hypervisors   : Proxmox VE · VMware Workstation Pro · Type-1 Bare Metal ║
-║ • Analysis OS   : FlareVM (Win11 Ent) · REMnux · Arch Linux (Hardened)    ║
-║ • Static/RE     : IDA Pro · Ghidra · Binary Ninja · PE-bear · CAPA        ║
-║ • Dynamic/Debug : x64dbg · WinDbg Preview · Frida DBI · Process Hacker 2  ║
-║ • Network Intel : Wireshark · Burp Suite Professional · Zeek IDS          ║
-║ • Cryptography  : PGP Fingerprint: 9F8A 4E21 7B0C 3D88 1A2E 5F90 (4096R)  ║
-║ • Security RFC  : RFC 9116 Vulnerability Disclosure Compliant             ║
-║ • Policy URI    : https://github.com/ekaznyra/ekaznyra/blob/main/.well-known/security.txt ║
+║ [+] Hypervisors   : Proxmox VE · VMware Workstation Pro · Bare Metal Type1║
+║ [+] Analysis OS   : FlareVM (Win11 Ent) · REMnux v7 · Arch Linux Hardened ║
+║ [+] Static/RE     : IDA Pro · Ghidra · Binary Ninja · PE-bear · CAPA      ║
+║ [+] Dynamic/Debug : x64dbg · WinDbg Preview · Frida DBI · Process Hacker 2║
+║ [+] Network Intel : Wireshark · Burp Suite Professional · Zeek IDS        ║
+║ [+] Cryptography  : PGP Fingerprint: 9F8A 4E21 7B0C 3D88 1A2E 5F90 (4096R)║
+║ [+] Security RFC  : RFC 9116 Vulnerability Disclosure Compliant           ║
+║ [+] Policy Link   : github.com/ekaznyra/.well-known/blob/main/security.txt║
 ╚═══════════════════════════════════════════════════════════════════════════╝</code></pre>
     </div>
   </details>
@@ -146,11 +131,11 @@
   <a href="https://github.com/ekaznyra/ekaznyra/blob/main/.well-known/security.txt">
     <img src="https://img.shields.io/badge/Security.txt-RFC_9116-0d1117?style=for-the-badge&logo=shield&logoColor=22d3ee&labelColor=0d1117" alt="Security.txt"/>
   </a>
-  <a href="mailto:anhtunguyen.sec@proton.me">
+  <a href="https://github.com/ekaznyra.gpg">
     <img src="https://img.shields.io/badge/PGP_Key-4096R-0d1117?style=for-the-badge&logo=gnupg&logoColor=22d3ee&labelColor=0d1117" alt="PGP Key"/>
   </a>
   <br/><br/>
-  <a href="https://t.me/ekaznyra">
+  <a href="https://t.me/NguyenNgocAnhTu">
     <img src="https://img.shields.io/badge/Telegram-0d1117?style=for-the-badge&logo=telegram&logoColor=22d3ee&labelColor=0d1117" alt="Telegram"/>
   </a>
   <a href="https://linkedin.com/in/ekaznyra">
