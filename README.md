@@ -75,11 +75,11 @@
 
 <div align="center">
 <!-- RESEARCH-DISPATCH:START -->
-<pre><code>[DISPATCH 01] CVE/RESEARCH  :: Windows Internals &amp; Direct Syscall Evasion (Halo/Tartarus Gate)
-[DISPATCH 02] MEM-FORENSICS :: Patchless VEH Blinding &amp; Hardware Breakpoints (DR0-DR3)
+<pre><code>[DISPATCH 01] CVE/RESEARCH  :: Windows Internals & Direct Syscall Evasion (Halo/Tartarus Gate)
+[DISPATCH 02] MEM-FORENSICS :: Patchless VEH Blinding & Hardware Breakpoints (DR0-DR3)
 [DISPATCH 03] LAB-TELEMETRY :: Autonomous Zero-Residual Malware Triage Pipeline (FlareVM)
-[DISPATCH 04] DEFENSE-OPSEC :: Synthetic Call Stack Spoofing &amp; Return Address Camouflage</code></pre>
-<sub><i>Telemetry refreshed automatically via GitHub Actions Pipeline</i></sub>
+[DISPATCH 04] DEFENSE-OPSEC :: Synthetic Call Stack Spoofing & Return Address Camouflage</code></pre>
+<sub><i>Telemetry refreshed automatically via GitHub Actions Pipeline (2026-10-23 03:42 UTC)</i></sub>
 <!-- RESEARCH-DISPATCH:END -->
 </div>
 
