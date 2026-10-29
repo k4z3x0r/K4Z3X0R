@@ -1,48 +1,48 @@
-<svg viewBox="0 0 900 520" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NGUYỄN NGỌC ANH TÚ (k4z3x0r) — Systems Architecture Blueprint &amp; Security Research Monolith" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI','JetBrains Mono',Roboto,monospace">
+<svg viewBox="0 0 900 550" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NGUYỄN NGỌC ANH TÚ (k4z3x0r) — Sovereign Systems Architecture Blueprint &amp; Aerospace Security Monolith" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI','JetBrains Mono',Roboto,monospace">
   <title>NGUYỄN NGỌC ANH TÚ (k4z3x0r) — Sovereign Systems Architecture Blueprint</title>
   <defs>
-    <!-- Deep Obsidian Void Base -->
-    <linearGradient id="mp-bg" x1="0" y1="0" x2="0" y2="1">
+    <!-- Deep Cosmic Obsidian Void Base -->
+    <linearGradient id="art-deep-bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#080c16"/>
-      <stop offset="50%" stop-color="#05070c"/>
+      <stop offset="45%" stop-color="#05070c"/>
       <stop offset="100%" stop-color="#020306"/>
     </linearGradient>
 
-    <!-- Outer Chamfer Gradient -->
-    <linearGradient id="mp-border" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.4"/>
-      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.15"/>
-      <stop offset="70%" stop-color="#1e293b" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.35"/>
+    <!-- Outer Chamfer Gradient (Frosted Glass Refraction) -->
+    <linearGradient id="art-border" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.5"/>
+      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="65%" stop-color="#1e293b" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.4"/>
     </linearGradient>
 
     <!-- Celestial Refraction Fields -->
-    <radialGradient id="mp-glow-left" cx="20%" cy="20%" r="60%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.12"/>
+    <radialGradient id="art-glow-cyan" cx="18%" cy="18%" r="60%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/>
       <stop offset="60%" stop-color="#0284c7" stop-opacity="0.02"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="mp-glow-right" cx="80%" cy="30%" r="65%">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.11"/>
+    <radialGradient id="art-glow-indigo" cx="82%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.13"/>
       <stop offset="50%" stop-color="#4f46e5" stop-opacity="0.02"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="mp-glow-center" cx="50%" cy="52%" r="40%">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.08"/>
+    <radialGradient id="art-glow-center" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.09"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
 
     <!-- Liquid Titanium Chrome Typography Gradient -->
-    <linearGradient id="mp-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="art-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="25%" stop-color="#f8fafc"/>
+      <stop offset="20%" stop-color="#f8fafc"/>
       <stop offset="50%" stop-color="#94a3b8"/>
-      <stop offset="75%" stop-color="#cbd5e1"/>
+      <stop offset="80%" stop-color="#cbd5e1"/>
       <stop offset="100%" stop-color="#ffffff"/>
     </linearGradient>
 
     <!-- Specular Light Sweep Animation -->
-    <linearGradient id="mp-shimmer" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="art-shimmer" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
       <stop offset="50%" stop-color="#ffffff" stop-opacity="0.9"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
@@ -51,32 +51,38 @@
     </linearGradient>
 
     <!-- Gold Star Liquid Metallic -->
-    <linearGradient id="mp-gold" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="art-gold" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#fef08a"/>
       <stop offset="50%" stop-color="#f59e0b"/>
       <stop offset="100%" stop-color="#d97706"/>
     </linearGradient>
 
     <!-- Glass Module Background -->
-    <linearGradient id="mp-module" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0d1424" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#060912" stop-opacity="0.92"/>
+    <linearGradient id="art-module" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e1628" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#060912" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- Docking Button Glass -->
+    <linearGradient id="dock-btn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111c30" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#070b14" stop-opacity="0.95"/>
     </linearGradient>
 
     <!-- Bus Trace Gradient -->
-    <linearGradient id="mp-bus" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="art-bus" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.4"/>
       <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.6"/>
       <stop offset="100%" stop-color="#818cf8" stop-opacity="0.4"/>
     </linearGradient>
 
     <!-- Fine Architectural Grid Pattern -->
-    <pattern id="mp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="12" cy="12" r="0.7" fill="#38bdf8" fill-opacity="0.09"/>
+    <pattern id="art-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.75" fill="#38bdf8" fill-opacity="0.08"/>
     </pattern>
 
     <!-- Soft Glow Filter -->
-    <filter id="mp-soft" x="-20%" y="-20%" width="140%" height="140%">
+    <filter id="art-soft" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="10" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
@@ -86,10 +92,6 @@
   </defs>
 
   <style>
-    @keyframes pulseOrb {
-      0%, 100% { transform: scale(1); opacity: 0.7; }
-      50% { transform: scale(1.06); opacity: 1; }
-    }
     @keyframes streamData {
       0% { stroke-dashoffset: 60; }
       100% { stroke-dashoffset: 0; }
@@ -99,42 +101,70 @@
       50% { r: 7.5; opacity: 0.2; }
       100% { r: 3.5; opacity: 1; }
     }
-    .data-wire { stroke-dasharray: 6 14; animation: streamData 3s linear infinite; }
-    .beacon-led { animation: beaconPulse 2.6s infinite ease-in-out; }
-    .orbital-ring { transform-origin: 450px 235px; animation: rotateRing 24s linear infinite; }
-    @keyframes rotateRing {
+    @keyframes rotateClockwise {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
     }
+    @keyframes rotateCounter {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes starlight {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.8; }
+    }
+    .data-wire { stroke-dasharray: 6 14; animation: streamData 3s linear infinite; }
+    .beacon-led { animation: beaconPulse 2.6s infinite ease-in-out; }
+    .ring-cw { transform-origin: 450px 225px; animation: rotateClockwise 28s linear infinite; }
+    .ring-ccw { transform-origin: 450px 225px; animation: rotateCounter 18s linear infinite; }
+    .star-a { animation: starlight 3.5s ease-in-out infinite; }
+    .star-b { animation: starlight 4.8s ease-in-out infinite; animation-delay: -2s; }
+    
+    /* Interactive Docking Links Hover */
+    .dock-link { transition: transform 0.2s ease, opacity 0.2s ease; cursor: pointer; }
+    .dock-link:hover { opacity: 0.95; }
+    .dock-link:hover rect { stroke: #38bdf8; stroke-opacity: 0.8; fill: #13223d; }
   </style>
 
-  <!-- ==================== BASE MONOLITH CANVAS ==================== -->
-  <rect x="2" y="2" width="896" height="516" rx="16" fill="url(#mp-bg)"/>
-  <rect x="3" y="3" width="894" height="514" rx="15" fill="url(#mp-grid)"/>
+  <!-- ==================== BASE MONOLITH CHASSIS ==================== -->
+  <rect x="2" y="2" width="896" height="546" rx="16" fill="url(#art-deep-bg)"/>
+  <rect x="3" y="3" width="894" height="544" rx="15" fill="url(#art-grid)"/>
 
   <!-- Ethereal Nebula Refraction Fields -->
-  <ellipse cx="200" cy="140" rx="340" ry="160" fill="url(#mp-glow-left)"/>
-  <ellipse cx="720" cy="180" rx="360" ry="180" fill="url(#mp-glow-right)"/>
-  <circle cx="450" cy="235" r="180" fill="url(#mp-glow-center)"/>
+  <ellipse cx="200" cy="130" rx="340" ry="150" fill="url(#art-glow-cyan)"/>
+  <ellipse cx="720" cy="170" rx="360" ry="170" fill="url(#art-glow-indigo)"/>
+  <circle cx="450" cy="225" r="170" fill="url(#art-glow-center)"/>
 
-  <!-- Outer Chamfer Edge -->
-  <rect x="2" y="2" width="896" height="516" rx="16" fill="none" stroke="url(#mp-border)" stroke-width="1.2"/>
+  <!-- Star Constellation Dust (Celestial Field) -->
+  <g fill="#38bdf8">
+    <circle class="star-a" cx="120" cy="65" r="1"/>
+    <circle class="star-b" cx="780" cy="80" r="1.2"/>
+    <circle class="star-a" cx="240" cy="270" r="0.8"/>
+    <circle class="star-b" cx="660" cy="290" r="1.1"/>
+    <circle class="star-a" cx="410" cy="30" r="0.8"/>
+    <circle class="star-b" cx="500" cy="30" r="0.9"/>
+    <circle class="star-a" cx="80" cy="460" r="1"/>
+    <circle class="star-b" cx="820" cy="470" r="1"/>
+  </g>
+
+  <!-- Outer Chamfer Edge Frame -->
+  <rect x="2" y="2" width="896" height="546" rx="16" fill="none" stroke="url(#art-border)" stroke-width="1.2"/>
 
   <!-- Precision Corner Reticles -->
   <g stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.5" fill="none">
     <path d="M 16,36 L 16,16 L 36,16"/>
     <path d="M 884,36 L 884,16 L 864,16"/>
-    <path d="M 16,484 L 16,504 L 36,504"/>
-    <path d="M 884,484 L 884,504 L 864,504"/>
+    <path d="M 16,514 L 16,534 L 36,534"/>
+    <path d="M 884,514 L 884,534 L 864,534"/>
   </g>
 
   <!-- ==================== TOP CROWN & IDENTITY ==================== -->
-  <!-- Status Horizon Line -->
   <g>
+    <!-- Live Operational Beacon -->
     <circle cx="44" cy="32" r="3.5" fill="#10b981"/>
     <circle class="beacon-led" cx="44" cy="32" r="4.5" fill="none" stroke="#10b981" stroke-width="1.2"/>
-    <text x="60" y="36" fill="#10b981" font-size="10" font-weight="700" letter-spacing="2.5">TOPOLOGICAL BLUEPRINT // RUNTIME ACTIVE</text>
-    <text x="856" y="36" text-anchor="end" fill="#64748b" font-size="10" letter-spacing="1.5">SPEC: RFC-9116 · PGP-4096R · VIETNAM</text>
+    <text x="60" y="36" fill="#10b981" font-size="10" font-weight="700" letter-spacing="2.5">SOVEREIGN ARCHITECTURAL BLUEPRINT // LIVE</text>
+    <text x="856" y="36" text-anchor="end" fill="#64748b" font-size="10" letter-spacing="1.5">SPEC: RFC-9116 · PGP-4096R · REGION: VN</text>
     
     <!-- Horizon Filament -->
     <line x1="36" y1="46" x2="864" y2="46" stroke="#1e293b" stroke-width="1" stroke-opacity="0.6"/>
@@ -145,14 +175,14 @@
   <!-- Master Centerpiece Name -->
   <g text-anchor="middle">
     <!-- Ambient Halo Behind Monolith -->
-    <text x="450" y="98" fill="#38bdf8" font-size="38" font-weight="800" letter-spacing="4.5" opacity="0.12" filter="url(#mp-soft)">NGUYỄN NGỌC ANH TÚ</text>
+    <text x="450" y="96" fill="#38bdf8" font-size="38" font-weight="800" letter-spacing="4.5" opacity="0.12" filter="url(#art-soft)">NGUYỄN NGỌC ANH TÚ</text>
     <!-- Liquid Platinum Chrome -->
-    <text x="450" y="98" fill="url(#mp-chrome)" font-size="38" font-weight="800" letter-spacing="4.5">NGUYỄN NGỌC ANH TÚ</text>
+    <text x="450" y="96" fill="url(#art-chrome)" font-size="38" font-weight="800" letter-spacing="4.5">NGUYỄN NGỌC ANH TÚ</text>
     <!-- Specular Shimmer Sweep -->
-    <text x="450" y="98" fill="url(#mp-shimmer)" font-size="38" font-weight="800" letter-spacing="4.5" opacity="0.6">NGUYỄN NGỌC ANH TÚ</text>
+    <text x="450" y="96" fill="url(#art-shimmer)" font-size="38" font-weight="800" letter-spacing="4.5" opacity="0.6">NGUYỄN NGỌC ANH TÚ</text>
 
     <!-- Handle & Title Monogram -->
-    <g transform="translate(450, 128)">
+    <g transform="translate(450, 126)">
       <rect x="-242" y="-15" width="84" height="22" rx="11" fill="#0284c7" fill-opacity="0.15" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.5"/>
       <text x="-200" y="0" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="800" letter-spacing="1">k4z3x0r</text>
       
@@ -162,32 +192,27 @@
   </g>
 
   <!-- ==================== FIBER-OPTIC BUS NETWORK ==================== -->
-  <!-- Interconnecting Traces from Central Hub to all Cores -->
-  <g stroke="url(#mp-bus)" fill="none" opacity="0.45">
-    <!-- Center to Core 01 (Upper Left) -->
-    <path d="M 450,235 L 290,235 L 290,225"/>
-    <!-- Center to Core 02 (Upper Right) -->
-    <path d="M 450,235 L 610,235 L 610,225"/>
-    <!-- Center to Core 03 (Lower Left) -->
-    <path d="M 450,235 L 450,310 L 250,310 L 250,325"/>
-    <!-- Center to Core 04 (Lower Right) -->
-    <path d="M 450,235 L 450,310 L 650,310 L 650,325"/>
+  <g stroke="url(#art-bus)" fill="none" opacity="0.45">
+    <path d="M 450,225 L 290,225 L 290,215"/>
+    <path d="M 450,225 L 610,225 L 610,215"/>
+    <path d="M 450,225 L 450,295 L 250,295 L 250,310"/>
+    <path d="M 450,225 L 450,295 L 650,295 L 650,310"/>
   </g>
   <!-- Animated Data Streams -->
   <g stroke="#38bdf8" stroke-width="1.2" fill="none" opacity="0.7">
-    <path class="data-wire" d="M 450,235 L 290,235 L 290,225"/>
-    <path class="data-wire" d="M 450,235 L 610,235 L 610,225"/>
-    <path class="data-wire" d="M 450,235 L 450,310 L 250,310 L 250,325"/>
-    <path class="data-wire" d="M 450,235 L 450,310 L 650,310 L 650,325"/>
+    <path class="data-wire" d="M 450,225 L 290,225 L 290,215"/>
+    <path class="data-wire" d="M 450,225 L 610,225 L 610,215"/>
+    <path class="data-wire" d="M 450,225 L 450,295 L 250,295 L 250,310"/>
+    <path class="data-wire" d="M 450,225 L 450,295 L 650,295 L 650,310"/>
   </g>
 
   <!-- ==================== CENTRAL ASTROLABE CORE ==================== -->
-  <g transform="translate(450, 235)">
+  <g transform="translate(450, 225)">
     <!-- Rotating Orbital Rings -->
-    <circle class="orbital-ring" r="42" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="8 12" stroke-opacity="0.35"/>
-    <circle r="32" fill="none" stroke="#2dd4bf" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.4"/>
+    <circle class="ring-cw" r="42" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="8 12" stroke-opacity="0.35"/>
+    <circle class="ring-ccw" r="32" fill="none" stroke="#2dd4bf" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.4"/>
     <circle r="22" fill="#080e18" stroke="#38bdf8" stroke-width="1.2"/>
-    <circle r="14" fill="#0284c7" fill-opacity="0.25" filter="url(#mp-soft)"/>
+    <circle r="14" fill="#0284c7" fill-opacity="0.25" filter="url(#art-soft)"/>
     <polygon points="0,-8 7,0 0,8 -7,0" fill="#38bdf8"/>
 
     <!-- Central Micro-Metric Label -->
@@ -195,130 +220,156 @@
   </g>
 
   <!-- ==================== CORE 01: KERNEL & LOW-LEVEL ==================== -->
-  <g transform="translate(32, 160)">
-    <!-- Module Shell -->
-    <rect width="250" height="135" rx="10" fill="url(#mp-module)" stroke="#1e293b" stroke-width="1"/>
+  <g transform="translate(32, 155)">
+    <rect width="250" height="130" rx="10" fill="url(#art-module)" stroke="#1e293b" stroke-width="1"/>
     <line x1="0" y1="12" x2="0" y2="40" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
     
-    <!-- Title -->
     <text x="16" y="24" fill="#38bdf8" font-size="10.5" font-weight="700" letter-spacing="1.5">01 // KERNEL &amp; SYSTEMS</text>
     <circle cx="232" cy="20" r="3" fill="#38bdf8"/>
     <line x1="16" y1="32" x2="234" y2="32" stroke="#162032" stroke-width="1"/>
 
-    <!-- Content Nodes -->
     <g transform="translate(16, 48)" font-size="10.5">
       <text fill="#e2e8f0" font-weight="700">Modern C++23 · Rust · x64 MASM</text>
       <text y="18" fill="#94a3b8" font-size="9.5">Direct Syscalls · Win32 Internals</text>
       <text y="38" fill="#e2e8f0" font-weight="700">PEB Traversal · VEH Blinding</text>
-      <text y="54" fill="#94a3b8" font-size="9.5">PAGE_GUARD Patchless Instrumentation</text>
-      <text y="72" fill="#64748b" font-size="9">Subsystem: Ring-0 / Low-Level Evasion</text>
+      <text y="54" fill="#94a3b8" font-size="9.5">PAGE_GUARD Patchless Telemetry</text>
+      <text y="70" fill="#64748b" font-size="9">Subsystem: Ring-0 / Low-Level Evasion</text>
     </g>
   </g>
 
   <!-- ==================== CORE 02: REVERSE ENGINEERING ==================== -->
-  <g transform="translate(618, 160)">
-    <!-- Module Shell -->
-    <rect width="250" height="135" rx="10" fill="url(#mp-module)" stroke="#1e293b" stroke-width="1"/>
+  <g transform="translate(618, 155)">
+    <rect width="250" height="130" rx="10" fill="url(#art-module)" stroke="#1e293b" stroke-width="1"/>
     <line x1="250" y1="12" x2="250" y2="40" stroke="#818cf8" stroke-width="3" stroke-linecap="round"/>
 
-    <!-- Title -->
     <text x="16" y="24" fill="#818cf8" font-size="10.5" font-weight="700" letter-spacing="1.5">02 // REVERSE ENGINEERING</text>
     <circle cx="232" cy="20" r="3" fill="#818cf8"/>
     <line x1="16" y1="32" x2="234" y2="32" stroke="#162032" stroke-width="1"/>
 
-    <!-- Content Nodes -->
     <g transform="translate(16, 48)" font-size="10.5">
       <text fill="#e2e8f0" font-weight="700">IDA Pro · Ghidra · Binary Ninja</text>
       <text y="18" fill="#94a3b8" font-size="9.5">WinDbg Preview · x64dbg · PE-bear</text>
       <text y="38" fill="#e2e8f0" font-weight="700">Frida Dynamic DBI Hooking</text>
       <text y="54" fill="#94a3b8" font-size="9.5">Mandiant CAPA · Threat Triage Pipeline</text>
-      <text y="72" fill="#64748b" font-size="9">Subsystem: Binary Intel &amp; Forensics</text>
+      <text y="70" fill="#64748b" font-size="9">Subsystem: Binary Intel &amp; Forensics</text>
     </g>
   </g>
 
   <!-- ==================== CORE 03: HIGH-IMPACT ARTIFACTS ==================== -->
-  <g transform="translate(32, 320)">
-    <!-- Module Shell -->
-    <rect width="404" height="165" rx="10" fill="url(#mp-module)" stroke="#1e293b" stroke-width="1"/>
+  <g transform="translate(32, 305)">
+    <rect width="404" height="165" rx="10" fill="url(#art-module)" stroke="#1e293b" stroke-width="1"/>
     
-    <!-- Title -->
     <text x="18" y="24" fill="#fbbf24" font-size="10.5" font-weight="700" letter-spacing="1.5">03 // FLAGSHIP CODEBASES</text>
-    <!-- Star Counter Pill -->
     <g transform="translate(328, 11)">
       <rect width="58" height="18" rx="9" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-opacity="0.4"/>
-      <text x="11" y="13" fill="url(#mp-gold)" font-size="10" font-weight="800">★ 88 TOTAL</text>
+      <text x="11" y="13" fill="url(#art-gold)" font-size="10" font-weight="800">★ 88 TOTAL</text>
     </g>
     <line x1="18" y1="34" x2="386" y2="34" stroke="#162032" stroke-width="1"/>
 
-    <!-- 4 Codebase Rows -->
     <g transform="translate(18, 50)" font-size="10.5">
-      <!-- Repo 1 -->
       <g transform="translate(0, 0)">
         <circle cx="2" cy="7" r="2.5" fill="#f7df1e"/>
         <text x="12" y="10" fill="#38bdf8" font-weight="700">NguyenNgocAnhTu</text>
-        <text x="180" y="10" fill="url(#mp-gold)" font-weight="700">★ 47</text>
+        <text x="180" y="10" fill="url(#art-gold)" font-weight="700">★ 47</text>
         <text x="216" y="10" fill="#64748b">JS · Research Portal</text>
       </g>
-      <!-- Repo 2 -->
       <g transform="translate(0, 26)">
         <circle cx="2" cy="7" r="2.5" fill="#38bdf8"/>
         <text x="12" y="10" fill="#38bdf8" font-weight="700">GDrive_Turbo_Copy</text>
-        <text x="180" y="10" fill="url(#mp-gold)" font-weight="700">★ 21</text>
+        <text x="180" y="10" fill="url(#art-gold)" font-weight="700">★ 21</text>
         <text x="216" y="10" fill="#64748b">PY · High-Throughput Engine</text>
       </g>
-      <!-- Repo 3 -->
       <g transform="translate(0, 52)">
         <circle cx="2" cy="7" r="2.5" fill="#f7df1e"/>
         <text x="12" y="10" fill="#38bdf8" font-weight="700">bypass-webfilm</text>
-        <text x="180" y="10" fill="url(#mp-gold)" font-weight="700">★ 14</text>
+        <text x="180" y="10" fill="url(#art-gold)" font-weight="700">★ 14</text>
         <text x="216" y="10" fill="#64748b">JS · DOM Interception</text>
       </g>
-      <!-- Repo 4 -->
       <g transform="translate(0, 78)">
         <circle cx="2" cy="7" r="2.5" fill="#10b981"/>
         <text x="12" y="10" fill="#38bdf8" font-weight="700">VMware-Workstation-Pro</text>
-        <text x="180" y="10" fill="url(#mp-gold)" font-weight="700">★ 6</text>
+        <text x="180" y="10" fill="url(#art-gold)" font-weight="700">★ 6</text>
         <text x="216" y="10" fill="#64748b">SH · Hypervisor Mirror</text>
       </g>
     </g>
   </g>
 
   <!-- ==================== CORE 04: LAB RIG & ASSURANCE ==================== -->
-  <g transform="translate(464, 320)">
-    <!-- Module Shell -->
-    <rect width="404" height="165" rx="10" fill="url(#mp-module)" stroke="#1e293b" stroke-width="1"/>
+  <g transform="translate(464, 305)">
+    <rect width="404" height="165" rx="10" fill="url(#art-module)" stroke="#1e293b" stroke-width="1"/>
     
-    <!-- Title -->
-    <text x="18" y="24" fill="#2dd4bf" font-size="10.5" font-weight="700" letter-spacing="1.5">04 // RESEARCH RIG &amp; TELEMETRY</text>
+    <text x="18" y="24" fill="#2dd4bf" font-size="10.5" font-weight="700" letter-spacing="1.5">04 // RESEARCH RIG &amp; ASSURANCE</text>
     <circle cx="386" cy="20" r="3" fill="#2dd4bf"/>
     <line x1="18" y1="34" x2="386" y2="34" stroke="#162032" stroke-width="1"/>
 
-    <!-- Lab & Verification Nodes -->
     <g transform="translate(18, 48)">
-      <!-- Item 1: Sandbox -->
       <g transform="translate(0, 0)">
         <rect width="368" height="30" rx="5" fill="#080e18" stroke="#192334" stroke-width="1"/>
         <circle cx="12" cy="15" r="3" fill="#10b981"/>
-        <text x="22" y="19" fill="#e2e8f0" font-size="10" font-weight="700">AIR-GAPPED THREAT RIG: FlareVM · REMnux · Proxmox VE</text>
+        <text x="22" y="19" fill="#e2e8f0" font-size="10" font-weight="700">AIR-GAPPED RIG: FlareVM · REMnux · Proxmox VE</text>
       </g>
-      <!-- Item 2: Dynamic Telemetry -->
       <g transform="translate(0, 36)">
         <rect width="368" height="30" rx="5" fill="#080e18" stroke="#192334" stroke-width="1"/>
         <circle cx="12" cy="15" r="3" fill="#38bdf8"/>
         <text x="22" y="19" fill="#e2e8f0" font-size="10" font-weight="700">DYNAMIC TELEMETRY: Zero-Residual Memory Forensics</text>
       </g>
-      <!-- Item 3: Policy & Domain -->
       <g transform="translate(0, 72)">
-        <rect width="210" height="26" rx="5" fill="#080e18" stroke="#192334" stroke-width="1"/>
-        <circle cx="12" cy="13" r="3" fill="#a855f7"/>
-        <text x="22" y="17" fill="#cbd5e1" font-size="9.5" font-weight="600">RFC 9116 Policy · PGP 4096R</text>
-
-        <!-- Domain Pill -->
-        <g transform="translate(218, 0)">
-          <rect width="150" height="26" rx="5" fill="#080e18" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.4"/>
-          <text x="12" y="17" fill="#38bdf8" font-size="9" font-weight="700">nguyenngocanhtu.software</text>
-        </g>
+        <rect width="368" height="30" rx="5" fill="#080e18" stroke="#192334" stroke-width="1"/>
+        <circle cx="12" cy="15" r="3" fill="#a855f7"/>
+        <text x="22" y="19" fill="#cbd5e1" font-size="9.5" font-weight="600">RFC 9116 Vulnerability Disclosure Compliant · PGP 4096R</text>
       </g>
     </g>
+  </g>
+
+  <!-- ==================== AEROSPACE DOCKING RAIL (BOTTOM LINKS) ==================== -->
+  <!-- Integrated Clickable Navigation Embedded in Blueprint -->
+  <g transform="translate(32, 488)">
+    <!-- Rail Frame -->
+    <rect width="836" height="42" rx="8" fill="#070b14" stroke="#1e293b" stroke-width="1"/>
+
+    <!-- Link 1: Website -->
+    <a href="https://nguyenngocanhtu.software" target="_blank" class="dock-link">
+      <g transform="translate(8, 7)">
+        <rect width="180" height="28" rx="6" fill="url(#dock-btn)" stroke="#1e293b" stroke-width="1"/>
+        <circle cx="14" cy="14" r="2.5" fill="#38bdf8"/>
+        <text x="24" y="18" fill="#e2e8f0" font-size="10" font-weight="700" letter-spacing="0.5">nguyenngocanhtu.software</text>
+      </g>
+    </a>
+
+    <!-- Link 2: Email -->
+    <a href="mailto:anhtunguyen.sec@proton.me" target="_blank" class="dock-link">
+      <g transform="translate(196, 7)">
+        <rect width="180" height="28" rx="6" fill="url(#dock-btn)" stroke="#1e293b" stroke-width="1"/>
+        <circle cx="14" cy="14" r="2.5" fill="#2dd4bf"/>
+        <text x="24" y="18" fill="#e2e8f0" font-size="10" font-weight="700" letter-spacing="0.5">anhtunguyen.sec@proton.me</text>
+      </g>
+    </a>
+
+    <!-- Link 3: Telegram -->
+    <a href="https://t.me/NguyenNgocAnhTu" target="_blank" class="dock-link">
+      <g transform="translate(384, 7)">
+        <rect width="140" height="28" rx="6" fill="url(#dock-btn)" stroke="#1e293b" stroke-width="1"/>
+        <circle cx="14" cy="14" r="2.5" fill="#38bdf8"/>
+        <text x="24" y="18" fill="#e2e8f0" font-size="10" font-weight="700" letter-spacing="0.5">t.me/NguyenNgocAnhTu</text>
+      </g>
+    </a>
+
+    <!-- Link 4: LinkedIn -->
+    <a href="https://linkedin.com/in/k4z3x0r" target="_blank" class="dock-link">
+      <g transform="translate(532, 7)">
+        <rect width="136" height="28" rx="6" fill="url(#dock-btn)" stroke="#1e293b" stroke-width="1"/>
+        <circle cx="14" cy="14" r="2.5" fill="#818cf8"/>
+        <text x="24" y="18" fill="#e2e8f0" font-size="10" font-weight="700" letter-spacing="0.5">linkedin/k4z3x0r</text>
+      </g>
+    </a>
+
+    <!-- Link 5: Security RFC -->
+    <a href="https://github.com/K4Z3X0R/K4Z3X0R/blob/main/.well-known/security.txt" target="_blank" class="dock-link">
+      <g transform="translate(676, 7)">
+        <rect width="152" height="28" rx="6" fill="url(#dock-btn)" stroke="#1e293b" stroke-width="1"/>
+        <circle cx="14" cy="14" r="2.5" fill="#a855f7"/>
+        <text x="24" y="18" fill="#e2e8f0" font-size="10" font-weight="700" letter-spacing="0.5">RFC 9116 Policy</text>
+      </g>
+    </a>
   </g>
 </svg>
