@@ -1,77 +1,26 @@
 <!-- ════════════════════════════════════════════════════════════════ -->
-<!-- K4Z3X0R · NGUYỄN NGỌC ANH TÚ · Cybersecurity Researcher        -->
-<!-- Theme: NEON CYBERDECK · terminal aesthetic                       -->
+<!-- k4z3x0r · NGUYỄN NGỌC ANH TÚ · Systems & Security Architecture  -->
 <!-- ════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
-  <img src="assets/header.svg" width="100%" alt="K4Z3X0R — Nguyễn Ngọc Anh Tú — Cybersecurity Researcher"/>
+  <img src="assets/header.svg" width="100%" alt="NGUYỄN NGỌC ANH TÚ (k4z3x0r) — Systems Architect &amp; Security Researcher"/>
 </div>
 
 <br/>
 
 <div align="center">
-  <img src="assets/about.svg" width="100%" alt="About — whoami"/>
+  <img src="assets/overview.svg" width="100%" alt="Executive Systems Overview — Technical Arsenal, Lab Infrastructure &amp; Verified Telemetry"/>
 </div>
 
 <br/>
 
 <div align="center">
-  <img src="assets/projects.svg" width="100%" alt="Featured Projects"/>
+  <img src="assets/projects.svg" width="100%" alt="Featured Codebases — High-Impact Open-Source Work"/>
 </div>
 
 <br/>
 
-<div align="center">
-  <img src="assets/arsenal.svg" width="100%" alt="Arsenal · Stack"/>
-</div>
-
-<br/>
-
-<!-- ─── TELEMETRY / DETECTION RADAR ────────────────────────────── -->
-
-<div align="center">
-  <img src="assets/radar.svg" width="100%" alt="Telemetry · Detection Radar"/>
-</div>
-
-<br/>
-
-<!-- ─── STATS ──────────────────────────────────────────────────── -->
-
-<div align="center">
-  <img src="assets/stats.svg" width="100%" alt="MOD-05 · Git Log — stars 88 · repos 12 · followers 28 · top languages: JavaScript, TypeScript, Python"/>
-</div>
-
-<br/>
-
-<!-- ─── LAB RIG & THREAT INFRASTRUCTURE ────────────────────────── -->
-
-<div align="center">
-  <img src="assets/lab.svg" width="100%" alt="MOD-06 · Lab Rig & Dispatch — Isolated Sandboxes · Reverse Engineering · Dynamic Telemetry · Crypto Assurance"/>
-</div>
-
-<br/>
-
-<!-- ─── CONTRIBUTION STREAM ────────────────────────────────────── -->
-
-<div align="center">
-  <code>k4z3x0r@sec:~$ ./snake.sh --eat-contributions</code>
-</div>
-
-<br/>
-
-<div align="center">
-  <img width="100%" src="assets/snake.svg" alt="Contribution Snake"/>
-</div>
-
-<br/>
-
-<!-- ─── RESEARCH DISPATCHES ────────────────────────────────────── -->
-
-<div align="center">
-  <code>k4z3x0r@sec:~$ cat /var/log/dispatches.log --tail=4</code>
-</div>
-
-<br/>
+<!-- ─── SECURITY RESEARCH TELEMETRY ────────────────────────────── -->
 
 <div align="center">
 <!-- RESEARCH-DISPATCH:START -->
@@ -85,15 +34,15 @@
 
 <br/>
 
-<!-- ─── CLASSIFIED DOSSIER // INTERACTIVE TERMINAL ───────────── -->
+<!-- ─── CLASSIFIED DOSSIER & SECURITY POLICY ───────────────────── -->
 
 <div align="center">
   <details>
-    <summary><code><b>[+] k4z3x0r@sec:~$ gpg --decrypt ./classified_dossier.asc</b></code> <i>(Click to decrypt lab specs &amp; security assurance)</i></summary>
+    <summary><code><b>[+] k4z3x0r@sec:~$ gpg --decrypt ./lab_specifications.asc</b></code> <i>(Click to inspect lab environment &amp; RFC 9116 policy)</i></summary>
     <br/>
     <div align="left">
       <pre><code>╔═══════════════════════════════════════════════════════════════════════════╗
-║ [CLASSIFIED] THREAT RESEARCH &amp; ANALYSIS LAB SPECIFICATIONS                ║
+║ [VERIFIED] THREAT RESEARCH &amp; ANALYSIS LAB SPECIFICATIONS                 ║
 ╠═══════════════════════════════════════════════════════════════════════════╣
 ║ [+] Hypervisors   : Proxmox VE · VMware Workstation Pro · Bare Metal Type1║
 ║ [+] Analysis OS   : FlareVM (Win11 Ent) · REMnux v7 · Arch Linux Hardened ║
@@ -110,42 +59,42 @@
 
 <br/>
 
-<!-- ─── CONNECT ────────────────────────────────────────────────── -->
+<!-- ─── CONTRIBUTION ACTIVITY STREAM ───────────────────────────── -->
 
 <div align="center">
-  <code>k4z3x0r@sec:~$ ./connect.sh</code>
+  <details>
+    <summary><code><b>[+] Activity Matrix // Contribution Stream</b></code></summary>
+    <br/>
+    <img width="100%" src="assets/snake.svg" alt="Contribution Snake Activity Matrix"/>
+  </details>
 </div>
 
 <br/>
+
+<!-- ─── VERIFIED DIRECT CHANNELS & CREDENTIALS ─────────────────── -->
 
 <div align="center">
   <a href="mailto:anhtunguyen.sec@proton.me">
-    <img src="https://img.shields.io/badge/ProtonMail-0d1117?style=for-the-badge&logo=protonmail&logoColor=22d3ee&labelColor=0d1117" alt="ProtonMail"/>
+    <img src="https://img.shields.io/badge/ProtonMail-090d16?style=for-the-badge&logo=protonmail&logoColor=38bdf8&labelColor=090d16" alt="ProtonMail"/>
   </a>
   <a href="https://nguyenngocanhtu.software/">
-    <img src="https://img.shields.io/badge/Website-0d1117?style=for-the-badge&logo=hugo&logoColor=22d3ee&labelColor=0d1117" alt="Website"/>
+    <img src="https://img.shields.io/badge/Website-090d16?style=for-the-badge&logo=hugo&logoColor=38bdf8&labelColor=090d16" alt="Website"/>
   </a>
   <a href="https://github.com/K4Z3X0R">
-    <img src="https://img.shields.io/badge/GitHub-0d1117?style=for-the-badge&logo=github&logoColor=22d3ee&labelColor=0d1117" alt="GitHub"/>
+    <img src="https://img.shields.io/badge/GitHub-090d16?style=for-the-badge&logo=github&logoColor=38bdf8&labelColor=090d16" alt="GitHub"/>
   </a>
   <a href="https://github.com/K4Z3X0R/K4Z3X0R/blob/main/.well-known/security.txt">
-    <img src="https://img.shields.io/badge/Security.txt-RFC_9116-0d1117?style=for-the-badge&logo=shield&logoColor=22d3ee&labelColor=0d1117" alt="Security.txt"/>
+    <img src="https://img.shields.io/badge/Security.txt-RFC_9116-090d16?style=for-the-badge&logo=shield&logoColor=38bdf8&labelColor=090d16" alt="Security.txt"/>
   </a>
   <a href="https://github.com/K4Z3X0R.gpg">
-    <img src="https://img.shields.io/badge/PGP_Key-4096R-0d1117?style=for-the-badge&logo=gnupg&logoColor=22d3ee&labelColor=0d1117" alt="PGP Key"/>
+    <img src="https://img.shields.io/badge/PGP_Key-4096R-090d16?style=for-the-badge&logo=gnupg&logoColor=38bdf8&labelColor=090d16" alt="PGP Key"/>
   </a>
   <br/><br/>
   <a href="https://t.me/NguyenNgocAnhTu">
-    <img src="https://img.shields.io/badge/Telegram-0d1117?style=for-the-badge&logo=telegram&logoColor=22d3ee&labelColor=0d1117" alt="Telegram"/>
+    <img src="https://img.shields.io/badge/Telegram-090d16?style=for-the-badge&logo=telegram&logoColor=38bdf8&labelColor=090d16" alt="Telegram"/>
   </a>
   <a href="https://linkedin.com/in/k4z3x0r">
-    <img src="https://img.shields.io/badge/LinkedIn-0d1117?style=for-the-badge&logo=linkedin&logoColor=22d3ee&labelColor=0d1117" alt="LinkedIn"/>
+    <img src="https://img.shields.io/badge/LinkedIn-090d16?style=for-the-badge&logo=linkedin&logoColor=38bdf8&labelColor=090d16" alt="LinkedIn"/>
   </a>
-  <img src="https://hits.sh/github.com/K4Z3X0R.svg?style=for-the-badge&label=VISITORS&color=22d3ee&labelColor=0d1117" alt="Profile Views"/>
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="assets/footer.svg" width="100%" alt="Understand · Detect · Defend"/>
+  <img src="https://hits.sh/github.com/K4Z3X0R.svg?style=for-the-badge&label=VISITORS&color=38bdf8&labelColor=090d16" alt="Profile Views"/>
 </div>
