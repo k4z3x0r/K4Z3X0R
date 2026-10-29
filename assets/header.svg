@@ -1,57 +1,56 @@
-<svg viewBox="0 0 1000 640" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NGUYỄN NGỌC ANH TÚ (k4z3x0r) — Sovereign Haute Horlogerie &amp; Quantum Cybernetic Monolith" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI','JetBrains Mono','Fira Code',Roboto,sans-serif">
+<svg viewBox="0 0 1000 680" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NGUYỄN NGỌC ANH TÚ (k4z3x0r) — Sovereign Haute Horlogerie &amp; Quantum Cybernetic Monolith" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI','JetBrains Mono','Fira Code',Roboto,sans-serif">
   <title>NGUYỄN NGỌC ANH TÚ (k4z3x0r) — Sovereign Haute Horlogerie &amp; Quantum Cybernetic Monolith</title>
 
   <defs>
     <!-- Deep Cosmic Obsidian Void Base -->
     <linearGradient id="abyss-bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#050811"/>
-      <stop offset="35%" stop-color="#020409"/>
-      <stop offset="75%" stop-color="#010205"/>
+      <stop offset="30%" stop-color="#020409"/>
+      <stop offset="70%" stop-color="#010205"/>
       <stop offset="100%" stop-color="#000103"/>
     </linearGradient>
 
     <!-- Outer Beveled Chamfer Edge (Titanium & Celestial Diamond) -->
     <linearGradient id="chamfer-edge" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/>
-      <stop offset="20%" stop-color="#ffffff" stop-opacity="0.4"/>
-      <stop offset="45%" stop-color="#1e293b" stop-opacity="0.2"/>
-      <stop offset="70%" stop-color="#6366f1" stop-opacity="0.4"/>
-      <stop offset="90%" stop-color="#2dd4bf" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.9"/>
+      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#1e293b" stop-opacity="0.25"/>
+      <stop offset="75%" stop-color="#818cf8" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.8"/>
     </linearGradient>
 
     <!-- Volumetric Chromatic Aurora Fields -->
-    <radialGradient id="aurora-cyan" cx="12%" cy="18%" r="65%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
-      <stop offset="40%" stop-color="#0284c7" stop-opacity="0.05"/>
+    <radialGradient id="aurora-cyan" cx="15%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.20"/>
+      <stop offset="40%" stop-color="#0284c7" stop-opacity="0.04"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="aurora-indigo" cx="85%" cy="28%" r="70%">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.20"/>
-      <stop offset="45%" stop-color="#4338ca" stop-opacity="0.04"/>
+    <radialGradient id="aurora-indigo" cx="82%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.18"/>
+      <stop offset="45%" stop-color="#4338ca" stop-opacity="0.03"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="aurora-emerald" cx="50%" cy="85%" r="55%">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.12"/>
       <stop offset="50%" stop-color="#0f766e" stop-opacity="0.02"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
 
     <!-- Tourbillon Center Singularity & Photosphere Glow -->
     <radialGradient id="tourbillon-core-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
-      <stop offset="15%" stop-color="#38bdf8" stop-opacity="0.6"/>
-      <stop offset="40%" stop-color="#2dd4bf" stop-opacity="0.25"/>
-      <stop offset="70%" stop-color="#6366f1" stop-opacity="0.08"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="15%" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="40%" stop-color="#2dd4bf" stop-opacity="0.2"/>
+      <stop offset="70%" stop-color="#6366f1" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
 
     <!-- Liquid Platinum & Damascus Steel Typography Gradient -->
     <linearGradient id="liquid-platinum" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="18%" stop-color="#f8fafc"/>
-      <stop offset="42%" stop-color="#cbd5e1"/>
-      <stop offset="65%" stop-color="#64748b"/>
+      <stop offset="20%" stop-color="#f8fafc"/>
+      <stop offset="45%" stop-color="#cbd5e1"/>
+      <stop offset="68%" stop-color="#64748b"/>
       <stop offset="85%" stop-color="#94a3b8"/>
       <stop offset="100%" stop-color="#e2e8f0"/>
     </linearGradient>
@@ -75,44 +74,34 @@
 
     <!-- Radar Sector Phosphor Sweep -->
     <radialGradient id="radar-phosphor" cx="0%" cy="0%" r="100%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65"/>
-      <stop offset="45%" stop-color="#2dd4bf" stop-opacity="0.25"/>
-      <stop offset="85%" stop-color="#0284c7" stop-opacity="0.05"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7"/>
+      <stop offset="45%" stop-color="#2dd4bf" stop-opacity="0.3"/>
+      <stop offset="85%" stop-color="#0284c7" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- Laser Circuit Pulse Gradient -->
-    <linearGradient id="laser-pulse-grad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.1"/>
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.1"/>
-    </linearGradient>
-
     <!-- Floating Crystal Capsule Dock Background -->
     <linearGradient id="crystal-dock-bg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#080f1d"/>
-      <stop offset="50%" stop-color="#0f192e"/>
-      <stop offset="100%" stop-color="#080f1d"/>
+      <stop offset="0%" stop-color="#070d1a"/>
+      <stop offset="50%" stop-color="#0d172a"/>
+      <stop offset="100%" stop-color="#070d1a"/>
     </linearGradient>
     <linearGradient id="crystal-dock-border" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.5"/>
-      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.3"/>
-      <stop offset="60%" stop-color="#818cf8" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.5"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.6"/>
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#818cf8" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.6"/>
     </linearGradient>
 
     <!-- Precision Horology Micro-Grid Pattern -->
-    <pattern id="horology-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <circle cx="24" cy="24" r="0.75" fill="#38bdf8" fill-opacity="0.25"/>
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1e293b" stroke-width="0.35" stroke-opacity="0.3"/>
-      <!-- Micron Sub-ticks -->
-      <line x1="24" y1="21" x2="24" y2="27" stroke="#334155" stroke-width="0.3"/>
-      <line x1="21" y1="24" x2="27" y2="24" stroke="#334155" stroke-width="0.3"/>
+    <pattern id="horology-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="0.65" fill="#38bdf8" fill-opacity="0.22"/>
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.3" stroke-opacity="0.25"/>
     </pattern>
 
     <!-- Laser Refraction Blur Filter -->
     <filter id="bloom" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -121,18 +110,18 @@
   </defs>
 
   <style>
-    .star-t1 { animation: twinkle 3.5s ease-in-out infinite alternate; }
-    .star-t2 { animation: twinkle 5.2s ease-in-out infinite alternate; }
-    .star-t3 { animation: twinkle 7.1s ease-in-out infinite alternate; }
+    .star-t1 { animation: twinkle 3.2s ease-in-out infinite alternate; }
+    .star-t2 { animation: twinkle 5.0s ease-in-out infinite alternate; }
+    .star-t3 { animation: twinkle 6.8s ease-in-out infinite alternate; }
     @keyframes twinkle {
       0% { opacity: 0.2; transform: scale(0.85); }
-      100% { opacity: 1.0; transform: scale(1.25); }
+      100% { opacity: 1.0; transform: scale(1.2); }
     }
     .dock-btn {
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.25s ease;
     }
     .dock-btn:hover rect {
-      fill: #1e2e4a !important;
+      fill: #1a2744 !important;
       stroke: #38bdf8 !important;
     }
     .dock-btn:hover text {
@@ -140,431 +129,421 @@
     }
   </style>
 
-  <!-- ==================== LAYER 0: COSMIC CANVAS & AURORA BASE ==================== -->
-  <rect width="1000" height="640" rx="20" fill="url(#abyss-bg)"/>
-  <rect width="1000" height="640" rx="20" fill="url(#horology-grid)"/>
+  <!-- ==================== BASE CANVAS & VOLUMETRIC AURORAS ==================== -->
+  <rect width="1000" height="680" rx="20" fill="url(#abyss-bg)"/>
+  <rect width="1000" height="680" rx="20" fill="url(#horology-grid)"/>
+  <rect width="1000" height="680" rx="20" fill="url(#aurora-cyan)"/>
+  <rect width="1000" height="680" rx="20" fill="url(#aurora-indigo)"/>
+  <rect width="1000" height="680" rx="20" fill="url(#aurora-emerald)"/>
 
-  <!-- Volumetric Color Fields -->
-  <rect width="1000" height="640" rx="20" fill="url(#aurora-cyan)"/>
-  <rect width="1000" height="640" rx="20" fill="url(#aurora-indigo)"/>
-  <rect width="1000" height="640" rx="20" fill="url(#aurora-emerald)"/>
-
-  <!-- Outer Precision Chamfer Bezel (Master Perimeter) -->
-  <rect x="1.5" y="1.5" width="997" height="637" rx="19" fill="none" stroke="url(#chamfer-edge)" stroke-width="1.4"/>
-  <rect x="7" y="7" width="986" height="626" rx="14" fill="none" stroke="#1e293b" stroke-width="0.7" stroke-opacity="0.6"/>
+  <!-- Master Perimeter Chamfer Bezel -->
+  <rect x="1.5" y="1.5" width="997" height="677" rx="19" fill="none" stroke="url(#chamfer-edge)" stroke-width="1.3"/>
+  <rect x="8" y="8" width="984" height="664" rx="13" fill="none" stroke="#1e293b" stroke-width="0.6" stroke-opacity="0.5"/>
 
   <!-- Corner Horology Calibration Crosshairs -->
-  <g stroke="#38bdf8" stroke-width="0.8" stroke-opacity="0.5">
-    <path d="M 24 24 L 34 24 M 29 19 L 29 29"/>
-    <path d="M 976 24 L 966 24 M 971 19 L 971 29"/>
-    <path d="M 24 616 L 34 616 M 29 611 L 29 621"/>
-    <path d="M 976 616 L 966 616 M 971 611 L 971 621"/>
+  <g stroke="#38bdf8" stroke-width="0.8" stroke-opacity="0.45">
+    <path d="M 22 22 L 32 22 M 27 17 L 27 27"/>
+    <path d="M 978 22 L 968 22 M 973 17 L 973 27"/>
+    <path d="M 22 658 L 32 658 M 27 653 L 27 663"/>
+    <path d="M 978 658 L 968 658 M 973 653 L 973 663"/>
   </g>
 
-  <!-- ==================== STARFIELD CONSTELLATION & DUST PARTICLES ==================== -->
+  <!-- ==================== STARFIELD CONSTELLATION ==================== -->
   <g id="stardust">
     <g class="star-t1">
-      <circle cx="85" cy="85" r="1.3" fill="#ffffff"/>
-      <circle cx="240" cy="50" r="1.1" fill="#38bdf8"/>
-      <circle cx="410" cy="115" r="1.5" fill="#ffffff"/>
-      <circle cx="560" cy="65" r="1" fill="#818cf8"/>
-      <circle cx="880" cy="75" r="1.4" fill="#38bdf8"/>
-      <circle cx="940" cy="130" r="1.1" fill="#ffffff"/>
-      <circle cx="110" cy="480" r="1.3" fill="#2dd4bf"/>
-      <circle cx="280" cy="510" r="1" fill="#ffffff"/>
-      <circle cx="780" cy="505" r="1.4" fill="#818cf8"/>
-      <circle cx="920" cy="460" r="1.2" fill="#38bdf8"/>
+      <circle cx="90" cy="90" r="1.3" fill="#ffffff"/>
+      <circle cx="260" cy="55" r="1.1" fill="#38bdf8"/>
+      <circle cx="430" cy="110" r="1.4" fill="#ffffff"/>
+      <circle cx="580" cy="70" r="1" fill="#818cf8"/>
+      <circle cx="890" cy="75" r="1.4" fill="#38bdf8"/>
+      <circle cx="120" cy="520" r="1.3" fill="#2dd4bf"/>
+      <circle cx="310" cy="535" r="1" fill="#ffffff"/>
+      <circle cx="820" cy="520" r="1.4" fill="#818cf8"/>
     </g>
     <g class="star-t2">
-      <circle cx="160" cy="120" r="1" fill="#cbd5e1"/>
-      <circle cx="310" cy="80" r="1.4" fill="#ffffff"/>
-      <circle cx="480" cy="140" r="1.1" fill="#38bdf8"/>
-      <circle cx="620" cy="45" r="1.3" fill="#ffffff"/>
-      <circle cx="820" cy="110" r="1.1" fill="#2dd4bf"/>
-      <circle cx="60" cy="360" r="1.2" fill="#ffffff"/>
-      <circle cx="210" cy="440" r="1.4" fill="#818cf8"/>
-      <circle cx="430" cy="490" r="1" fill="#38bdf8"/>
-      <circle cx="630" cy="470" r="1.3" fill="#ffffff"/>
+      <circle cx="170" cy="130" r="1" fill="#cbd5e1"/>
+      <circle cx="340" cy="85" r="1.4" fill="#ffffff"/>
+      <circle cx="500" cy="140" r="1.1" fill="#38bdf8"/>
+      <circle cx="840" cy="115" r="1.1" fill="#2dd4bf"/>
+      <circle cx="70" cy="380" r="1.2" fill="#ffffff"/>
+      <circle cx="230" cy="470" r="1.4" fill="#818cf8"/>
+      <circle cx="450" cy="530" r="1" fill="#38bdf8"/>
     </g>
     <g class="star-t3">
-      <circle cx="70" cy="190" r="0.9" fill="#ffffff"/>
-      <circle cx="210" cy="160" r="1.3" fill="#38bdf8"/>
-      <circle cx="370" cy="70" r="1.2" fill="#ffffff"/>
-      <circle cx="510" cy="165" r="1.4" fill="#818cf8"/>
-      <circle cx="870" cy="140" r="1" fill="#ffffff"/>
-      <circle cx="70" cy="270" r="1.3" fill="#2dd4bf"/>
-      <circle cx="490" cy="440" r="1" fill="#ffffff"/>
-      <circle cx="700" cy="510" r="1.4" fill="#38bdf8"/>
-      <circle cx="945" cy="380" r="1.2" fill="#ffffff"/>
+      <circle cx="75" cy="200" r="0.9" fill="#ffffff"/>
+      <circle cx="220" cy="170" r="1.3" fill="#38bdf8"/>
+      <circle cx="390" cy="70" r="1.2" fill="#ffffff"/>
+      <circle cx="530" cy="175" r="1.4" fill="#818cf8"/>
+      <circle cx="940" cy="145" r="1.1" fill="#ffffff"/>
+      <circle cx="75" cy="290" r="1.3" fill="#2dd4bf"/>
+      <circle cx="950" cy="410" r="1.2" fill="#ffffff"/>
     </g>
   </g>
 
-  <!-- ==================== HEADER INSTRUMENT PANEL ==================== -->
-  <g transform="translate(48, 30)">
-    <!-- High-Precision Status Beacon -->
-    <rect width="216" height="24" rx="12" fill="#060c18" stroke="#1e3a5f" stroke-width="0.9"/>
-    <circle cx="13" cy="12" r="4" fill="#2dd4bf">
+  <!-- ==================== HEADER INSTRUMENT BAR (Y: 35-76) ==================== -->
+  <g>
+    <!-- Left Status Capsule -->
+    <rect x="50" y="38" width="224" height="26" rx="13" fill="#060c18" stroke="#1e3a5f" stroke-width="0.9"/>
+    <circle cx="66" cy="51" r="4" fill="#2dd4bf">
       <animate attributeName="opacity" values="1; 0.25; 1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="13" cy="12" r="7" fill="none" stroke="#2dd4bf" stroke-width="0.8" opacity="0.6">
+    <circle cx="66" cy="51" r="7" fill="none" stroke="#2dd4bf" stroke-width="0.8">
       <animate attributeName="r" values="4; 9; 4" dur="1.8s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0.8; 0; 0.8" dur="1.8s" repeatCount="indefinite"/>
     </circle>
-    <text x="26" y="15.8" fill="#38bdf8" font-size="9.5" font-weight="700" letter-spacing="1.5">SOVEREIGN ARCHITECT // ONLINE</text>
+    <text x="80" y="55" fill="#38bdf8" font-size="9.5" font-weight="700" letter-spacing="1.5">SOVEREIGN ARCHITECT // ONLINE</text>
 
     <!-- Right Chronometer & Calibration Timestamp -->
-    <text x="904" y="15.8" text-anchor="end" fill="#64748b" font-size="9.5" font-weight="600" letter-spacing="1.2">CALIBRE K4-OMEGA · SHA256 SEALED · 10.7769° N, 106.7009° E</text>
+    <text x="950" y="55" text-anchor="end" fill="#64748b" font-size="9.5" font-weight="600" letter-spacing="1.2">CALIBRE K4-OMEGA · SHA256 VERIFIED · 10.7769° N, 106.7009° E</text>
+
+    <!-- Dividing Hairline -->
+    <line x1="50" y1="76" x2="950" y2="76" stroke="#1e293b" stroke-width="0.8" stroke-dasharray="4 4"/>
   </g>
 
-  <!-- Hairline Micro-Ruler Division -->
-  <line x1="48" y1="64" x2="952" y2="64" stroke="#1e293b" stroke-width="0.8" stroke-dasharray="6 3"/>
-
-  <!-- ==================== HERO IDENTITY: THE SOVEREIGN MONOLITH (LEFT) ==================== -->
-  <g transform="translate(48, 86)">
+  <!-- ==================== HERO IDENTITY: THE SOVEREIGN MONOLITH (Y: 96-220) ==================== -->
+  <g transform="translate(50, 96)">
     <!-- Callsign & Monogram Prismatic Seal -->
     <g>
-      <!-- Geometric Hex Shield Seal -->
       <polygon points="12,0 24,7 24,21 12,28 0,21 0,7" fill="#081428" stroke="#38bdf8" stroke-width="1.2"/>
       <text x="12" y="18" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="900">K</text>
       
       <text x="36" y="18" fill="#38bdf8" font-size="12" font-weight="800" letter-spacing="4">K 4 Z 3 X 0 R</text>
-      <text x="180" y="18" fill="#64748b" font-size="11" font-weight="600" letter-spacing="2">// 0x7E8_ROOT_SECURITY</text>
+      <text x="182" y="18" fill="#64748b" font-size="11" font-weight="600" letter-spacing="2">// 0x7E8_ROOT_SECURITY</text>
     </g>
 
     <!-- Master Name in Liquid Platinum with Animated Shimmer Sweep -->
-    <g transform="translate(0, 62)">
+    <g transform="translate(0, 64)">
       <text x="0" y="0" fill="url(#liquid-platinum)" font-size="38" font-weight="900" letter-spacing="2">NGUYỄN NGỌC ANH TÚ</text>
       <text x="0" y="0" fill="url(#platinum-flare)" font-size="38" font-weight="900" letter-spacing="2">NGUYỄN NGỌC ANH TÚ</text>
     </g>
 
     <!-- Subtitle Role Specification -->
-    <text x="0" y="92" fill="#94a3b8" font-size="13.5" font-weight="700" letter-spacing="1.8">HAUTE ARCHITECTURE · KERNEL SYSTEMS &amp; BINARY RESEARCH</text>
+    <text x="0" y="96" fill="#94a3b8" font-size="13" font-weight="700" letter-spacing="1.6">HAUTE ARCHITECTURE · KERNEL SYSTEMS &amp; BINARY RESEARCH</text>
 
     <!-- Engineering Creed Inscription -->
-    <text x="0" y="116" fill="#64748b" font-size="12" font-style="italic" letter-spacing="0.5">"Zero-overhead execution boundaries, hardware-assisted debugging &amp; sub-microsecond concurrency."</text>
+    <text x="0" y="120" fill="#64748b" font-size="11.5" font-style="italic" letter-spacing="0.4">"Zero-overhead execution boundaries, hardware-assisted telemetry &amp; sub-microsecond concurrency."</text>
   </g>
 
-  <!-- ==================== THE LIVING 3D CYBERNETIC TOURBILLON & ASTROLABE (CENTER-RIGHT HERO) ==================== -->
-  <!-- Center: (735, 255) -->
-  <g transform="translate(735, 255)">
-    <!-- Core Ambient Photosphere Glow -->
-    <circle cx="0" cy="0" r="170" fill="url(#tourbillon-core-glow)"/>
-
-    <!-- Track 1: Outer Hypocycloid Guilloché Rosette (R=140, 10 lobes) Rotating Clockwise -->
-    <g>
-      <path d="M 144.0,0.0 L 143.8,-0.6 L 143.2,-1.1 L 142.3,-1.5 L 140.9,-1.7 L 139.3,-1.8 L 137.3,-1.6 L 135.1,-1.2 L 132.7,-0.5 L 130.0,0.5 L 127.3,1.9 L 124.4,3.7 L 121.5,5.8 L 118.6,8.2 L 115.8,11.0 L 113.1,14.1 L 110.6,17.5 L 108.2,21.1 L 106.1,25.0 L 104.3,29.1 L 102.7,33.4 L 101.5,37.7 L 100.6,42.1 L 100.0,46.5 L 99.7,50.9 L 99.8,55.1 L 100.1,59.2 L 100.8,63.1 L 101.7,66.8 L 102.8,70.2 L 104.1,73.2 L 105.5,76.0 L 107.0,78.4 L 108.6,80.4 L 110.1,82.1 L 111.6,83.3 L 113.0,84.3 L 114.2,84.8 L 115.2,85.0 L 116.0,85.0 L 116.5,84.6 L 116.7,84.1 L 116.5,83.3 L 116.0,82.4 L 115.0,81.4 L 113.8,80.4 L 112.1,79.4 L 110.0,78.4 L 107.6,77.6 L 104.9,76.9 L 101.8,76.4 L 98.5,76.1 L 94.9,76.1 L 91.2,76.4 L 87.3,76.9 L 83.2,77.9 L 79.2,79.1 L 75.1,80.7 L 71.1,82.6 L 67.2,84.9 L 63.5,87.4 L 59.9,90.2 L 56.6,93.2 L 53.5,96.4 L 50.8,99.8 L 48.3,103.2 L 46.2,106.8 L 44.4,110.3 L 43.0,113.8 L 41.9,117.2 L 41.2,120.4 L 40.7,123.5 L 40.5,126.3 L 40.6,128.9 L 40.9,131.1 L 41.3,133.0 L 41.9,134.6 L 42.6,135.8 L 43.2,136.5 L 43.9,136.9 L 44.5,137.0 L 45.0,136.6 L 45.3,135.9 L 45.4,134.8 L 45.2,133.5 L 44.8,131.9 L 44.0,130.1 L 42.9,128.1 L 41.5,126.0 L 39.7,123.8 L 37.5,121.6 L 35.0,119.5 L 32.1,117.3 L 28.9,115.4 L 25.4,113.5 L 21.6,111.9 L 17.6,110.6 L 13.3,109.5 L 9.0,108.7 L 4.5,108.2 L 0.0,108.0 L -4.5,108.2 L -9.0,108.7 L -13.3,109.5 L -17.6,110.6 L -21.6,111.9 L -25.4,113.5 L -28.9,115.4 L -32.1,117.3 L -35.0,119.5 L -37.5,121.6 L -39.7,123.8 L -41.5,126.0 L -42.9,128.1 L -44.0,130.1 L -44.8,131.9 L -45.2,133.5 L -45.4,134.8 L -45.3,135.9 L -45.0,136.6 L -44.5,137.0 L -43.9,136.9 L -43.2,136.5 L -42.6,135.8 L -41.9,134.6 L -41.3,133.0 L -40.9,131.1 L -40.6,128.9 L -40.5,126.3 L -40.7,123.5 L -41.2,120.4 L -41.9,117.2 L -43.0,113.8 L -44.4,110.3 L -46.2,106.8 L -48.3,103.2 L -50.8,99.8 L -53.5,96.4 L -56.6,93.2 L -59.9,90.2 L -63.5,87.4 L -67.2,84.9 L -71.1,82.6 L -75.1,80.7 L -79.2,79.1 L -83.2,77.9 L -87.3,76.9 L -91.2,76.4 L -94.9,76.1 L -98.5,76.1 L -101.8,76.4 L -104.9,76.9 L -107.6,77.6 L -110.0,78.4 L -112.1,79.4 L -113.8,80.4 L -115.0,81.4 L -116.0,82.4 L -116.5,83.3 L -116.7,84.1 L -116.5,84.6 L -116.0,85.0 L -115.2,85.0 L -114.2,84.8 L -113.0,84.3 L -111.6,83.3 L -110.1,82.1 L -108.6,80.4 L -107.0,78.4 L -105.5,76.0 L -104.1,73.2 L -102.8,70.2 L -101.7,66.8 L -100.8,63.1 L -100.1,59.2 L -99.8,55.1 L -99.7,50.9 L -100.0,46.5 L -100.6,42.1 L -101.5,37.7 L -102.7,33.4 L -104.3,29.1 L -106.1,25.0 L -108.2,21.1 L -110.6,17.5 L -113.1,14.1 L -115.8,11.0 L -118.6,8.2 L -121.5,5.8 L -124.4,3.7 L -127.3,1.9 L -130.0,0.5 L -132.7,-0.5 L -135.1,-1.2 L -137.3,-1.6 L -139.3,-1.8 L -140.9,-1.7 L -142.3,-1.5 L -143.2,-1.1 L -143.8,-0.6 L -144.0,-0.0 L -143.8,0.6 L -143.2,1.1 L -142.3,1.5 L -140.9,1.7 L -139.3,1.8 L -137.3,1.6 L -135.1,1.2 L -132.7,0.5 L -130.0,-0.5 L -127.3,-1.9 L -124.4,-3.7 L -121.5,-5.8 L -118.6,-8.2 L -115.8,-11.0 L -113.1,-14.1 L -110.6,-17.5 L -108.2,-21.1 L -106.1,-25.0 L -104.3,-29.1 L -102.7,-33.4 L -101.5,-37.7 L -100.6,-42.1 L -100.0,-46.5 L -99.7,-50.9 L -99.8,-55.1 L -100.1,-59.2 L -100.8,-63.1 L -101.7,-66.8 L -102.8,-70.2 L -104.1,-73.2 L -105.5,-76.0 L -107.0,-78.4 L -108.6,-80.4 L -110.1,-82.1 L -111.6,-83.3 L -113.0,-84.3 L -114.2,-84.8 L -115.2,-85.0 L -116.0,-85.0 L -116.5,-84.6 L -116.7,-84.1 L -116.5,-83.3 L -116.0,-82.4 L -115.0,-81.4 L -113.8,-80.4 L -112.1,-79.4 L -110.0,-78.4 L -107.6,-77.6 L -104.9,-76.9 L -101.8,-76.4 L -98.5,-76.1 L -94.9,-76.1 L -91.2,-76.4 L -87.3,-76.9 L -83.2,-77.9 L -79.2,-79.1 L -75.1,-80.7 L -71.1,-82.6 L -67.2,-84.9 L -63.5,-87.4 L -59.9,-90.2 L -56.6,-93.2 L -53.5,-96.4 L -50.8,-99.8 L -48.3,-103.2 L -46.2,-106.8 L -44.4,-110.3 L -43.0,-113.8 L -41.9,-117.2 L -41.2,-120.4 L -40.7,-123.5 L -40.5,-126.3 L -40.6,-128.9 L -40.9,-131.1 L -41.3,-133.0 L -41.9,-134.6 L -42.6,-135.8 L -43.2,-136.5 L -43.9,-136.9 L -44.5,-137.0 L -45.0,-136.6 L -45.3,-135.9 L -45.4,-134.8 L -45.2,-133.5 L -44.8,-131.9 L -44.0,-130.1 L -42.9,-128.1 L -41.5,-126.0 L -39.7,-123.8 L -37.5,-121.6 L -35.0,-119.5 L -32.1,-117.3 L -28.9,-115.4 L -25.4,-113.5 L -21.6,-111.9 L -17.6,-110.6 L -13.3,-109.5 L -9.0,-108.7 L -4.5,-108.2 L 0.0,-108.0 L 4.5,-108.2 L 9.0,-108.7 L 13.3,-109.5 L 17.6,-110.6 L 21.6,-111.9 L 25.4,-113.5 L 28.9,-115.4 L 32.1,-117.3 L 35.0,-119.5 L 37.5,-121.6 L 39.7,-123.8 L 41.5,-126.0 L 42.9,-128.1 L 44.0,-130.1 L 44.8,-131.9 L 45.2,-133.5 L 45.4,-134.8 L 45.3,-135.9 L 45.0,-136.6 L 44.5,-137.0 L 43.9,-136.9 L 43.2,-136.5 L 42.6,-135.8 L 41.9,-134.6 L 41.3,-133.0 L 40.9,-131.1 L 40.6,-128.9 L 40.5,-126.3 L 40.7,-123.5 L 41.2,-120.4 L 41.9,-117.2 L 43.0,-113.8 L 44.4,-110.3 L 46.2,-106.8 L 48.3,-103.2 L 50.8,-99.8 L 53.5,-96.4 L 56.6,-93.2 L 59.9,-90.2 L 63.5,-87.4 L 67.2,-84.9 L 71.1,-82.6 L 75.1,-80.7 L 79.2,-79.1 L 83.2,-77.9 L 87.3,-76.9 L 91.2,-76.4 L 94.9,-76.1 L 98.5,-76.1 L 101.8,-76.4 L 104.9,-76.9 L 107.6,-77.6 L 110.0,-78.4 L 112.1,-79.4 L 113.8,-80.4 L 115.0,-81.4 L 116.0,-82.4 L 116.5,-83.3 L 116.7,-84.1 L 116.5,-84.6 L 116.0,-85.0 L 115.2,-85.0 L 114.2,-84.8 L 113.0,-84.3 L 111.6,-83.3 L 110.1,-82.1 L 108.6,-80.4 L 107.0,-78.4 L 105.5,-76.0 L 104.1,-73.2 L 102.8,-70.2 L 101.7,-66.8 L 100.8,-63.1 L 100.1,-59.2 L 99.8,-55.1 L 99.7,-50.9 L 100.0,-46.5 L 100.6,-42.1 L 101.5,-37.7 L 102.7,-33.4 L 104.3,-29.1 L 106.1,-25.0 L 108.2,-21.1 L 110.6,-17.5 L 113.1,-14.1 L 115.8,-11.0 L 118.6,-8.2 L 121.5,-5.8 L 124.4,-3.7 L 127.3,-1.9 L 130.0,-0.5 L 132.7,0.5 L 135.1,1.2 L 137.3,1.6 L 139.3,1.8 L 140.9,1.7 L 142.3,1.5 L 143.2,1.1 L 143.8,0.6 L 144.0,0.0 Z" fill="none" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.35"/>
-      <path d="M 144.0,0.0 L 143.8,-0.6 L 143.2,-1.1 L 142.3,-1.5 L 140.9,-1.7 L 139.3,-1.8 L 137.3,-1.6 L 135.1,-1.2 L 132.7,-0.5 L 130.0,0.5 L 127.3,1.9 L 124.4,3.7 L 121.5,5.8 L 118.6,8.2 L 115.8,11.0 L 113.1,14.1 L 110.6,17.5 L 108.2,21.1 L 106.1,25.0 L 104.3,29.1 L 102.7,33.4 L 101.5,37.7 L 100.6,42.1 L 100.0,46.5 L 99.7,50.9 L 99.8,55.1 L 100.1,59.2 L 100.8,63.1 L 101.7,66.8 L 102.8,70.2 L 104.1,73.2 L 105.5,76.0 L 107.0,78.4 L 108.6,80.4 L 110.1,82.1 L 111.6,83.3 L 113.0,84.3 L 114.2,84.8 L 115.2,85.0 L 116.0,85.0 L 116.5,84.6 L 116.7,84.1 L 116.5,83.3 L 116.0,82.4 L 115.0,81.4 L 113.8,80.4 L 112.1,79.4 L 110.0,78.4 L 107.6,77.6 L 104.9,76.9 L 101.8,76.4 L 98.5,76.1 L 94.9,76.1 L 91.2,76.4 L 87.3,76.9 L 83.2,77.9 L 79.2,79.1 L 75.1,80.7 L 71.1,82.6 L 67.2,84.9 L 63.5,87.4 L 59.9,90.2 L 56.6,93.2 L 53.5,96.4 L 50.8,99.8 L 48.3,103.2 L 46.2,106.8 L 44.4,110.3 L 43.0,113.8 L 41.9,117.2 L 41.2,120.4 L 40.7,123.5 L 40.5,126.3 L 40.6,128.9 L 40.9,131.1 L 41.3,133.0 L 41.9,134.6 L 42.6,135.8 L 43.2,136.5 L 43.9,136.9 L 44.5,137.0 L 45.0,136.6 L 45.3,135.9 L 45.4,134.8 L 45.2,133.5 L 44.8,131.9 L 44.0,130.1 L 42.9,128.1 L 41.5,126.0 L 39.7,123.8 L 37.5,121.6 L 35.0,119.5 L 32.1,117.3 L 28.9,115.4 L 25.4,113.5 L 21.6,111.9 L 17.6,110.6 L 13.3,109.5 L 9.0,108.7 L 4.5,108.2 L 0.0,108.0 L -4.5,108.2 L -9.0,108.7 L -13.3,109.5 L -17.6,110.6 L -21.6,111.9 L -25.4,113.5 L -28.9,115.4 L -32.1,117.3 L -35.0,119.5 L -37.5,121.6 L -39.7,123.8 L -41.5,126.0 L -42.9,128.1 L -44.0,130.1 L -44.8,131.9 L -45.2,133.5 L -45.4,134.8 L -45.3,135.9 L -45.0,136.6 L -44.5,137.0 L -43.9,136.9 L -43.2,136.5 L -42.6,135.8 L -41.9,134.6 L -41.3,133.0 L -40.9,131.1 L -40.6,128.9 L -40.5,126.3 L -40.7,123.5 L -41.2,120.4 L -41.9,117.2 L -43.0,113.8 L -44.4,110.3 L -46.2,106.8 L -48.3,103.2 L -50.8,99.8 L -53.5,96.4 L -56.6,93.2 L -59.9,90.2 L -63.5,87.4 L -67.2,84.9 L -71.1,82.6 L -75.1,80.7 L -79.2,79.1 L -83.2,77.9 L -87.3,76.9 L -91.2,76.4 L -94.9,76.1 L -98.5,76.1 L -101.8,76.4 L -104.9,76.9 L -107.6,77.6 L -110.0,78.4 L -112.1,79.4 L -113.8,80.4 L -115.0,81.4 L -116.0,82.4 L -116.5,83.3 L -116.7,84.1 L -116.5,84.6 L -116.0,85.0 L -115.2,85.0 L -114.2,84.8 L -113.0,84.3 L -111.6,83.3 L -110.1,82.1 L -108.6,80.4 L -107.0,78.4 L -105.5,76.0 L -104.1,73.2 L -102.8,70.2 L -101.7,66.8 L -100.8,63.1 L -100.1,59.2 L -99.8,55.1 L -99.7,50.9 L -100.0,46.5 L -100.6,42.1 L -101.5,37.7 L -102.7,33.4 L -104.3,29.1 L -106.1,25.0 L -108.2,21.1 L -110.6,17.5 L -113.1,14.1 L -115.8,11.0 L -118.6,8.2 L -121.5,5.8 L -124.4,3.7 L -127.3,1.9 L -130.0,0.5 L -132.7,-0.5 L -135.1,-1.2 L -137.3,-1.6 L -139.3,-1.8 L -140.9,-1.7 L -142.3,-1.5 L -143.2,-1.1 L -143.8,-0.6 L -144.0,-0.0 L -143.8,0.6 L -143.2,1.1 L -142.3,1.5 L -140.9,1.7 L -139.3,1.8 L -137.3,1.6 L -135.1,1.2 L -132.7,0.5 L -130.0,-0.5 L -127.3,-1.9 L -124.4,-3.7 L -121.5,-5.8 L -118.6,-8.2 L -115.8,-11.0 L -113.1,-14.1 L -110.6,-17.5 L -108.2,-21.1 L -106.1,-25.0 L -104.3,-29.1 L -102.7,-33.4 L -101.5,-37.7 L -100.6,-42.1 L -100.0,-46.5 L -99.7,-50.9 L -99.8,-55.1 L -100.1,-59.2 L -100.8,-63.1 L -101.7,-66.8 L -102.8,-70.2 L -104.1,-73.2 L -105.5,-76.0 L -107.0,-78.4 L -108.6,-80.4 L -110.1,-82.1 L -111.6,-83.3 L -113.0,-84.3 L -114.2,-84.8 L -115.2,-85.0 L -116.0,-85.0 L -116.5,-84.6 L -116.7,-84.1 L -116.5,-83.3 L -116.0,-82.4 L -115.0,-81.4 L -113.8,-80.4 L -112.1,-79.4 L -110.0,-78.4 L -107.6,-77.6 L -104.9,-76.9 L -101.8,-76.4 L -98.5,-76.1 L -94.9,-76.1 L -91.2,-76.4 L -87.3,-76.9 L -83.2,-77.9 L -79.2,-79.1 L -75.1,-80.7 L -71.1,-82.6 L -67.2,-84.9 L -63.5,-87.4 L -59.9,-90.2 L -56.6,-93.2 L -53.5,-96.4 L -50.8,-99.8 L -48.3,-103.2 L -46.2,-106.8 L -44.4,-110.3 L -43.0,-113.8 L -41.9,-117.2 L -41.2,-120.4 L -40.7,-123.5 L -40.5,-126.3 L -40.6,-128.9 L -40.9,-131.1 L -41.3,-133.0 L -41.9,-134.6 L -42.6,-135.8 L -43.2,-136.5 L -43.9,-136.9 L -44.5,-137.0 L -45.0,-136.6 L -45.3,-135.9 L -45.4,-134.8 L -45.2,-133.5 L -44.8,-131.9 L -44.0,-130.1 L -42.9,-128.1 L -41.5,-126.0 L -39.7,-123.8 L -37.5,-121.6 L -35.0,-119.5 L -32.1,-117.3 L -28.9,-115.4 L -25.4,-113.5 L -21.6,-111.9 L -17.6,-110.6 L -13.3,-109.5 L -9.0,-108.7 L -4.5,-108.2 L 0.0,-108.0 L 4.5,-108.2 L 9.0,-108.7 L 13.3,-109.5 L 17.6,-110.6 L 21.6,-111.9 L 25.4,-113.5 L 28.9,-115.4 L 32.1,-117.3 L 35.0,-119.5 L 37.5,-121.6 L 39.7,-123.8 L 41.5,-126.0 L 42.9,-128.1 L 44.0,-130.1 L 44.8,-131.9 L 45.2,-133.5 L 45.4,-134.8 L 45.3,-135.9 L 45.0,-136.6 L 44.5,-137.0 L 43.9,-136.9 L 43.2,-136.5 L 42.6,-135.8 L 41.9,-134.6 L 41.3,-133.0 L 40.9,-131.1 L 40.6,-128.9 L 40.5,-126.3 L 40.7,-123.5 L 41.2,-120.4 L 41.9,-117.2 L 43.0,-113.8 L 44.4,-110.3 L 46.2,-106.8 L 48.3,-103.2 L 50.8,-99.8 L 53.5,-96.4 L 56.6,-93.2 L 59.9,-90.2 L 63.5,-87.4 L 67.2,-84.9 L 71.1,-82.6 L 75.1,-80.7 L 79.2,-79.1 L 83.2,-77.9 L 87.3,-76.9 L 91.2,-76.4 L 94.9,-76.1 L 98.5,-76.1 L 101.8,-76.4 L 104.9,-76.9 L 107.6,-77.6 L 110.0,-78.4 L 112.1,-79.4 L 113.8,-80.4 L 115.0,-81.4 L 116.0,-82.4 L 116.5,-83.3 L 116.7,-84.1 L 116.5,-84.6 L 116.0,-85.0 L 115.2,-85.0 L 114.2,-84.8 L 113.0,-84.3 L 111.6,-83.3 L 110.1,-82.1 L 108.6,-80.4 L 107.0,-78.4 L 105.5,-76.0 L 104.1,-73.2 L 102.8,-70.2 L 101.7,-66.8 L 100.8,-63.1 L 100.1,-59.2 L 99.8,-55.1 L 99.7,-50.9 L 100.0,-46.5 L 100.6,-42.1 L 101.5,-37.7 L 102.7,-33.4 L 104.3,-29.1 L 106.1,-25.0 L 108.2,-21.1 L 110.6,-17.5 L 113.1,-14.1 L 115.8,-11.0 L 118.6,-8.2 L 121.5,-5.8 L 124.4,-3.7 L 127.3,-1.9 L 130.0,-0.5 L 132.7,0.5 L 135.1,1.2 L 137.3,1.6 L 139.3,1.8 L 140.9,1.7 L 142.3,1.5 L 143.2,1.1 L 143.8,0.6 L 144.0,0.0 Z" fill="none" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.15"/>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="90s" repeatCount="indefinite"/>
-    </g>
-
-    <!-- Track 2: Inner Hypocycloid Guilloché Rosette (R=110, 5 lobes) Rotating Counter-Clockwise -->
-    <g>
-      <path d="M 104.0,0.0 L 103.9,0.5 L 103.7,1.0 L 103.3,1.5 L 102.8,2.1 L 102.1,2.7 L 101.3,3.3 L 100.4,4.0 L 99.3,4.7 L 98.1,5.5 L 96.8,6.4 L 95.3,7.4 L 93.8,8.4 L 92.2,9.5 L 90.4,10.7 L 88.6,12.0 L 86.8,13.4 L 84.8,14.8 L 82.8,16.4 L 80.8,18.1 L 78.7,19.9 L 76.6,21.8 L 74.5,23.7 L 72.4,25.8 L 70.3,27.9 L 68.2,30.1 L 66.1,32.4 L 64.1,34.8 L 62.1,37.3 L 60.1,39.8 L 58.2,42.3 L 56.4,44.9 L 54.6,47.5 L 52.9,50.2 L 51.3,52.9 L 49.7,55.6 L 48.3,58.2 L 46.9,60.9 L 45.6,63.5 L 44.4,66.2 L 43.2,68.7 L 42.2,71.2 L 41.2,73.7 L 40.3,76.1 L 39.5,78.4 L 38.8,80.6 L 38.1,82.7 L 37.5,84.7 L 37.0,86.6 L 36.5,88.4 L 36.0,90.1 L 35.6,91.6 L 35.2,93.0 L 34.8,94.2 L 34.5,95.3 L 34.1,96.3 L 33.8,97.1 L 33.4,97.8 L 33.0,98.3 L 32.6,98.7 L 32.1,98.9 L 31.6,99.0 L 31.1,98.9 L 30.5,98.7 L 29.8,98.4 L 29.0,98.0 L 28.2,97.4 L 27.2,96.7 L 26.2,95.9 L 25.1,95.0 L 23.8,94.0 L 22.5,93.0 L 21.0,91.8 L 19.5,90.6 L 17.8,89.3 L 16.0,88.0 L 14.1,86.6 L 12.1,85.3 L 10.0,83.8 L 7.7,82.4 L 5.4,81.0 L 3.0,79.6 L 0.5,78.2 L -2.1,76.8 L -4.8,75.5 L -7.6,74.2 L -10.4,72.9 L -13.3,71.7 L -16.3,70.6 L -19.2,69.5 L -22.2,68.5 L -25.3,67.5 L -28.3,66.7 L -31.4,65.9 L -34.4,65.1 L -37.5,64.5 L -40.5,63.9 L -43.4,63.4 L -46.3,63.0 L -49.2,62.6 L -52.0,62.4 L -54.7,62.1 L -57.4,62.0 L -59.9,61.9 L -62.3,61.8 L -64.7,61.8 L -66.9,61.8 L -69.0,61.9 L -71.0,61.9 L -72.8,62.0 L -74.5,62.1 L -76.1,62.1 L -77.6,62.2 L -78.9,62.2 L -80.0,62.2 L -81.0,62.2 L -81.9,62.1 L -82.7,62.0 L -83.3,61.8 L -83.8,61.5 L -84.1,61.1 L -84.4,60.7 L -84.5,60.1 L -84.5,59.5 L -84.4,58.7 L -84.2,57.9 L -83.9,56.9 L -83.6,55.8 L -83.1,54.5 L -82.6,53.2 L -82.1,51.7 L -81.5,50.1 L -80.8,48.4 L -80.1,46.5 L -79.5,44.5 L -78.7,42.4 L -78.0,40.2 L -77.3,37.8 L -76.7,35.4 L -76.0,32.8 L -75.4,30.2 L -74.8,27.4 L -74.2,24.6 L -73.7,21.7 L -73.3,18.7 L -72.9,15.7 L -72.6,12.6 L -72.3,9.5 L -72.1,6.4 L -72.0,3.2 L -72.0,0.0 L -72.0,-3.2 L -72.1,-6.4 L -72.3,-9.5 L -72.6,-12.6 L -72.9,-15.7 L -73.3,-18.7 L -73.7,-21.7 L -74.2,-24.6 L -74.8,-27.4 L -75.4,-30.2 L -76.0,-32.8 L -76.7,-35.4 L -77.3,-37.8 L -78.0,-40.2 L -78.7,-42.4 L -79.5,-44.5 L -80.1,-46.5 L -80.8,-48.4 L -81.5,-50.1 L -82.1,-51.7 L -82.6,-53.2 L -83.1,-54.5 L -83.6,-55.8 L -83.9,-56.9 L -84.2,-57.9 L -84.4,-58.7 L -84.5,-59.5 L -84.5,-60.1 L -84.4,-60.7 L -84.1,-61.1 L -83.8,-61.5 L -83.3,-61.8 L -82.7,-62.0 L -81.9,-62.1 L -81.0,-62.2 L -80.0,-62.2 L -78.9,-62.2 L -77.6,-62.2 L -76.1,-62.1 L -74.5,-62.1 L -72.8,-62.0 L -71.0,-61.9 L -69.0,-61.9 L -66.9,-61.8 L -64.7,-61.8 L -62.3,-61.8 L -59.9,-61.9 L -57.4,-62.0 L -54.7,-62.1 L -52.0,-62.4 L -49.2,-62.6 L -46.3,-63.0 L -43.4,-63.4 L -40.5,-63.9 L -37.5,-64.5 L -34.4,-65.1 L -31.4,-65.9 L -28.3,-66.7 L -25.3,-67.5 L -22.2,-68.5 L -19.2,-69.5 L -16.3,-70.6 L -13.3,-71.7 L -10.4,-72.9 L -7.6,-74.2 L -4.8,-75.5 L -2.1,-76.8 L 0.5,-78.2 L 3.0,-79.6 L 5.4,-81.0 L 7.7,-82.4 L 10.0,-83.8 L 12.1,-85.3 L 14.1,-86.6 L 16.0,-88.0 L 17.8,-89.3 L 19.5,-90.6 L 21.0,-91.8 L 22.5,-93.0 L 23.8,-94.0 L 25.1,-95.0 L 26.2,-95.9 L 27.2,-96.7 L 28.2,-97.4 L 29.0,-98.0 L 29.8,-98.4 L 30.5,-98.7 L 31.1,-98.9 L 31.6,-99.0 L 32.1,-98.9 L 32.6,-98.7 L 33.0,-98.3 L 33.4,-97.8 L 33.8,-97.1 L 34.1,-96.3 L 34.5,-95.3 L 34.8,-94.2 L 35.2,-93.0 L 35.6,-91.6 L 36.0,-90.1 L 36.5,-88.4 L 37.0,-86.6 L 37.5,-84.7 L 38.1,-82.7 L 38.8,-80.6 L 39.5,-78.4 L 40.3,-76.1 L 41.2,-73.7 L 42.2,-71.2 L 43.2,-68.7 L 44.4,-66.2 L 45.6,-63.5 L 46.9,-60.9 L 48.3,-58.2 L 49.7,-55.6 L 51.3,-52.9 L 52.9,-50.2 L 54.6,-47.5 L 56.4,-44.9 L 58.2,-42.3 L 60.1,-39.8 L 62.1,-37.3 L 64.1,-34.8 L 66.1,-32.4 L 68.2,-30.1 L 70.3,-27.9 L 72.4,-25.8 L 74.5,-23.7 L 76.6,-21.8 L 78.7,-19.9 L 80.8,-18.1 L 82.8,-16.4 L 84.8,-14.8 L 86.8,-13.4 L 88.6,-12.0 L 90.4,-10.7 L 92.2,-9.5 L 93.8,-8.4 L 95.3,-7.4 L 96.8,-6.4 L 98.1,-5.5 L 99.3,-4.7 L 100.4,-4.0 L 101.3,-3.3 L 102.1,-2.7 L 102.8,-2.1 L 103.3,-1.5 L 103.7,-1.0 L 103.9,-0.5 L 104.0,0.0 Z" fill="none" stroke="#2dd4bf" stroke-width="0.9" stroke-opacity="0.3"/>
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="60s" repeatCount="indefinite"/>
-    </g>
-
-    <!-- Track 3: Outer Precision Degree Graduation Ring (R=152) -->
-    <g>
-      <circle cx="0" cy="0" r="152" fill="none" stroke="#1e293b" stroke-width="1.2"/>
-      <circle cx="0" cy="0" r="152" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="2 14" stroke-opacity="0.8"/>
-      <!-- Cardinal Calibrations -->
-      <circle cx="0" cy="-152" r="3" fill="#38bdf8" filter="url(#bloom)"/>
-      <circle cx="152" cy="0" r="3" fill="#38bdf8" filter="url(#bloom)"/>
-      <circle cx="0" cy="152" r="3" fill="#38bdf8" filter="url(#bloom)"/>
-      <circle cx="-152" cy="0" r="3" fill="#38bdf8" filter="url(#bloom)"/>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="72s" repeatCount="indefinite"/>
-    </g>
-
-    <!-- Track 4: 3D Isometric Armillary Gyroscope Ring Alpha (Tilted 35°) -->
-    <g transform="rotate(35)">
-      <ellipse cx="0" cy="0" rx="132" ry="52" fill="none" stroke="#818cf8" stroke-width="1.4" stroke-dasharray="14 8" stroke-opacity="0.75"/>
-      <!-- Orbital Weight A -->
-      <g>
-        <circle cx="132" cy="0" r="3.5" fill="#38bdf8" filter="url(#bloom)"/>
-        <circle cx="132" cy="0" r="1.5" fill="#ffffff"/>
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="indefinite"/>
-      </g>
-      <!-- Orbital Weight B -->
-      <g>
-        <circle cx="-132" cy="0" r="3" fill="#2dd4bf" filter="url(#bloom)"/>
-        <animateTransform attributeName="transform" type="rotate" from="180" to="540" dur="12s" repeatCount="indefinite"/>
-      </g>
-      <animateTransform attributeName="transform" type="rotate" from="35" to="395" dur="42s" repeatCount="indefinite"/>
-    </g>
-
-    <!-- Track 5: 3D Isometric Armillary Gyroscope Ring Beta (Tilted -40° Counter-Rotating) -->
-    <g transform="rotate(-40)">
-      <ellipse cx="0" cy="0" rx="120" ry="46" fill="none" stroke="#2dd4bf" stroke-width="1.2" stroke-dasharray="8 6" stroke-opacity="0.6"/>
-      <!-- Orbiting Particle C -->
-      <g>
-        <circle cx="120" cy="0" r="3" fill="#a855f7" filter="url(#bloom)"/>
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="16s" repeatCount="indefinite"/>
-      </g>
-      <animateTransform attributeName="transform" type="rotate" from="-40" to="-400" dur="36s" repeatCount="indefinite"/>
-    </g>
-
-    <!-- Track 6: Mechanical Tourbillon Escapement Cage & Oscillating Balance Wheel -->
-    <g>
-      <!-- Outer Escapement Frame (R=72) with Gear Teeth Teeth Profile -->
-      <circle cx="0" cy="0" r="72" fill="#040914" fill-opacity="0.9" stroke="url(#horology-gold)" stroke-width="1.4"/>
-      <circle cx="0" cy="0" r="72" fill="none" stroke="#eab308" stroke-width="3" stroke-dasharray="2 8" stroke-opacity="0.8"/>
-
-      <!-- Oscillating 3-Spoke Balance Wheel (Swinging back and forth 45° to -45° at 1.2s cadence) -->
-      <g>
-        <circle cx="0" cy="0" r="54" fill="none" stroke="url(#horology-gold)" stroke-width="2"/>
-        <circle cx="0" cy="0" r="54" fill="none" stroke="#ffffff" stroke-width="0.8" stroke-opacity="0.4"/>
-        <!-- 3 Curved Spokes -->
-        <path d="M 0 0 Q 15 25, 46.7 27" fill="none" stroke="url(#horology-gold)" stroke-width="1.8"/>
-        <path d="M 0 0 Q -30 10, -46.7 27" fill="none" stroke="url(#horology-gold)" stroke-width="1.8"/>
-        <path d="M 0 0 Q 15 -35, 0 -54" fill="none" stroke="url(#horology-gold)" stroke-width="1.8"/>
-        <!-- Balance Screws on Wheel Rim -->
-        <circle cx="54" cy="0" r="1.8" fill="#ffffff"/>
-        <circle cx="-54" cy="0" r="1.8" fill="#ffffff"/>
-        <circle cx="0" cy="54" r="1.8" fill="#ffffff"/>
-        <circle cx="0" cy="-54" r="1.8" fill="#ffffff"/>
-        <!-- Tourbillon Oscillating Motion Invariant -->
-        <animateTransform attributeName="transform" type="rotate"
-          values="0; 50; 0; -50; 0"
-          keyTimes="0; 0.25; 0.5; 0.75; 1"
-          dur="1.2s" repeatCount="indefinite"/>
-      </g>
-
-      <!-- Center Dynamic Radar Sweeping Prism Scanner (R=36) -->
-      <g>
-        <circle cx="0" cy="0" r="36" fill="#02060f" stroke="#38bdf8" stroke-width="1"/>
-        <circle cx="0" cy="0" r="22" fill="none" stroke="#1e3a5f" stroke-width="0.6"/>
-        <line x1="-36" y1="0" x2="36" y2="0" stroke="#1e3a5f" stroke-width="0.6"/>
-        <line x1="0" y1="-36" x2="0" y2="36" stroke="#1e3a5f" stroke-width="0.6"/>
-
-        <!-- 360-Degree Continuous Radar Phosphor Sweep -->
-        <g>
-          <path d="M 0 0 L 36 0 A 36 36 0 0 1 0 36 Z" fill="url(#radar-phosphor)"/>
-          <line x1="0" y1="0" x2="36" y2="0" stroke="#38bdf8" stroke-width="1.6" filter="url(#bloom)"/>
-          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3.6s" repeatCount="indefinite"/>
-        </g>
-
-        <!-- Quantum Singularity Center Eye -->
-        <circle cx="0" cy="0" r="5" fill="#38bdf8" filter="url(#bloom)">
-          <animate attributeName="r" values="3.8; 6.2; 3.8" dur="1.8s" repeatCount="indefinite"/>
-        </circle>
-        <circle cx="0" cy="0" r="2" fill="#ffffff"/>
-      </g>
-    </g>
-
-    <!-- Calibration Outer Inscriptions -->
-    <text x="0" y="-160" text-anchor="middle" fill="#38bdf8" font-size="8" font-weight="700" letter-spacing="1.5">000° ZENITH</text>
-    <text x="164" y="3" fill="#64748b" font-size="7.5" font-weight="600">090°</text>
-    <text x="0" y="167" text-anchor="middle" fill="#64748b" font-size="7.5" font-weight="600">180° NADIR</text>
-    <text x="-182" y="3" fill="#64748b" font-size="7.5" font-weight="600">270°</text>
-  </g>
-
-  <!-- ==================== LASER FIBER-OPTIC CIRCUIT TRACES ==================== -->
-  <g>
-    <!-- Circuit to Pillar 01 -->
-    <path d="M 585 240 L 510 240 L 480 230 L 48 230" fill="none" stroke="#1e293b" stroke-width="1"/>
-    <path d="M 585 240 L 510 240 L 480 230 L 48 230" fill="none" stroke="#2dd4bf" stroke-width="1.4" stroke-dasharray="45 320" stroke-linecap="round">
-      <animate attributeName="stroke-dashoffset" values="365; 0" dur="3.2s" repeatCount="indefinite"/>
-    </path>
-    <circle cx="480" cy="230" r="2.8" fill="#2dd4bf" filter="url(#bloom)"/>
-
-    <!-- Circuit to Pillar 02 -->
-    <path d="M 600 300 L 510 300 L 480 310 L 48 310" fill="none" stroke="#1e293b" stroke-width="1"/>
-    <path d="M 600 300 L 510 300 L 480 310 L 48 310" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="45 320" stroke-linecap="round">
-      <animate attributeName="stroke-dashoffset" values="365; 0" dur="3.8s" repeatCount="indefinite"/>
-    </path>
-    <circle cx="480" cy="310" r="2.8" fill="#38bdf8" filter="url(#bloom)"/>
-
-    <!-- Circuit to Pillar 03 -->
-    <path d="M 625 355 L 510 375 L 480 390 L 48 390" fill="none" stroke="#1e293b" stroke-width="1"/>
-    <path d="M 625 355 L 510 375 L 480 390 L 48 390" fill="none" stroke="#818cf8" stroke-width="1.4" stroke-dasharray="45 320" stroke-linecap="round">
-      <animate attributeName="stroke-dashoffset" values="365; 0" dur="4.6s" repeatCount="indefinite"/>
-    </path>
-    <circle cx="480" cy="390" r="2.8" fill="#818cf8" filter="url(#bloom)"/>
-  </g>
-
-  <!-- ==================== HAUTE HORLOGERIE ENGINEERING TRIAD (LEFT) ==================== -->
+  <!-- ==================== ARCHITECTURE TRIAD (LEFT: Y 255-430) ==================== -->
   <!-- Pillar 01: Kernel & Low-Level -->
-  <g transform="translate(48, 204)">
-    <polygon points="0,0 8,-5 16,0 8,5" fill="#2dd4bf"/>
-    <text x="24" y="4.5" fill="#2dd4bf" font-size="11.5" font-weight="800" letter-spacing="1.8">01 // KERNEL ARCHITECTURE &amp; HARDWARE INTERNALS</text>
-    <text x="450" y="4.5" text-anchor="end" fill="#64748b" font-size="9" font-weight="700">RING-0 SPECS</text>
+  <g transform="translate(50, 255)">
+    <!-- Header with Diamond Pip -->
+    <polygon points="0,5 6,0 12,5 6,10" fill="#2dd4bf"/>
+    <text x="20" y="8.5" fill="#2dd4bf" font-size="11" font-weight="800" letter-spacing="1.5">01 // KERNEL ARCHITECTURE &amp; HARDWARE INTERNALS</text>
+    <text x="444" y="8.5" text-anchor="end" fill="#64748b" font-size="9" font-weight="700">RING-0 SPECS</text>
 
-    <!-- Floating Badgeless Crystal Chips -->
-    <g transform="translate(0, 16)">
+    <!-- Chip Row at y=20 (Cleanly separated, NO lines crossing!) -->
+    <g transform="translate(0, 20)">
       <g transform="translate(0, 0)">
-        <rect width="76" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="38" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">Modern C++23</text>
+        <rect width="80" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="40" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Modern C++23</text>
       </g>
-      <g transform="translate(82, 0)">
-        <rect width="70" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="35" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">Rust 1.75+</text>
+      <g transform="translate(86, 0)">
+        <rect width="74" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="37" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Rust 1.75+</text>
       </g>
-      <g transform="translate(158, 0)">
-        <rect width="84" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="42" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">x86-64 ASM</text>
+      <g transform="translate(166, 0)">
+        <rect width="80" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="40" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">x86-64 ASM</text>
       </g>
-      <g transform="translate(248, 0)">
-        <rect width="98" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="49" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">WinInternals</text>
+      <g transform="translate(252, 0)">
+        <rect width="88" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="44" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">WinInternals</text>
       </g>
-      <g transform="translate(352, 0)">
-        <rect width="118" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="59" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">Indirect Syscalls</text>
+      <g transform="translate(346, 0)">
+        <rect width="98" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="49" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Direct Syscalls</text>
       </g>
     </g>
   </g>
 
   <!-- Pillar 02: Binary Reverse & Defense Evasion -->
-  <g transform="translate(48, 284)">
-    <polygon points="0,0 8,-5 16,0 8,5" fill="#38bdf8"/>
-    <text x="24" y="4.5" fill="#38bdf8" font-size="11.5" font-weight="800" letter-spacing="1.8">02 // BINARY REVERSE ENGINEERING &amp; EVASION TRADECRAFT</text>
-    <text x="450" y="4.5" text-anchor="end" fill="#64748b" font-size="9" font-weight="700">STEALTH 20+ LAYERS</text>
+  <g transform="translate(50, 320)">
+    <!-- Header with Diamond Pip -->
+    <polygon points="0,5 6,0 12,5 6,10" fill="#38bdf8"/>
+    <text x="20" y="8.5" fill="#38bdf8" font-size="11" font-weight="800" letter-spacing="1.5">02 // BINARY REVERSE ENGINEERING &amp; EVASION</text>
+    <text x="444" y="8.5" text-anchor="end" fill="#64748b" font-size="9" font-weight="700">STEALTH 20+ LAYERS</text>
 
-    <!-- Floating Badgeless Crystal Chips -->
-    <g transform="translate(0, 16)">
+    <!-- Chip Row at y=20 -->
+    <g transform="translate(0, 20)">
       <g transform="translate(0, 0)">
-        <rect width="90" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="45" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">Mandiant CAPA</text>
+        <rect width="88" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="44" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Mandiant CAPA</text>
       </g>
-      <g transform="translate(96, 0)">
-        <rect width="84" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="42" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">IDA Pro &amp; REA</text>
+      <g transform="translate(94, 0)">
+        <rect width="82" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="41" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">IDA Pro &amp; REA</text>
       </g>
-      <g transform="translate(186, 0)">
-        <rect width="88" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="44" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">VEH DR0-DR3</text>
+      <g transform="translate(182, 0)">
+        <rect width="84" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="42" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">VEH DR0-DR3</text>
       </g>
-      <g transform="translate(280, 0)">
-        <rect width="98" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="49" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">Process Ghosting</text>
+      <g transform="translate(272, 0)">
+        <rect width="96" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="48" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Process Ghosting</text>
       </g>
-      <g transform="translate(384, 0)">
-        <rect width="86" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="43" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">PAGE_GUARD</text>
+      <g transform="translate(374, 0)">
+        <rect width="84" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="42" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">PAGE_GUARD</text>
       </g>
     </g>
   </g>
 
   <!-- Pillar 03: Ultra-Low Latency Concurrency -->
-  <g transform="translate(48, 364)">
-    <polygon points="0,0 8,-5 16,0 8,5" fill="#818cf8"/>
-    <text x="24" y="4.5" fill="#818cf8" font-size="11.5" font-weight="800" letter-spacing="1.8">03 // ULTRA-LOW LATENCY CONCURRENCY &amp; SWARM DAG</text>
-    <text x="450" y="4.5" text-anchor="end" fill="#64748b" font-size="9" font-weight="700">SUB-MICROSECOND</text>
+  <g transform="translate(50, 385)">
+    <!-- Header with Diamond Pip -->
+    <polygon points="0,5 6,0 12,5 6,10" fill="#818cf8"/>
+    <text x="20" y="8.5" fill="#818cf8" font-size="11" font-weight="800" letter-spacing="1.5">03 // ULTRA-LOW LATENCY CONCURRENCY &amp; SWARM</text>
+    <text x="444" y="8.5" text-anchor="end" fill="#64748b" font-size="9" font-weight="700">SUB-MICROSECOND</text>
 
-    <!-- Floating Badgeless Crystal Chips -->
-    <g transform="translate(0, 16)">
+    <!-- Chip Row at y=20 -->
+    <g transform="translate(0, 20)">
       <g transform="translate(0, 0)">
-        <rect width="90" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="45" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">Lock-Free SPSC</text>
+        <rect width="88" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="44" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Lock-Free SPSC</text>
       </g>
-      <g transform="translate(96, 0)">
-        <rect width="86" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="43" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">MPMC Queue</text>
+      <g transform="translate(94, 0)">
+        <rect width="84" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="42" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">MPMC Queue</text>
       </g>
-      <g transform="translate(188, 0)">
-        <rect width="92" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="46" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">alignas(64)</text>
+      <g transform="translate(184, 0)">
+        <rect width="82" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="41" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">alignas(64)</text>
       </g>
-      <g transform="translate(286, 0)">
-        <rect width="92" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="46" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">Latency P99.9</text>
+      <g transform="translate(272, 0)">
+        <rect width="88" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="44" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Latency P99.9</text>
       </g>
-      <g transform="translate(384, 0)">
-        <rect width="86" height="22" rx="4" fill="#0b162c" stroke="#1d3557" stroke-width="0.8"/>
-        <text x="43" y="14.8" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">30 Native MCP</text>
+      <g transform="translate(366, 0)">
+        <rect width="82" height="22" rx="4" fill="#091322" stroke="#1e3454" stroke-width="0.8"/>
+        <text x="41" y="14.5" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">30 Native MCP</text>
       </g>
     </g>
   </g>
 
-  <!-- ==================== LAYER 3: QUANTUM HARMONIC SPECTRUM ANALYZER ==================== -->
-  <g transform="translate(48, 435)">
+  <!-- ==================== OPTICAL BUS & CIRCUIT TRACES (DEDICATED PORT BUS) ==================== -->
+  <!-- A vertical optical bus at x=505 with dedicated ports at y=285, 350, 415. Zero line crosses through text! -->
+  <g>
+    <!-- Vertical Data Bus Line -->
+    <line x1="505" y1="265" x2="505" y2="435" stroke="#1e3a5f" stroke-width="1.2" stroke-dasharray="3 3"/>
+    
+    <!-- Optical Port 1 (Kernel) -->
+    <circle cx="505" cy="285" r="3.5" fill="#2dd4bf" filter="url(#bloom)"/>
+    <path d="M 505 285 L 565 285 L 595 270" fill="none" stroke="#2dd4bf" stroke-width="1.4" stroke-dasharray="25 150">
+      <animate attributeName="stroke-dashoffset" values="175; 0" dur="2.8s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Optical Port 2 (Evasion) -->
+    <circle cx="505" cy="350" r="3.5" fill="#38bdf8" filter="url(#bloom)"/>
+    <path d="M 505 350 L 565 350 L 595 320" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="25 150">
+      <animate attributeName="stroke-dashoffset" values="175; 0" dur="3.4s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Optical Port 3 (Concurrency) -->
+    <circle cx="505" cy="415" r="3.5" fill="#818cf8" filter="url(#bloom)"/>
+    <path d="M 505 415 L 565 415 L 610 365" fill="none" stroke="#818cf8" stroke-width="1.4" stroke-dasharray="25 150">
+      <animate attributeName="stroke-dashoffset" values="175; 0" dur="4.0s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- ==================== THE LIVING 3D CYBERNETIC TOURBILLON & ASTROLABE (RIGHT) ==================== -->
+  <!-- Mathematical Center: (cx = 745, cy = 265) -->
+  <g transform="translate(745, 265)">
+    <!-- Core Ambient Photosphere Glow -->
+    <circle cx="0" cy="0" r="160" fill="url(#tourbillon-core-glow)"/>
+
+    <!-- Track 1: Outer Hypocycloid Guilloché Rosette (R=132, 12 lobes) Rotating Clockwise -->
+    <g>
+      <path d="M 128.0,0.0 L 127.9,0.4 L 127.7,0.7 L 127.2,1.1 L 126.6,1.5 L 125.9,2.0 L 125.0,2.5 L 123.9,3.1 L 122.7,3.7 L 121.4,4.5 L 119.9,5.3 L 118.3,6.2 L 116.6,7.3 L 114.8,8.4 L 112.9,9.7 L 110.9,11.1 L 108.9,12.6 L 106.8,14.2 L 104.6,16.0 L 102.4,17.9 L 100.2,19.9 L 98.0,22.0 L 95.8,24.3 L 93.6,26.7 L 91.5,29.2 L 89.4,31.7 L 87.3,34.4 L 85.3,37.2 L 83.3,40.1 L 81.5,43.0 L 79.7,46.0 L 78.0,49.0 L 76.4,52.1 L 74.9,55.3 L 73.5,58.4 L 72.2,61.5 L 71.0,64.7 L 69.9,67.8 L 69.0,70.8 L 68.1,73.9 L 67.4,76.9 L 66.7,79.8 L 66.2,82.6 L 65.7,85.3 L 65.3,88.0 L 65.1,90.5 L 64.8,92.9 L 64.7,95.2 L 64.6,97.3 L 64.6,99.3 L 64.6,101.2 L 64.6,102.9 L 64.6,104.4 L 64.6,105.8 L 64.7,107.0 L 64.7,108.0 L 64.6,108.9 L 64.6,109.6 L 64.4,110.2 L 64.3,110.6 L 64.0,110.9 L 63.7,111.0 L 63.2,110.9 L 62.7,110.7 L 62.0,110.4 L 61.2,110.0 L 60.3,109.5 L 59.3,108.9 L 58.1,108.1 L 56.8,107.4 L 55.3,106.5 L 53.7,105.6 L 52.0,104.6 L 50.1,103.6 L 48.0,102.6 L 45.9,101.6 L 43.5,100.6 L 41.1,99.6 L 38.5,98.6 L 35.7,97.7 L 32.9,96.8 L 29.9,95.9 L 26.9,95.1 L 23.7,94.4 L 20.5,93.8 L 17.2,93.3 L 13.8,92.8 L 10.4,92.5 L 7.0,92.2 L 3.5,92.1 L -0.0,92.0 L -3.5,92.1 L -7.0,92.2 L -10.4,92.5 L -13.8,92.8 L -17.2,93.3 L -20.5,93.8 L -23.7,94.4 L -26.9,95.1 L -29.9,95.9 L -32.9,96.8 L -35.7,97.7 L -38.5,98.6 L -41.1,99.6 L -43.5,100.6 L -45.9,101.6 L -48.0,102.6 L -50.1,103.6 L -52.0,104.6 L -53.7,105.6 L -55.3,106.5 L -56.8,107.4 L -58.1,108.1 L -59.3,108.9 L -60.3,109.5 L -61.2,110.0 L -62.0,110.4 L -62.7,110.7 L -63.2,110.9 L -63.7,111.0 L -64.0,110.9 L -64.3,110.6 L -64.4,110.2 L -64.6,109.6 L -64.6,108.9 L -64.7,108.0 L -64.7,107.0 L -64.6,105.8 L -64.6,104.4 L -64.6,102.9 L -64.6,101.2 L -64.6,99.3 L -64.6,97.3 L -64.7,95.2 L -64.8,92.9 L -65.1,90.5 L -65.3,88.0 L -65.7,85.3 L -66.2,82.6 L -66.7,79.8 L -67.4,76.9 L -68.1,73.9 L -69.0,70.8 L -69.9,67.8 L -71.0,64.7 L -72.2,61.5 L -73.5,58.4 L -74.9,55.3 L -76.4,52.1 L -78.0,49.0 L -79.7,46.0 L -81.5,43.0 L -83.3,40.1 L -85.3,37.2 L -87.3,34.4 L -89.4,31.7 L -91.5,29.2 L -93.6,26.7 L -95.8,24.3 L -98.0,22.0 L -100.2,19.9 L -102.4,17.9 L -104.6,16.0 L -106.8,14.2 L -108.9,12.6 L -110.9,11.1 L -112.9,9.7 L -114.8,8.4 L -116.6,7.3 L -118.3,6.2 L -119.9,5.3 L -121.4,4.5 L -122.7,3.7 L -123.9,3.1 L -125.0,2.5 L -125.9,2.0 L -126.6,1.5 L -127.2,1.1 L -127.7,0.7 L -127.9,0.4 L -128.0,0.0 L -127.9,-0.4 L -127.7,-0.7 L -127.2,-1.1 L -126.6,-1.5 L -125.9,-2.0 L -125.0,-2.5 L -123.9,-3.1 L -122.7,-3.7 L -121.4,-4.5 L -119.9,-5.3 L -118.3,-6.2 L -116.6,-7.3 L -114.8,-8.4 L -112.9,-9.7 L -110.9,-11.1 L -108.9,-12.6 L -106.8,-14.2 L -104.6,-16.0 L -102.4,-17.9 L -100.2,-19.9 L -98.0,-22.0 L -95.8,-24.3 L -93.6,-26.7 L -91.5,-29.2 L -89.4,-31.7 L -87.3,-34.4 L -85.3,-37.2 L -83.3,-40.1 L -81.5,-43.0 L -79.7,-46.0 L -78.0,-49.0 L -76.4,-52.1 L -74.9,-55.3 L -73.5,-58.4 L -72.2,-61.5 L -71.0,-64.7 L -69.9,-67.8 L -69.0,-70.8 L -68.1,-73.9 L -67.4,-76.9 L -66.7,-79.8 L -66.2,-82.6 L -65.7,-85.3 L -65.3,-88.0 L -65.1,-90.5 L -64.8,-92.9 L -64.7,-95.2 L -64.6,-97.3 L -64.6,-99.3 L -64.6,-101.2 L -64.6,-102.9 L -64.6,-104.4 L -64.6,-105.8 L -64.7,-107.0 L -64.7,-108.0 L -64.6,-108.9 L -64.6,-109.6 L -64.4,-110.2 L -64.3,-110.6 L -64.0,-110.9 L -63.7,-111.0 L -63.2,-110.9 L -62.7,-110.7 L -62.0,-110.4 L -61.2,-110.0 L -60.3,-109.5 L -59.3,-108.9 L -58.1,-108.1 L -56.8,-107.4 L -55.3,-106.5 L -53.7,-105.6 L -52.0,-104.6 L -50.1,-103.6 L -48.0,-102.6 L -45.9,-101.6 L -43.5,-100.6 L -41.1,-99.6 L -38.5,-98.6 L -35.7,-97.7 L -32.9,-96.8 L -29.9,-95.9 L -26.9,-95.1 L -23.7,-94.4 L -20.5,-93.8 L -17.2,-93.3 L -13.8,-92.8 L -10.4,-92.5 L -7.0,-92.2 L -3.5,-92.1 L -0.0,-92.0 L 3.5,-92.1 L 7.0,-92.2 L 10.4,-92.5 L 13.8,-92.8 L 17.2,-93.3 L 20.5,-93.8 L 23.7,-94.4 L 26.9,-95.1 L 29.9,-95.9 L 32.9,-96.8 L 35.7,-97.7 L 38.5,-98.6 L 41.1,-99.6 L 43.5,-100.6 L 45.9,-101.6 L 48.0,-102.6 L 50.1,-103.6 L 52.0,-104.6 L 53.7,-105.6 L 55.3,-106.5 L 56.8,-107.4 L 58.1,-108.1 L 59.3,-108.9 L 60.3,-109.5 L 61.2,-110.0 L 62.0,-110.4 L 62.7,-110.7 L 63.2,-110.9 L 63.7,-111.0 L 64.0,-110.9 L 64.3,-110.6 L 64.4,-110.2 L 64.6,-109.6 L 64.6,-108.9 L 64.7,-108.0 L 64.7,-107.0 L 64.6,-105.8 L 64.6,-104.4 L 64.6,-102.9 L 64.6,-101.2 L 64.6,-99.3 L 64.6,-97.3 L 64.7,-95.2 L 64.8,-92.9 L 65.1,-90.5 L 65.3,-88.0 L 65.7,-85.3 L 66.2,-82.6 L 66.7,-79.8 L 67.4,-76.9 L 68.1,-73.9 L 69.0,-70.8 L 69.9,-67.8 L 71.0,-64.7 L 72.2,-61.5 L 73.5,-58.4 L 74.9,-55.3 L 76.4,-52.1 L 78.0,-49.0 L 79.7,-46.0 L 81.5,-43.0 L 83.3,-40.1 L 85.3,-37.2 L 87.3,-34.4 L 89.4,-31.7 L 91.5,-29.2 L 93.6,-26.7 L 95.8,-24.3 L 98.0,-22.0 L 100.2,-19.9 L 102.4,-17.9 L 104.6,-16.0 L 106.8,-14.2 L 108.9,-12.6 L 110.9,-11.1 L 112.9,-9.7 L 114.8,-8.4 L 116.6,-7.3 L 118.3,-6.2 L 119.9,-5.3 L 121.4,-4.5 L 122.7,-3.7 L 123.9,-3.1 L 125.0,-2.5 L 125.9,-2.0 L 126.6,-1.5 L 127.2,-1.1 L 127.7,-0.7 L 127.9,-0.4 L 128.0,-0.0 Z" fill="none" stroke="#38bdf8" stroke-width="0.8" stroke-opacity="0.32"/>
+      <path d="M 128.0,0.0 L 127.9,0.4 L 127.7,0.7 L 127.2,1.1 L 126.6,1.5 L 125.9,2.0 L 125.0,2.5 L 123.9,3.1 L 122.7,3.7 L 121.4,4.5 L 119.9,5.3 L 118.3,6.2 L 116.6,7.3 L 114.8,8.4 L 112.9,9.7 L 110.9,11.1 L 108.9,12.6 L 106.8,14.2 L 104.6,16.0 L 102.4,17.9 L 100.2,19.9 L 98.0,22.0 L 95.8,24.3 L 93.6,26.7 L 91.5,29.2 L 89.4,31.7 L 87.3,34.4 L 85.3,37.2 L 83.3,40.1 L 81.5,43.0 L 79.7,46.0 L 78.0,49.0 L 76.4,52.1 L 74.9,55.3 L 73.5,58.4 L 72.2,61.5 L 71.0,64.7 L 69.9,67.8 L 69.0,70.8 L 68.1,73.9 L 67.4,76.9 L 66.7,79.8 L 66.2,82.6 L 65.7,85.3 L 65.3,88.0 L 65.1,90.5 L 64.8,92.9 L 64.7,95.2 L 64.6,97.3 L 64.6,99.3 L 64.6,101.2 L 64.6,102.9 L 64.6,104.4 L 64.6,105.8 L 64.7,107.0 L 64.7,108.0 L 64.6,108.9 L 64.6,109.6 L 64.4,110.2 L 64.3,110.6 L 64.0,110.9 L 63.7,111.0 L 63.2,110.9 L 62.7,110.7 L 62.0,110.4 L 61.2,110.0 L 60.3,109.5 L 59.3,108.9 L 58.1,108.1 L 56.8,107.4 L 55.3,106.5 L 53.7,105.6 L 52.0,104.6 L 50.1,103.6 L 48.0,102.6 L 45.9,101.6 L 43.5,100.6 L 41.1,99.6 L 38.5,98.6 L 35.7,97.7 L 32.9,96.8 L 29.9,95.9 L 26.9,95.1 L 23.7,94.4 L 20.5,93.8 L 17.2,93.3 L 13.8,92.8 L 10.4,92.5 L 7.0,92.2 L 3.5,92.1 L -0.0,92.0 L -3.5,92.1 L -7.0,92.2 L -10.4,92.5 L -13.8,92.8 L -17.2,93.3 L -20.5,93.8 L -23.7,94.4 L -26.9,95.1 L -29.9,95.9 L -32.9,96.8 L -35.7,97.7 L -38.5,98.6 L -41.1,99.6 L -43.5,100.6 L -45.9,101.6 L -48.0,102.6 L -50.1,103.6 L -52.0,104.6 L -53.7,105.6 L -55.3,106.5 L -56.8,107.4 L -58.1,108.1 L -59.3,108.9 L -60.3,109.5 L -61.2,110.0 L -62.0,110.4 L -62.7,110.7 L -63.2,110.9 L -63.7,111.0 L -64.0,110.9 L -64.3,110.6 L -64.4,110.2 L -64.6,109.6 L -64.6,108.9 L -64.7,108.0 L -64.7,107.0 L -64.6,105.8 L -64.6,104.4 L -64.6,102.9 L -64.6,101.2 L -64.6,99.3 L -64.6,97.3 L -64.7,95.2 L -64.8,92.9 L -65.1,90.5 L -65.3,88.0 L -65.7,85.3 L -66.2,82.6 L -66.7,79.8 L -67.4,76.9 L -68.1,73.9 L -69.0,70.8 L -69.9,67.8 L -71.0,64.7 L -72.2,61.5 L -73.5,58.4 L -74.9,55.3 L -76.4,52.1 L -78.0,49.0 L -79.7,46.0 L -81.5,43.0 L -83.3,40.1 L -85.3,37.2 L -87.3,34.4 L -89.4,31.7 L -91.5,29.2 L -93.6,26.7 L -95.8,24.3 L -98.0,22.0 L -100.2,19.9 L -102.4,17.9 L -104.6,16.0 L -106.8,14.2 L -108.9,12.6 L -110.9,11.1 L -112.9,9.7 L -114.8,8.4 L -116.6,7.3 L -118.3,6.2 L -119.9,5.3 L -121.4,4.5 L -122.7,3.7 L -123.9,3.1 L -125.0,2.5 L -125.9,2.0 L -126.6,1.5 L -127.2,1.1 L -127.7,0.7 L -127.9,0.4 L -128.0,0.0 L -127.9,-0.4 L -127.7,-0.7 L -127.2,-1.1 L -126.6,-1.5 L -125.9,-2.0 L -125.0,-2.5 L -123.9,-3.1 L -122.7,-3.7 L -121.4,-4.5 L -119.9,-5.3 L -118.3,-6.2 L -116.6,-7.3 L -114.8,-8.4 L -112.9,-9.7 L -110.9,-11.1 L -108.9,-12.6 L -106.8,-14.2 L -104.6,-16.0 L -102.4,-17.9 L -100.2,-19.9 L -98.0,-22.0 L -95.8,-24.3 L -93.6,-26.7 L -91.5,-29.2 L -89.4,-31.7 L -87.3,-34.4 L -85.3,-37.2 L -83.3,-40.1 L -81.5,-43.0 L -79.7,-46.0 L -78.0,-49.0 L -76.4,-52.1 L -74.9,-55.3 L -73.5,-58.4 L -72.2,-61.5 L -71.0,-64.7 L -69.9,-67.8 L -69.0,-70.8 L -68.1,-73.9 L -67.4,-76.9 L -66.7,-79.8 L -66.2,-82.6 L -65.7,-85.3 L -65.3,-88.0 L -65.1,-90.5 L -64.8,-92.9 L -64.7,-95.2 L -64.6,-97.3 L -64.6,-99.3 L -64.6,-101.2 L -64.6,-102.9 L -64.6,-104.4 L -64.6,-105.8 L -64.7,-107.0 L -64.7,-108.0 L -64.6,-108.9 L -64.6,-109.6 L -64.4,-110.2 L -64.3,-110.6 L -64.0,-110.9 L -63.7,-111.0 L -63.2,-110.9 L -62.7,-110.7 L -62.0,-110.4 L -61.2,-110.0 L -60.3,-109.5 L -59.3,-108.9 L -58.1,-108.1 L -56.8,-107.4 L -55.3,-106.5 L -53.7,-105.6 L -52.0,-104.6 L -50.1,-103.6 L -48.0,-102.6 L -45.9,-101.6 L -43.5,-100.6 L -41.1,-99.6 L -38.5,-98.6 L -35.7,-97.7 L -32.9,-96.8 L -29.9,-95.9 L -26.9,-95.1 L -23.7,-94.4 L -20.5,-93.8 L -17.2,-93.3 L -13.8,-92.8 L -10.4,-92.5 L -7.0,-92.2 L -3.5,-92.1 L -0.0,-92.0 L 3.5,-92.1 L 7.0,-92.2 L 10.4,-92.5 L 13.8,-92.8 L 17.2,-93.3 L 20.5,-93.8 L 23.7,-94.4 L 26.9,-95.1 L 29.9,-95.9 L 32.9,-96.8 L 35.7,-97.7 L 38.5,-98.6 L 41.1,-99.6 L 43.5,-100.6 L 45.9,-101.6 L 48.0,-102.6 L 50.1,-103.6 L 52.0,-104.6 L 53.7,-105.6 L 55.3,-106.5 L 56.8,-107.4 L 58.1,-108.1 L 59.3,-108.9 L 60.3,-109.5 L 61.2,-110.0 L 62.0,-110.4 L 62.7,-110.7 L 63.2,-110.9 L 63.7,-111.0 L 64.0,-110.9 L 64.3,-110.6 L 64.4,-110.2 L 64.6,-109.6 L 64.6,-108.9 L 64.7,-108.0 L 64.7,-107.0 L 64.6,-105.8 L 64.6,-104.4 L 64.6,-102.9 L 64.6,-101.2 L 64.6,-99.3 L 64.6,-97.3 L 64.7,-95.2 L 64.8,-92.9 L 65.1,-90.5 L 65.3,-88.0 L 65.7,-85.3 L 66.2,-82.6 L 66.7,-79.8 L 67.4,-76.9 L 68.1,-73.9 L 69.0,-70.8 L 69.9,-67.8 L 71.0,-64.7 L 72.2,-61.5 L 73.5,-58.4 L 74.9,-55.3 L 76.4,-52.1 L 78.0,-49.0 L 79.7,-46.0 L 81.5,-43.0 L 83.3,-40.1 L 85.3,-37.2 L 87.3,-34.4 L 89.4,-31.7 L 91.5,-29.2 L 93.6,-26.7 L 95.8,-24.3 L 98.0,-22.0 L 100.2,-19.9 L 102.4,-17.9 L 104.6,-16.0 L 106.8,-14.2 L 108.9,-12.6 L 110.9,-11.1 L 112.9,-9.7 L 114.8,-8.4 L 116.6,-7.3 L 118.3,-6.2 L 119.9,-5.3 L 121.4,-4.5 L 122.7,-3.7 L 123.9,-3.1 L 125.0,-2.5 L 125.9,-2.0 L 126.6,-1.5 L 127.2,-1.1 L 127.7,-0.7 L 127.9,-0.4 L 128.0,-0.0 Z" fill="none" stroke="#ffffff" stroke-width="0.4" stroke-opacity="0.12"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="90s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Track 2: Inner Hypocycloid Guilloché Rosette (R=96, 6 lobes) Rotating Counter-Clockwise -->
+    <g>
+      <path d="M 94.0,0.0 L 93.9,0.3 L 93.4,0.6 L 92.7,0.9 L 91.7,1.4 L 90.4,1.9 L 88.9,2.6 L 87.2,3.5 L 85.3,4.5 L 83.1,5.7 L 80.9,7.2 L 78.5,8.8 L 76.1,10.7 L 73.6,12.8 L 71.1,15.1 L 68.6,17.7 L 66.1,20.4 L 63.7,23.3 L 61.4,26.4 L 59.2,29.7 L 57.2,33.0 L 55.3,36.4 L 53.6,39.9 L 52.0,43.5 L 50.7,47.0 L 49.6,50.5 L 48.6,54.0 L 47.9,57.3 L 47.3,60.5 L 46.9,63.6 L 46.7,66.5 L 46.5,69.1 L 46.5,71.6 L 46.6,73.8 L 46.7,75.7 L 46.9,77.3 L 47.0,78.7 L 47.1,79.8 L 47.2,80.6 L 47.2,81.1 L 47.0,81.4 L 46.7,81.4 L 46.2,81.2 L 45.5,80.7 L 44.7,80.1 L 43.5,79.3 L 42.2,78.3 L 40.6,77.2 L 38.7,76.1 L 36.6,74.9 L 34.2,73.7 L 31.6,72.4 L 28.8,71.3 L 25.7,70.1 L 22.4,69.1 L 19.0,68.2 L 15.4,67.4 L 11.6,66.8 L 7.8,66.4 L 3.9,66.1 L 0.0,66.0 L -3.9,66.1 L -7.8,66.4 L -11.6,66.8 L -15.4,67.4 L -19.0,68.2 L -22.4,69.1 L -25.7,70.1 L -28.8,71.3 L -31.6,72.4 L -34.2,73.7 L -36.6,74.9 L -38.7,76.1 L -40.6,77.2 L -42.2,78.3 L -43.5,79.3 L -44.7,80.1 L -45.5,80.7 L -46.2,81.2 L -46.7,81.4 L -47.0,81.4 L -47.2,81.1 L -47.2,80.6 L -47.1,79.8 L -47.0,78.7 L -46.9,77.3 L -46.7,75.7 L -46.6,73.8 L -46.5,71.6 L -46.5,69.1 L -46.7,66.5 L -46.9,63.6 L -47.3,60.5 L -47.9,57.3 L -48.6,54.0 L -49.6,50.5 L -50.7,47.0 L -52.0,43.5 L -53.6,39.9 L -55.3,36.4 L -57.2,33.0 L -59.2,29.7 L -61.4,26.4 L -63.7,23.3 L -66.1,20.4 L -68.6,17.7 L -71.1,15.1 L -73.6,12.8 L -76.1,10.7 L -78.5,8.8 L -80.9,7.2 L -83.1,5.7 L -85.3,4.5 L -87.2,3.5 L -88.9,2.6 L -90.4,1.9 L -91.7,1.4 L -92.7,0.9 L -93.4,0.6 L -93.9,0.3 L -94.0,0.0 L -93.9,-0.3 L -93.4,-0.6 L -92.7,-0.9 L -91.7,-1.4 L -90.4,-1.9 L -88.9,-2.6 L -87.2,-3.5 L -85.3,-4.5 L -83.1,-5.7 L -80.9,-7.2 L -78.5,-8.8 L -76.1,-10.7 L -73.6,-12.8 L -71.1,-15.1 L -68.6,-17.7 L -66.1,-20.4 L -63.7,-23.3 L -61.4,-26.4 L -59.2,-29.7 L -57.2,-33.0 L -55.3,-36.4 L -53.6,-39.9 L -52.0,-43.5 L -50.7,-47.0 L -49.6,-50.5 L -48.6,-54.0 L -47.9,-57.3 L -47.3,-60.5 L -46.9,-63.6 L -46.7,-66.5 L -46.5,-69.1 L -46.5,-71.6 L -46.6,-73.8 L -46.7,-75.7 L -46.9,-77.3 L -47.0,-78.7 L -47.1,-79.8 L -47.2,-80.6 L -47.2,-81.1 L -47.0,-81.4 L -46.7,-81.4 L -46.2,-81.2 L -45.5,-80.7 L -44.7,-80.1 L -43.5,-79.3 L -42.2,-78.3 L -40.6,-77.2 L -38.7,-76.1 L -36.6,-74.9 L -34.2,-73.7 L -31.6,-72.4 L -28.8,-71.3 L -25.7,-70.1 L -22.4,-69.1 L -19.0,-68.2 L -15.4,-67.4 L -11.6,-66.8 L -7.8,-66.4 L -3.9,-66.1 L -0.0,-66.0 L 3.9,-66.1 L 7.8,-66.4 L 11.6,-66.8 L 15.4,-67.4 L 19.0,-68.2 L 22.4,-69.1 L 25.7,-70.1 L 28.8,-71.3 L 31.6,-72.4 L 34.2,-73.7 L 36.6,-74.9 L 38.7,-76.1 L 40.6,-77.2 L 42.2,-78.3 L 43.5,-79.3 L 44.7,-80.1 L 45.5,-80.7 L 46.2,-81.2 L 46.7,-81.4 L 47.0,-81.4 L 47.2,-81.1 L 47.2,-80.6 L 47.1,-79.8 L 47.0,-78.7 L 46.9,-77.3 L 46.7,-75.7 L 46.6,-73.8 L 46.5,-71.6 L 46.5,-69.1 L 46.7,-66.5 L 46.9,-63.6 L 47.3,-60.5 L 47.9,-57.3 L 48.6,-54.0 L 49.6,-50.5 L 50.7,-47.0 L 52.0,-43.5 L 53.6,-39.9 L 55.3,-36.4 L 57.2,-33.0 L 59.2,-29.7 L 61.4,-26.4 L 63.7,-23.3 L 66.1,-20.4 L 68.6,-17.7 L 71.1,-15.1 L 73.6,-12.8 L 76.1,-10.7 L 78.5,-8.8 L 80.9,-7.2 L 83.1,-5.7 L 85.3,-4.5 L 87.2,-3.5 L 88.9,-2.6 L 90.4,-1.9 L 91.7,-1.4 L 92.7,-0.9 L 93.4,-0.6 L 93.9,-0.3 L 94.0,-0.0 Z" fill="none" stroke="#2dd4bf" stroke-width="0.8" stroke-opacity="0.28"/>
+      <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="60s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Track 3: Outer Precision Degree Graduation Ring (R=146) -->
+    <g>
+      <circle cx="0" cy="0" r="146" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="146" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="2 12" stroke-opacity="0.75"/>
+      <circle cx="0" cy="-146" r="3" fill="#38bdf8" filter="url(#bloom)"/>
+      <circle cx="146" cy="0" r="3" fill="#38bdf8" filter="url(#bloom)"/>
+      <circle cx="0" cy="146" r="3" fill="#38bdf8" filter="url(#bloom)"/>
+      <circle cx="-146" cy="0" r="3" fill="#38bdf8" filter="url(#bloom)"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="72s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Track 4: 3D Isometric Armillary Gyroscope Ring Alpha (Tilted 30°) -->
+    <g transform="rotate(30)">
+      <ellipse cx="0" cy="0" rx="126" ry="48" fill="none" stroke="#818cf8" stroke-width="1.3" stroke-dasharray="12 6" stroke-opacity="0.7"/>
+      <!-- Orbiting Particle A -->
+      <g>
+        <circle cx="126" cy="0" r="3.2" fill="#38bdf8" filter="url(#bloom)"/>
+        <circle cx="126" cy="0" r="1.3" fill="#ffffff"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="14s" repeatCount="indefinite"/>
+      </g>
+      <!-- Orbiting Particle B -->
+      <g>
+        <circle cx="-126" cy="0" r="2.8" fill="#2dd4bf" filter="url(#bloom)"/>
+        <animateTransform attributeName="transform" type="rotate" from="180 0 0" to="540 0 0" dur="14s" repeatCount="indefinite"/>
+      </g>
+    </g>
+
+    <!-- Track 5: 3D Isometric Armillary Gyroscope Ring Beta (Tilted -35° Counter-Rotating) -->
+    <g transform="rotate(-35)">
+      <ellipse cx="0" cy="0" rx="116" ry="44" fill="none" stroke="#2dd4bf" stroke-width="1.2" stroke-dasharray="8 6" stroke-opacity="0.6"/>
+      <g>
+        <circle cx="116" cy="0" r="3" fill="#a855f7" filter="url(#bloom)"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="18s" repeatCount="indefinite"/>
+      </g>
+    </g>
+
+    <!-- Track 6: Mechanical Tourbillon Escapement Cage & Oscillating Balance Wheel -->
+    <g>
+      <!-- Outer Escapement Frame (R=66) with Gold Profile -->
+      <circle cx="0" cy="0" r="66" fill="#040914" fill-opacity="0.9" stroke="url(#horology-gold)" stroke-width="1.3"/>
+      <circle cx="0" cy="0" r="66" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="2 6" stroke-opacity="0.7"/>
+
+      <!-- Oscillating 3-Spoke Balance Wheel (Swinging back and forth 45° to -45° at 1.2s cadence) -->
+      <g>
+        <circle cx="0" cy="0" r="50" fill="none" stroke="url(#horology-gold)" stroke-width="1.8"/>
+        <!-- 3 Curved Spokes -->
+        <path d="M 0 0 Q 14 24, 43.3 25" fill="none" stroke="url(#horology-gold)" stroke-width="1.6"/>
+        <path d="M 0 0 Q -28 10, -43.3 25" fill="none" stroke="url(#horology-gold)" stroke-width="1.6"/>
+        <path d="M 0 0 Q 14 -32, 0 -50" fill="none" stroke="url(#horology-gold)" stroke-width="1.6"/>
+        <!-- Balance Screws on Wheel Rim -->
+        <circle cx="50" cy="0" r="1.6" fill="#ffffff"/>
+        <circle cx="-50" cy="0" r="1.6" fill="#ffffff"/>
+        <circle cx="0" cy="50" r="1.6" fill="#ffffff"/>
+        <circle cx="0" cy="-50" r="1.6" fill="#ffffff"/>
+        <!-- Flawless Centered Tourbillon Oscillation -->
+        <animateTransform attributeName="transform" type="rotate"
+          values="0 0 0; 45 0 0; 0 0 0; -45 0 0; 0 0 0"
+          keyTimes="0; 0.25; 0.5; 0.75; 1"
+          dur="1.2s" repeatCount="indefinite"/>
+      </g>
+
+      <!-- Center Dynamic Radar Sweeping Prism Scanner (R=32) -->
+      <g>
+        <circle cx="0" cy="0" r="32" fill="#02060f" stroke="#38bdf8" stroke-width="1"/>
+        <line x1="-32" y1="0" x2="32" y2="0" stroke="#1e3a5f" stroke-width="0.6"/>
+        <line x1="0" y1="-32" x2="0" y2="32" stroke="#1e3a5f" stroke-width="0.6"/>
+
+        <!-- 360-Degree Continuous Radar Phosphor Sweep -->
+        <g>
+          <path d="M 0 0 L 32 0 A 32 32 0 0 1 0 32 Z" fill="url(#radar-phosphor)"/>
+          <line x1="0" y1="0" x2="32" y2="0" stroke="#38bdf8" stroke-width="1.5" filter="url(#bloom)"/>
+          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="3.5s" repeatCount="indefinite"/>
+        </g>
+
+        <!-- Quantum Singularity Center Eye -->
+        <circle cx="0" cy="0" r="4.5" fill="#38bdf8" filter="url(#bloom)">
+          <animate attributeName="r" values="3.5; 5.5; 3.5" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="1.8" r="1.5" fill="#ffffff"/>
+      </g>
+    </g>
+
+    <!-- Calibration Outer Labels -->
+    <text x="0" y="-154" text-anchor="middle" fill="#38bdf8" font-size="7.5" font-weight="700" letter-spacing="1.2">000° ZENITH</text>
+    <text x="156" y="3" fill="#64748b" font-size="7" font-weight="600">090°</text>
+    <text x="0" y="160" text-anchor="middle" fill="#64748b" font-size="7" font-weight="600">180° NADIR</text>
+    <text x="-174" y="3" fill="#64748b" font-size="7" font-weight="600">270°</text>
+  </g>
+
+  <!-- ==================== LIVE HARMONIC SPECTRUM ANALYZER (Y: 460-516) ==================== -->
+  <g transform="translate(50, 460)">
     <!-- Scope Frame with Frosted Glass -->
-    <rect width="904" height="56" rx="10" fill="#030713" stroke="#1e2e4a" stroke-width="0.9"/>
-    <line x1="0" y1="28" x2="904" y2="28" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="4 4"/>
+    <rect width="900" height="56" rx="10" fill="#030713" stroke="#1e2e4a" stroke-width="0.9"/>
+    <line x1="0" y1="28" x2="900" y2="28" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="4 4"/>
 
     <!-- Waveform Primary: Cyan Fundamental Harmonic -->
-    <path d="M 0 28 Q 56.5 4, 113 28 T 226 28 T 339 28 T 452 28 T 565 28 T 678 28 T 791 28 T 904 28" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.9" filter="url(#bloom)">
+    <path d="M 0 28 Q 56.25 4, 112.5 28 T 225 28 T 337.5 28 T 450 28 T 562.5 28 T 675 28 T 787.5 28 T 900 28" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.9" filter="url(#bloom)">
       <animate attributeName="d" values="
-        M 0 28 Q 56.5 4, 113 28 T 226 28 T 339 28 T 452 28 T 565 28 T 678 28 T 791 28 T 904 28;
-        M 0 28 Q 56.5 52, 113 28 T 226 28 T 339 28 T 452 28 T 565 28 T 678 28 T 791 28 T 904 28;
-        M 0 28 Q 56.5 4, 113 28 T 226 28 T 339 28 T 452 28 T 565 28 T 678 28 T 791 28 T 904 28"
+        M 0 28 Q 56.25 4, 112.5 28 T 225 28 T 337.5 28 T 450 28 T 562.5 28 T 675 28 T 787.5 28 T 900 28;
+        M 0 28 Q 56.25 52, 112.5 28 T 225 28 T 337.5 28 T 450 28 T 562.5 28 T 675 28 T 787.5 28 T 900 28;
+        M 0 28 Q 56.25 4, 112.5 28 T 225 28 T 337.5 28 T 450 28 T 562.5 28 T 675 28 T 787.5 28 T 900 28"
         dur="4s" repeatCount="indefinite"/>
     </path>
 
     <!-- Waveform Secondary: Emerald High-Frequency Resonance -->
-    <path d="M 0 28 Q 37.6 14, 75.3 28 T 150.6 28 T 226 28 T 301.3 28 T 376.6 28 T 452 28 T 527.3 28 T 602.6 28 T 678 28 T 753.3 28 T 828.6 28 T 904 28" fill="none" stroke="#2dd4bf" stroke-width="1.2" stroke-opacity="0.75">
+    <path d="M 0 28 Q 37.5 14, 75 28 T 150 28 T 225 28 T 300 28 T 375 28 T 450 28 T 525 28 T 600 28 T 675 28 T 750 28 T 825 28 T 900 28" fill="none" stroke="#2dd4bf" stroke-width="1.2" stroke-opacity="0.75">
       <animate attributeName="d" values="
-        M 0 28 Q 37.6 14, 75.3 28 T 150.6 28 T 226 28 T 301.3 28 T 376.6 28 T 452 28 T 527.3 28 T 602.6 28 T 678 28 T 753.3 28 T 828.6 28 T 904 28;
-        M 0 28 Q 37.6 42, 75.3 28 T 150.6 28 T 226 28 T 301.3 28 T 376.6 28 T 452 28 T 527.3 28 T 602.6 28 T 678 28 T 753.3 28 T 828.6 28 T 904 28;
-        M 0 28 Q 37.6 14, 75.3 28 T 150.6 28 T 226 28 T 301.3 28 T 376.6 28 T 452 28 T 527.3 28 T 602.6 28 T 678 28 T 753.3 28 T 828.6 28 T 904 28"
+        M 0 28 Q 37.5 14, 75 28 T 150 28 T 225 28 T 300 28 T 375 28 T 450 28 T 525 28 T 600 28 T 675 28 T 750 28 T 825 28 T 900 28;
+        M 0 28 Q 37.5 42, 75 28 T 150 28 T 225 28 T 300 28 T 375 28 T 450 28 T 525 28 T 600 28 T 675 28 T 750 28 T 825 28 T 900 28;
+        M 0 28 Q 37.5 14, 75 28 T 150 28 T 225 28 T 300 28 T 375 28 T 450 28 T 525 28 T 600 28 T 675 28 T 750 28 T 825 28 T 900 28"
         dur="2.8s" repeatCount="indefinite"/>
     </path>
 
     <!-- Waveform Tertiary: Indigo Pulse Stream -->
-    <path d="M 0 28 Q 75.3 42, 150.6 28 T 301.3 28 T 452 28 T 602.6 28 T 753.3 28 T 904 28" fill="none" stroke="#818cf8" stroke-width="1" stroke-opacity="0.55" stroke-dasharray="10 5">
+    <path d="M 0 28 Q 75 42, 150 28 T 300 28 T 450 28 T 600 28 T 750 28 T 900 28" fill="none" stroke="#818cf8" stroke-width="1" stroke-opacity="0.55" stroke-dasharray="10 5">
       <animate attributeName="d" values="
-        M 0 28 Q 75.3 42, 150.6 28 T 301.3 28 T 452 28 T 602.6 28 T 753.3 28 T 904 28;
-        M 0 28 Q 75.3 14, 150.6 28 T 301.3 28 T 452 28 T 602.6 28 T 753.3 28 T 904 28;
-        M 0 28 Q 75.3 42, 150.6 28 T 301.3 28 T 452 28 T 602.6 28 T 753.3 28 T 904 28"
+        M 0 28 Q 75 42, 150 28 T 300 28 T 450 28 T 600 28 T 750 28 T 900 28;
+        M 0 28 Q 75 14, 150 28 T 300 28 T 450 28 T 600 28 T 750 28 T 900 28;
+        M 0 28 Q 75 42, 150 28 T 300 28 T 450 28 T 600 28 T 750 28 T 900 28"
         dur="5.5s" repeatCount="indefinite"/>
     </path>
 
-    <!-- High-Precision Telemetry Overlay Readouts -->
-    <text x="14" y="15" fill="#38bdf8" font-size="9" font-weight="800" letter-spacing="1.2">CHRONOMETRIC HARMONICS: 4.80 GHz · L1/L2/L3 CACHE-ALIGNED</text>
-    <text x="890" y="15" text-anchor="end" fill="#2dd4bf" font-size="9" font-weight="800" letter-spacing="1.2">LATENCY: 0.12 µs · RDTSC PROFILED</text>
+    <!-- High-Precision Telemetry Readouts -->
+    <text x="14" y="15" fill="#38bdf8" font-size="8.5" font-weight="800" letter-spacing="1.2">CHRONOMETRIC HARMONICS: 4.80 GHz · L1/L2/L3 CACHE-ALIGNED</text>
+    <text x="886" y="15" text-anchor="end" fill="#2dd4bf" font-size="8.5" font-weight="800" letter-spacing="1.2">LATENCY: 0.12 µs · RDTSC PROFILED</text>
   </g>
 
-  <!-- ==================== LAYER 4: FLOATING CRYSTAL CAPSULE DOCK (BOTTOM) ==================== -->
-  <g transform="translate(48, 512)">
+  <!-- ==================== DIAMOND-CHAMFERED CRYSTAL DOCK (Y: 538-590) ==================== -->
+  <!-- Mathematical Grid: Total 900px, 5 buttons, perfectly spaced with ZERO overflow! -->
+  <g transform="translate(50, 538)">
     <!-- Crystal Dock Monolith -->
-    <rect width="904" height="48" rx="24" fill="url(#crystal-dock-bg)" stroke="url(#crystal-dock-border)" stroke-width="1.3"/>
+    <rect width="900" height="52" rx="26" fill="url(#crystal-dock-bg)" stroke="url(#crystal-dock-border)" stroke-width="1.3"/>
 
-    <!-- Link 1: Official Domain -->
+    <!-- Button 1: Official Domain (Width: 202px, x: 14) -->
     <a href="https://nguyenngocanhtu.software" target="_blank" class="dock-btn">
-      <g transform="translate(16, 8)">
-        <rect width="195" height="32" rx="16" fill="#0c172a" stroke="#1e3a5f" stroke-width="0.9"/>
+      <g transform="translate(14, 10)">
+        <rect width="202" height="32" rx="16" fill="#0b162a" stroke="#1d3557" stroke-width="0.9"/>
         <circle cx="16" cy="16" r="3.5" fill="#38bdf8" filter="url(#bloom)"/>
-        <text x="28" y="20.5" fill="#f1f5f9" font-size="10.5" font-weight="700" letter-spacing="0.6">nguyenngocanhtu.software</text>
+        <text x="28" y="20" fill="#f1f5f9" font-size="10" font-weight="700" letter-spacing="0.4">nguyenngocanhtu.software</text>
       </g>
     </a>
 
-    <!-- Link 2: Proton Mail -->
+    <!-- Button 2: Proton Mail (Width: 206px, x: 226) -->
     <a href="mailto:anhtunguyen.sec@proton.me" target="_blank" class="dock-btn">
-      <g transform="translate(221, 8)">
-        <rect width="195" height="32" rx="16" fill="#0c172a" stroke="#1e3a5f" stroke-width="0.9"/>
+      <g transform="translate(226, 10)">
+        <rect width="206" height="32" rx="16" fill="#0b162a" stroke="#1d3557" stroke-width="0.9"/>
         <circle cx="16" cy="16" r="3.5" fill="#2dd4bf" filter="url(#bloom)"/>
-        <text x="28" y="20.5" fill="#f1f5f9" font-size="10.5" font-weight="700" letter-spacing="0.6">anhtunguyen.sec@proton.me</text>
+        <text x="28" y="20" fill="#f1f5f9" font-size="10" font-weight="700" letter-spacing="0.4">anhtunguyen.sec@proton.me</text>
       </g>
     </a>
 
-    <!-- Link 3: Telegram -->
+    <!-- Button 3: Telegram (Width: 154px, x: 442) -->
     <a href="https://t.me/NguyenNgocAnhTu" target="_blank" class="dock-btn">
-      <g transform="translate(426, 8)">
-        <rect width="150" height="32" rx="16" fill="#0c172a" stroke="#1e3a5f" stroke-width="0.9"/>
+      <g transform="translate(442, 10)">
+        <rect width="154" height="32" rx="16" fill="#0b162a" stroke="#1d3557" stroke-width="0.9"/>
         <circle cx="16" cy="16" r="3.5" fill="#38bdf8" filter="url(#bloom)"/>
-        <text x="28" y="20.5" fill="#f1f5f9" font-size="10.5" font-weight="700" letter-spacing="0.6">t.me/NguyenNgocAnhTu</text>
+        <text x="28" y="20" fill="#f1f5f9" font-size="10" font-weight="700" letter-spacing="0.4">t.me/NguyenNgocAnhTu</text>
       </g>
     </a>
 
-    <!-- Link 4: LinkedIn -->
+    <!-- Button 4: LinkedIn (Width: 136px, x: 606) -->
     <a href="https://linkedin.com/in/k4z3x0r" target="_blank" class="dock-btn">
-      <g transform="translate(586, 8)">
-        <rect width="148" height="32" rx="16" fill="#0c172a" stroke="#1e3a5f" stroke-width="0.9"/>
+      <g transform="translate(606, 10)">
+        <rect width="136" height="32" rx="16" fill="#0b162a" stroke="#1d3557" stroke-width="0.9"/>
         <circle cx="16" cy="16" r="3.5" fill="#818cf8" filter="url(#bloom)"/>
-        <text x="28" y="20.5" fill="#f1f5f9" font-size="10.5" font-weight="700" letter-spacing="0.6">linkedin/k4z3x0r</text>
+        <text x="28" y="20" fill="#f1f5f9" font-size="10" font-weight="700" letter-spacing="0.4">linkedin/k4z3x0r</text>
       </g>
     </a>
 
-    <!-- Link 5: Security RFC 9116 -->
+    <!-- Button 5: Security RFC 9116 (Width: 134px, x: 752) -->
     <a href="https://github.com/K4Z3X0R/K4Z3X0R/blob/main/.well-known/security.txt" target="_blank" class="dock-btn">
-      <g transform="translate(744, 8)">
-        <rect width="144" height="32" rx="16" fill="#0c172a" stroke="#1e3a5f" stroke-width="0.9"/>
+      <g transform="translate(752, 10)">
+        <rect width="134" height="32" rx="16" fill="#0b162a" stroke="#1d3557" stroke-width="0.9"/>
         <circle cx="16" cy="16" r="3.5" fill="#c084fc" filter="url(#bloom)"/>
-        <text x="28" y="20.5" fill="#f1f5f9" font-size="10.5" font-weight="700" letter-spacing="0.6">RFC 9116 Policy</text>
+        <text x="28" y="20" fill="#f1f5f9" font-size="10" font-weight="700" letter-spacing="0.4">RFC 9116 Policy</text>
       </g>
     </a>
   </g>
 
-  <!-- Precision Footnote Signature -->
-  <text x="500" y="598" text-anchor="middle" fill="#475569" font-size="9" font-weight="700" letter-spacing="2">SOVEREIGN KERNEL ARCHITECTURE &amp; LOW-LEVEL RESEARCH · APEX EDITION © 2026</text>
+  <!-- ==================== PRECISION FOOTNOTE (Y: 625) ==================== -->
+  <text x="500" y="625" text-anchor="middle" fill="#475569" font-size="9" font-weight="700" letter-spacing="2">SOVEREIGN SYSTEMS ARCHITECTURE &amp; KERNEL RESEARCH · ZERO-TOLERANCE SPECIFICATION © 2026</text>
 </svg>
