@@ -1,99 +1,180 @@
-<svg viewBox="0 0 900 230" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NGUYỄN NGỌC ANH TÚ — Systems Architect &amp; Cybersecurity Researcher" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','JetBrains Mono','Courier New',monospace">
-  <title>NGUYỄN NGỌC ANH TÚ (k4z3x0r) — Executive Profile Header</title>
+<svg viewBox="0 0 900 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NGUYỄN NGỌC ANH TÚ (k4z3x0r) — Executive Systems Architect &amp; Security Researcher" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI','JetBrains Mono',Roboto,monospace">
+  <title>NGUYỄN NGỌC ANH TÚ (k4z3x0r) — Celestial Executive Identity</title>
   <defs>
-    <!-- Background Canvas Gradients -->
-    <linearGradient id="hdr-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0a0e17"/>
-      <stop offset="100%" stop-color="#05070c"/>
+    <!-- Deep Obsidian Void Background -->
+    <linearGradient id="art-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#080c16"/>
+      <stop offset="60%" stop-color="#05070c"/>
+      <stop offset="100%" stop-color="#020408"/>
     </linearGradient>
-    <linearGradient id="hdr-border" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.4"/>
-      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.2"/>
-      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.3"/>
-    </linearGradient>
-    <!-- Text Metallic Silver Gradient -->
-    <linearGradient id="hdr-name" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="50%" stop-color="#e2e8f0"/>
-      <stop offset="100%" stop-color="#94a3b8"/>
-    </linearGradient>
-    <!-- Subtle Ambient Radial Glow -->
-    <radialGradient id="hdr-glow" cx="50%" cy="45%" r="60%">
-      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.12"/>
-      <stop offset="50%" stop-color="#0f172a" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+
+    <!-- Celestial Aurora Refractions -->
+    <radialGradient id="art-aurora-cyan" cx="20%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#0284c7" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <!-- Filter for soft ambient glow -->
-    <filter id="hdr-blur" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="16"/>
+    <radialGradient id="art-aurora-indigo" cx="80%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.13"/>
+      <stop offset="50%" stop-color="#4f46e5" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="art-core-glow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Liquid Titanium Chrome Typography Gradient -->
+    <linearGradient id="art-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#f1f5f9"/>
+      <stop offset="50%" stop-color="#94a3b8"/>
+      <stop offset="75%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+
+    <!-- Shimmer Specular Light Sweep -->
+    <linearGradient id="art-shimmer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      <animate attributeName="x1" values="-1; 2" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0; 3" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <!-- Frosted Glass Specular Chamfer -->
+    <linearGradient id="art-chamfer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="70%" stop-color="#1e293b" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <!-- Pill Glow -->
+    <linearGradient id="pill-border" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <!-- Fine Architectural Dot Pattern -->
+    <pattern id="art-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.75" fill="#38bdf8" fill-opacity="0.12"/>
+    </pattern>
+
+    <!-- Blur Filters for Ethereal Glow -->
+    <filter id="soft-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
   </defs>
 
   <style>
-    .pulse-dot { animation: pulse 2.5s infinite ease-in-out; }
-    @keyframes pulse {
+    @keyframes orbitPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+      50% { transform: scale(1.08) rotate(180deg); opacity: 0.9; }
+    }
+    @keyframes beacon {
       0% { r: 3.5; opacity: 1; }
-      50% { r: 6.5; opacity: 0.3; }
+      50% { r: 7.5; opacity: 0.2; }
       100% { r: 3.5; opacity: 1; }
     }
+    .beacon-wave { animation: beacon 2.8s infinite ease-in-out; }
   </style>
 
-  <!-- Base Panel -->
-  <rect x="2" y="2" width="896" height="226" rx="12" fill="url(#hdr-bg)"/>
-  <rect x="150" y="30" width="600" height="160" fill="url(#hdr-glow)" filter="url(#hdr-blur)"/>
-  <rect x="2" y="2" width="896" height="226" rx="12" fill="none" stroke="url(#hdr-border)" stroke-width="1.2"/>
+  <!-- Base Monolith Canvas -->
+  <rect x="2" y="2" width="896" height="246" rx="14" fill="url(#art-bg)"/>
+  
+  <!-- Architectural Dot Grid Texture -->
+  <rect x="3" y="3" width="894" height="244" rx="13" fill="url(#art-grid)"/>
 
-  <!-- Top Status Bar -->
+  <!-- Ethereal Nebula Refraction Fields -->
+  <ellipse cx="220" cy="90" rx="320" ry="120" fill="url(#art-aurora-cyan)"/>
+  <ellipse cx="680" cy="130" rx="340" ry="130" fill="url(#art-aurora-indigo)"/>
+  <circle cx="450" cy="125" r="160" fill="url(#art-core-glow)"/>
+
+  <!-- Frosted Glass Monolith Border -->
+  <rect x="2" y="2" width="896" height="246" rx="14" fill="none" stroke="url(#art-chamfer)" stroke-width="1.2"/>
+
+  <!-- Corner Precision Reticles (Fine Aerospace Brackets) -->
+  <g stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.6" fill="none">
+    <path d="M 14,32 L 14,14 L 32,14"/>
+    <path d="M 886,32 L 886,14 L 868,14"/>
+    <path d="M 14,218 L 14,236 L 32,236"/>
+    <path d="M 886,218 L 886,236 L 868,236"/>
+  </g>
+
+  <!-- Header Horizon Bar (Status & Verification) -->
   <g>
-    <!-- Status LED -->
-    <circle cx="34" cy="32" r="3.5" fill="#10b981"/>
-    <circle class="pulse-dot" cx="34" cy="32" r="4" fill="none" stroke="#10b981" stroke-width="1.2"/>
-    <text x="48" y="36" fill="#10b981" font-size="10.5" font-weight="600" letter-spacing="2">SYSTEM STATUS // SECURE &amp; ACTIVE</text>
-    <text x="866" y="36" text-anchor="end" fill="#64748b" font-size="10" letter-spacing="1.5">ID: K4Z3X0R · VIETNAM · PGP: 4096R</text>
-    <line x1="24" y1="48" x2="876" y2="48" stroke="#172033" stroke-width="1"/>
+    <!-- Live Operational Beacon -->
+    <circle cx="44" cy="36" r="3.5" fill="#10b981"/>
+    <circle class="beacon-wave" cx="44" cy="36" r="4.5" fill="none" stroke="#10b981" stroke-width="1.2"/>
+    <text x="60" y="40" fill="#10b981" font-size="10" font-weight="700" letter-spacing="2.5">ACTIVE SPEC // SECURE STATE</text>
+    
+    <!-- Fine Horizontal Filament Divider -->
+    <line x1="36" y1="52" x2="864" y2="52" stroke="#1e293b" stroke-width="1" stroke-opacity="0.6"/>
+    <circle cx="450" cy="52" r="2.5" fill="#38bdf8" fill-opacity="0.8"/>
+    <line x1="420" y1="52" x2="480" y2="52" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.8"/>
+
+    <!-- Right Cryptographic Metadata -->
+    <text x="856" y="40" text-anchor="end" fill="#64748b" font-size="10" letter-spacing="1.5">ID: K4Z3X0R · RFC-9116 · PGP-4096R</text>
   </g>
 
-  <!-- Central Executive Typography -->
+  <!-- Central Master Typography & Sculptured Name -->
   <g text-anchor="middle">
-    <!-- Full Name -->
-    <text x="450" y="106" fill="url(#hdr-name)" font-size="34" font-weight="800" letter-spacing="3.5">NGUYỄN NGỌC ANH TÚ</text>
+    <!-- Ambient Halo Behind Monolith Text -->
+    <text x="450" y="118" fill="#38bdf8" font-size="36" font-weight="800" letter-spacing="4" opacity="0.15" filter="url(#soft-glow)">NGUYỄN NGỌC ANH TÚ</text>
 
-    <!-- Handle & Role Row -->
-    <g transform="translate(450, 142)">
-      <!-- Alias Chip -->
-      <rect x="-240" y="-16" width="76" height="22" rx="11" fill="#0284c7" fill-opacity="0.14" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.45"/>
-      <text x="-202" y="-1" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700" letter-spacing="0.5">k4z3x0r</text>
-      <!-- Separator & Role -->
-      <circle cx="-150" cy="-5" r="2" fill="#475569"/>
-      <text x="-135" y="-1" text-anchor="start" fill="#cbd5e1" font-size="13" font-weight="500" letter-spacing="1">Principal Systems Architect &amp; Security Researcher</text>
+    <!-- Liquid Titanium Chrome Full Name -->
+    <text x="450" y="118" fill="url(#art-chrome)" font-size="36" font-weight="800" letter-spacing="4">NGUYỄN NGỌC ANH TÚ</text>
+
+    <!-- Shimmer Specular Light Sweep Overlay -->
+    <text x="450" y="118" fill="url(#art-shimmer)" font-size="36" font-weight="800" letter-spacing="4" opacity="0.6">NGUYỄN NGỌC ANH TÚ</text>
+
+    <!-- Subtitle & Moniker Illuminated Capsule -->
+    <g transform="translate(450, 154)">
+      <!-- Halo Behind Pill -->
+      <rect x="-242" y="-17" width="84" height="24" rx="12" fill="#0284c7" fill-opacity="0.2" filter="url(#soft-glow)"/>
+      <!-- Frosted Capsule -->
+      <rect x="-242" y="-17" width="84" height="24" rx="12" fill="#0b1324" stroke="url(#pill-border)" stroke-width="1.2"/>
+      <text x="-200" y="-1" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="800" letter-spacing="1">k4z3x0r</text>
+
+      <!-- Minimalist Astrolabe Separator -->
+      <circle cx="-146" cy="-5" r="2" fill="#38bdf8" fill-opacity="0.7"/>
+
+      <!-- Role Monograph -->
+      <text x="-132" y="-1" text-anchor="start" fill="#cbd5e1" font-size="13" font-weight="500" letter-spacing="1.2">Principal Systems Architect &amp; Security Researcher</text>
     </g>
   </g>
 
-  <!-- Bottom Capability Matrix (4 Sleek Monolith Badges) -->
-  <g transform="translate(45, 178)" font-size="10.5" font-weight="500" letter-spacing="0.8">
-    <!-- Badge 1 -->
+  <!-- Bottom Architectural Constellation Matrix (4 Jewel-Set Capability Nodes) -->
+  <g transform="translate(45, 194)" font-size="10.5" font-weight="600" letter-spacing="1">
+    <!-- Node 1: Low-Level Core -->
     <g transform="translate(0, 0)">
-      <rect width="192" height="28" rx="6" fill="#0c1322" stroke="#1e293b" stroke-width="1"/>
-      <circle cx="16" cy="14" r="2.5" fill="#38bdf8"/>
-      <text x="26" y="18" fill="#94a3b8">C++23 · Rust · x64 MASM</text>
+      <rect width="192" height="30" rx="7" fill="#0b1220" fill-opacity="0.8" stroke="#1e293b" stroke-width="1"/>
+      <circle cx="16" cy="15" r="3" fill="#38bdf8" filter="url(#soft-glow)"/>
+      <text x="28" y="19" fill="#94a3b8">C++23 · Rust · x64 MASM</text>
     </g>
-    <!-- Badge 2 -->
+    <!-- Node 2: Kernel & Internals -->
     <g transform="translate(206, 0)">
-      <rect width="192" height="28" rx="6" fill="#0c1322" stroke="#1e293b" stroke-width="1"/>
-      <circle cx="16" cy="14" r="2.5" fill="#2dd4bf"/>
-      <text x="26" y="18" fill="#94a3b8">Windows Internals &amp; Syscalls</text>
+      <rect width="192" height="30" rx="7" fill="#0b1220" fill-opacity="0.8" stroke="#1e293b" stroke-width="1"/>
+      <circle cx="16" cy="15" r="3" fill="#2dd4bf" filter="url(#soft-glow)"/>
+      <text x="28" y="19" fill="#94a3b8">Windows Internals &amp; Syscalls</text>
     </g>
-    <!-- Badge 3 -->
+    <!-- Node 3: Reverse Engineering -->
     <g transform="translate(412, 0)">
-      <rect width="192" height="28" rx="6" fill="#0c1322" stroke="#1e293b" stroke-width="1"/>
-      <circle cx="16" cy="14" r="2.5" fill="#a855f7"/>
-      <text x="26" y="18" fill="#94a3b8">Reverse Engineering &amp; DBI</text>
+      <rect width="192" height="30" rx="7" fill="#0b1220" fill-opacity="0.8" stroke="#1e293b" stroke-width="1"/>
+      <circle cx="16" cy="15" r="3" fill="#818cf8" filter="url(#soft-glow)"/>
+      <text x="28" y="19" fill="#94a3b8">Reverse Engineering &amp; DBI</text>
     </g>
-    <!-- Badge 4 -->
+    <!-- Node 4: Detection & DFIR -->
     <g transform="translate(618, 0)">
-      <rect width="192" height="28" rx="6" fill="#0c1322" stroke="#1e293b" stroke-width="1"/>
-      <circle cx="16" cy="14" r="2.5" fill="#f59e0b"/>
-      <text x="26" y="18" fill="#94a3b8">DFIR &amp; Detection Engineering</text>
+      <rect width="192" height="30" rx="7" fill="#0b1220" fill-opacity="0.8" stroke="#1e293b" stroke-width="1"/>
+      <circle cx="16" cy="15" r="3" fill="#fbbf24" filter="url(#soft-glow)"/>
+      <text x="28" y="19" fill="#94a3b8">DFIR &amp; Threat Detection</text>
     </g>
   </g>
 </svg>

@@ -1,134 +1,163 @@
-<svg viewBox="0 0 900 290" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Executive Systems Overview — Technical Arsenal, Lab Infrastructure and Verified Telemetry" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','JetBrains Mono','Courier New',monospace">
+<svg viewBox="0 0 900 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Executive Systems Overview — Technical Arsenal, Lab Infrastructure and Verified Telemetry" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI','JetBrains Mono',Roboto,monospace">
   <title>Executive Systems Overview — Arsenal, Lab Rig &amp; Verified Telemetry</title>
   <defs>
     <!-- Background Gradient -->
-    <linearGradient id="ov-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0a0e17"/>
-      <stop offset="100%" stop-color="#05070c"/>
+    <linearGradient id="bento-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#080c16"/>
+      <stop offset="60%" stop-color="#05070c"/>
+      <stop offset="100%" stop-color="#020408"/>
     </linearGradient>
-    <!-- Border Gradient -->
-    <linearGradient id="ov-border" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
+
+    <!-- Outer Chamfer Gradient -->
+    <linearGradient id="bento-border" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
       <stop offset="50%" stop-color="#1e293b" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.25"/>
     </linearGradient>
-    <!-- Inner Card Gradient -->
-    <linearGradient id="ov-card" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0f1626" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#090d16" stop-opacity="0.9"/>
+
+    <!-- Smoked Glass Card Gradient -->
+    <linearGradient id="card-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#070a12" stop-opacity="0.95"/>
     </linearGradient>
-    <linearGradient id="gold-grad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fbbf24"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
+
+    <!-- Card Edge Specular Highlight -->
+    <linearGradient id="card-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.4"/>
     </linearGradient>
+
+    <!-- Gold Metric Gradient -->
+    <linearGradient id="gold-chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+
+    <!-- Dot Pattern -->
+    <pattern id="bento-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.7" fill="#38bdf8" fill-opacity="0.1"/>
+    </pattern>
+
+    <!-- Glow Filter -->
+    <filter id="card-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
 
-  <!-- Outer Frame -->
-  <rect x="2" y="2" width="896" height="286" rx="12" fill="url(#ov-bg)" stroke="url(#ov-border)" stroke-width="1.2"/>
+  <!-- Outer Shell Frame -->
+  <rect x="2" y="2" width="896" height="296" rx="14" fill="url(#bento-bg)"/>
+  <rect x="3" y="3" width="894" height="294" rx="13" fill="url(#bento-dots)"/>
+  <rect x="2" y="2" width="896" height="296" rx="14" fill="none" stroke="url(#bento-border)" stroke-width="1.2"/>
 
-  <!-- Top Module Header -->
+  <!-- Module Banner Header -->
   <g>
-    <rect x="24" y="16" width="6" height="14" rx="3" fill="#38bdf8"/>
-    <text x="38" y="28" fill="#e2e8f0" font-size="12" font-weight="700" letter-spacing="1.5">SYSTEM ARCHITECTURE // BENTO MATRIX</text>
-    <text x="876" y="28" text-anchor="end" fill="#64748b" font-size="10.5" letter-spacing="1">MOD-01 · LIVE TELEMETRY</text>
-    <line x1="24" y1="38" x2="876" y2="38" stroke="#172033" stroke-width="1"/>
+    <rect x="28" y="16" width="6" height="15" rx="3" fill="#38bdf8"/>
+    <text x="44" y="29" fill="#e2e8f0" font-size="12" font-weight="700" letter-spacing="2">SYSTEM ARCHITECTURE // BENTO MATRIX</text>
+    <text x="872" y="29" text-anchor="end" fill="#64748b" font-size="10.5" letter-spacing="1.5">MOD-01 · LIVE VERIFIED</text>
+    <line x1="28" y1="40" x2="872" y2="40" stroke="#172033" stroke-width="1"/>
   </g>
 
-  <!-- Bento Column 1: Core Arsenal & Tooling (x: 24, w: 290) -->
-  <g transform="translate(24, 52)">
-    <rect width="280" height="218" rx="8" fill="url(#ov-card)" stroke="#1e293b" stroke-width="1"/>
-    <!-- Box Title -->
-    <text x="16" y="24" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="1">01 / TECHNICAL ARSENAL</text>
-    <line x1="16" y1="32" x2="264" y2="32" stroke="#172033" stroke-width="1"/>
+  <!-- Bento Column 1: Technical Stack (x: 28, w: 280) -->
+  <g transform="translate(28, 54)">
+    <rect width="280" height="226" rx="9" fill="url(#card-glass)" stroke="url(#card-edge)" stroke-width="1"/>
+    <text x="18" y="26" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="1.2">01 / TECHNICAL ARSENAL</text>
+    <line x1="18" y1="34" x2="262" y2="34" stroke="#172033" stroke-width="1"/>
 
-    <!-- Stack Group 1 -->
-    <g transform="translate(16, 50)">
-      <text fill="#64748b" font-size="9.5" font-weight="600" letter-spacing="1">LOW-LEVEL &amp; RUNTIME</text>
-      <text y="17" fill="#cbd5e1" font-size="11" font-weight="500">Modern C++23 · Rust · x64 MASM</text>
-      <text y="31" fill="#94a3b8" font-size="10">Win32 Internals · Syscalls · Direct API</text>
+    <!-- Stack Group A -->
+    <g transform="translate(18, 52)">
+      <circle cx="0" cy="5" r="2.5" fill="#38bdf8"/>
+      <text x="10" y="0" fill="#64748b" font-size="9" font-weight="700" letter-spacing="1">SYSTEMS &amp; LOW-LEVEL</text>
+      <text x="10" y="17" fill="#e2e8f0" font-size="11" font-weight="600">Modern C++23 · Rust · x64 MASM</text>
+      <text x="10" y="31" fill="#94a3b8" font-size="10">Windows Internals · Direct Syscalls</text>
     </g>
 
-    <!-- Stack Group 2 -->
-    <g transform="translate(16, 104)">
-      <text fill="#64748b" font-size="9.5" font-weight="600" letter-spacing="1">REVERSE ENGINEERING</text>
-      <text y="17" fill="#cbd5e1" font-size="11" font-weight="500">IDA Pro · Ghidra · Binary Ninja</text>
-      <text y="31" fill="#94a3b8" font-size="10">WinDbg Preview · x64dbg · PE-bear</text>
+    <!-- Stack Group B -->
+    <g transform="translate(18, 108)">
+      <circle cx="0" cy="5" r="2.5" fill="#818cf8"/>
+      <text x="10" y="0" fill="#64748b" font-size="9" font-weight="700" letter-spacing="1">REVERSE ENGINEERING</text>
+      <text x="10" y="17" fill="#e2e8f0" font-size="11" font-weight="600">IDA Pro · Ghidra · Binary Ninja</text>
+      <text x="10" y="31" fill="#94a3b8" font-size="10">WinDbg Preview · x64dbg · PE-bear</text>
     </g>
 
-    <!-- Stack Group 3 -->
-    <g transform="translate(16, 158)">
-      <text fill="#64748b" font-size="9.5" font-weight="600" letter-spacing="1">DYNAMIC DBI &amp; DETECTION</text>
-      <text y="17" fill="#cbd5e1" font-size="11" font-weight="500">Frida DBI · Mandiant CAPA · Zeek</text>
-      <text y="31" fill="#94a3b8" font-size="10">Sigma Rules · YARA · MITRE ATT&amp;CK</text>
-    </g>
-  </g>
-
-  <!-- Bento Column 2: Threat Research Lab (x: 318, w: 340) -->
-  <g transform="translate(318, 52)">
-    <rect width="330" height="218" rx="8" fill="url(#ov-card)" stroke="#1e293b" stroke-width="1"/>
-    <!-- Box Title -->
-    <text x="16" y="24" fill="#2dd4bf" font-size="11" font-weight="700" letter-spacing="1">02 / LAB INFRASTRUCTURE</text>
-    <line x1="16" y1="32" x2="314" y2="32" stroke="#172033" stroke-width="1"/>
-
-    <!-- Lab Node A -->
-    <g transform="translate(16, 48)">
-      <rect width="298" height="48" rx="6" fill="#080e18" stroke="#1a2536" stroke-width="1"/>
-      <circle cx="14" cy="18" r="3" fill="#10b981"/>
-      <text x="24" y="21" fill="#e2e8f0" font-size="11" font-weight="600">ISOLATED SANDBOX CLUSTER</text>
-      <text x="24" y="37" fill="#94a3b8" font-size="9.5">FlareVM (Win11 Ent) · REMnux v7 · Proxmox VE</text>
-    </g>
-
-    <!-- Lab Node B -->
-    <g transform="translate(16, 104)">
-      <rect width="298" height="48" rx="6" fill="#080e18" stroke="#1a2536" stroke-width="1"/>
-      <circle cx="14" cy="18" r="3" fill="#38bdf8"/>
-      <text x="24" y="21" fill="#e2e8f0" font-size="11" font-weight="600">TELEMETRY &amp; MEMORY FORENSICS</text>
-      <text x="24" y="37" fill="#94a3b8" font-size="9.5">Zero-Residual Behavioral Triage · VEH Trapping</text>
-    </g>
-
-    <!-- Assurance Node -->
-    <g transform="translate(16, 160)">
-      <rect width="298" height="44" rx="6" fill="#080e18" stroke="#1a2536" stroke-width="1"/>
-      <circle cx="14" cy="16" r="3" fill="#a855f7"/>
-      <text x="24" y="19" fill="#e2e8f0" font-size="10.5" font-weight="600">SECURITY RFC &amp; CRYPTO ASSURANCE</text>
-      <text x="24" y="33" fill="#64748b" font-size="9.5">RFC 9116 Vulnerability Disclosure · PGP 4096R</text>
+    <!-- Stack Group C -->
+    <g transform="translate(18, 164)">
+      <circle cx="0" cy="5" r="2.5" fill="#2dd4bf"/>
+      <text x="10" y="0" fill="#64748b" font-size="9" font-weight="700" letter-spacing="1">DYNAMIC DBI &amp; DFIR</text>
+      <text x="10" y="17" fill="#e2e8f0" font-size="11" font-weight="600">Frida DBI · Mandiant CAPA · Zeek</text>
+      <text x="10" y="31" fill="#94a3b8" font-size="10">Sigma Rules · YARA · MITRE ATT&amp;CK</text>
     </g>
   </g>
 
-  <!-- Bento Column 3: Telemetry & Impact Metrics (x: 662, w: 214) -->
-  <g transform="translate(662, 52)">
-    <rect width="214" height="218" rx="8" fill="url(#ov-card)" stroke="#1e293b" stroke-width="1"/>
-    <!-- Box Title -->
-    <text x="16" y="24" fill="#fbbf24" font-size="11" font-weight="700" letter-spacing="1">03 / VERIFIED METRICS</text>
-    <line x1="16" y1="32" x2="198" y2="32" stroke="#172033" stroke-width="1"/>
+  <!-- Bento Column 2: Lab Infrastructure (x: 322, w: 334) -->
+  <g transform="translate(322, 54)">
+    <rect width="334" height="226" rx="9" fill="url(#card-glass)" stroke="url(#card-edge)" stroke-width="1"/>
+    <text x="18" y="26" fill="#2dd4bf" font-size="11" font-weight="700" letter-spacing="1.2">02 / LAB INFRASTRUCTURE</text>
+    <line x1="18" y1="34" x2="316" y2="34" stroke="#172033" stroke-width="1"/>
 
-    <!-- Stars Metric -->
-    <g transform="translate(16, 44)">
-      <text fill="#64748b" font-size="10" font-weight="600" letter-spacing="1">TOTAL STARS</text>
-      <g transform="translate(0, 8)">
-        <text y="28" fill="url(#gold-grad)" font-size="28" font-weight="800">★ 88</text>
-        <text x="75" y="26" fill="#64748b" font-size="9.5">curated repos</text>
+    <!-- Lab Module 1 -->
+    <g transform="translate(18, 48)">
+      <rect width="298" height="50" rx="7" fill="#080e18" stroke="#1e293b" stroke-width="1"/>
+      <circle cx="16" cy="19" r="3.5" fill="#10b981"/>
+      <text x="28" y="22" fill="#e2e8f0" font-size="11" font-weight="700">ISOLATED SANDBOX RING</text>
+      <text x="28" y="38" fill="#94a3b8" font-size="9.5">FlareVM (Win11 Ent) · REMnux v7 · Proxmox VE</text>
+    </g>
+
+    <!-- Lab Module 2 -->
+    <g transform="translate(18, 106)">
+      <rect width="298" height="50" rx="7" fill="#080e18" stroke="#1e293b" stroke-width="1"/>
+      <circle cx="16" cy="19" r="3.5" fill="#38bdf8"/>
+      <text x="28" y="22" fill="#e2e8f0" font-size="11" font-weight="700">TELEMETRY &amp; MEMORY FORENSICS</text>
+      <text x="28" y="38" fill="#94a3b8" font-size="9.5">Differential Memory &amp; VEH Hardware Trapping</text>
+    </g>
+
+    <!-- Lab Module 3 -->
+    <g transform="translate(18, 164)">
+      <rect width="298" height="48" rx="7" fill="#080e18" stroke="#1e293b" stroke-width="1"/>
+      <circle cx="16" cy="18" r="3.5" fill="#a855f7"/>
+      <text x="28" y="21" fill="#e2e8f0" font-size="10.5" font-weight="700">SECURITY RFC &amp; CRYPTO ASSURANCE</text>
+      <text x="28" y="36" fill="#64748b" font-size="9.5">RFC 9116 Vulnerability Disclosure · PGP 4096R</text>
+    </g>
+  </g>
+
+  <!-- Bento Column 3: Metrics & Identity (x: 670, w: 202) -->
+  <g transform="translate(670, 54)">
+    <rect width="202" height="226" rx="9" fill="url(#card-glass)" stroke="url(#card-edge)" stroke-width="1"/>
+    <text x="18" y="26" fill="#fbbf24" font-size="11" font-weight="700" letter-spacing="1.2">03 / TELEMETRY</text>
+    <line x1="18" y1="34" x2="184" y2="34" stroke="#172033" stroke-width="1"/>
+
+    <!-- Stars Metric Block -->
+    <g transform="translate(18, 44)">
+      <text fill="#64748b" font-size="9.5" font-weight="700" letter-spacing="1">TOTAL STARS</text>
+      <g transform="translate(0, 6)">
+        <text y="28" fill="url(#gold-chrome)" font-size="28" font-weight="800" filter="url(#card-glow)">★ 88</text>
+        <text x="75" y="26" fill="#64748b" font-size="9.5">curated work</text>
       </g>
     </g>
 
-    <!-- Public Repos Metric -->
-    <g transform="translate(16, 96)">
-      <text fill="#64748b" font-size="10" font-weight="600" letter-spacing="1">ACTIVE REPOSITORIES</text>
+    <!-- Repos Metric Block -->
+    <g transform="translate(18, 98)">
+      <text fill="#64748b" font-size="9.5" font-weight="700" letter-spacing="1">PUBLIC REPOSITORIES</text>
       <text y="24" fill="#e2e8f0" font-size="20" font-weight="700">12</text>
-      <text x="34" y="22" fill="#64748b" font-size="9.5">production codebases</text>
+      <text x="34" y="22" fill="#64748b" font-size="9.5">codebases</text>
     </g>
 
-    <!-- Followers / Network -->
-    <g transform="translate(16, 142)">
-      <text fill="#64748b" font-size="10" font-weight="600" letter-spacing="1">FOLLOWERS</text>
+    <!-- Community Metric Block -->
+    <g transform="translate(18, 146)">
+      <text fill="#64748b" font-size="9.5" font-weight="700" letter-spacing="1">FOLLOWERS</text>
       <text y="22" fill="#e2e8f0" font-size="18" font-weight="700">28</text>
-      <text x="32" y="20" fill="#64748b" font-size="9.5">security engineers</text>
+      <text x="32" y="20" fill="#64748b" font-size="9.5">peers &amp; researchers</text>
     </g>
 
-    <!-- Portal Link -->
-    <g transform="translate(16, 186)">
-      <rect width="182" height="22" rx="4" fill="#080e18" stroke="#1e293b" stroke-width="1"/>
-      <text x="8" y="15" fill="#38bdf8" font-size="9.5" font-weight="600">nguyenngocanhtu.software</text>
+    <!-- Domain Button -->
+    <g transform="translate(18, 192)">
+      <rect width="166" height="24" rx="5" fill="#080e18" stroke="#1e293b" stroke-width="1"/>
+      <text x="10" y="16" fill="#38bdf8" font-size="9.5" font-weight="700" letter-spacing="0.5">nguyenngocanhtu.software</text>
     </g>
   </g>
 </svg>
