@@ -1,10 +1,10 @@
 <!-- ════════════════════════════════════════════════════════════════ -->
-<!-- ekaznyra · NGUYỄN NGỌC ANH TÚ · Cybersecurity Researcher        -->
+<!-- K4Z3X0R · NGUYỄN NGỌC ANH TÚ · Cybersecurity Researcher        -->
 <!-- Theme: NEON CYBERDECK · terminal aesthetic                       -->
 <!-- ════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
-  <img src="assets/header.svg" width="100%" alt="ekaznyra — Nguyễn Ngọc Anh Tú — Cybersecurity Researcher"/>
+  <img src="assets/header.svg" width="100%" alt="K4Z3X0R — Nguyễn Ngọc Anh Tú — Cybersecurity Researcher"/>
 </div>
 
 <br/>
@@ -38,7 +38,7 @@
 <!-- ─── STATS ──────────────────────────────────────────────────── -->
 
 <div align="center">
-  <img src="assets/stats.svg" width="100%" alt="MOD-05 · Git Log — stars 85 · repos 6 · followers 28 · top languages: JavaScript, TypeScript, Python"/>
+  <img src="assets/stats.svg" width="100%" alt="MOD-05 · Git Log — stars 88 · repos 12 · followers 28 · top languages: JavaScript, TypeScript, Python"/>
 </div>
 
 <br/>
@@ -54,7 +54,7 @@
 <!-- ─── CONTRIBUTION STREAM ────────────────────────────────────── -->
 
 <div align="center">
-  <code>ekaznyra@sec:~$ ./snake.sh --eat-contributions</code>
+  <code>k4z3x0r@sec:~$ ./snake.sh --eat-contributions</code>
 </div>
 
 <br/>
@@ -68,7 +68,7 @@
 <!-- ─── RESEARCH DISPATCHES ────────────────────────────────────── -->
 
 <div align="center">
-  <code>ekaznyra@sec:~$ cat /var/log/dispatches.log --tail=4</code>
+  <code>k4z3x0r@sec:~$ cat /var/log/dispatches.log --tail=4</code>
 </div>
 
 <br/>
@@ -89,7 +89,7 @@
 
 <div align="center">
   <details>
-    <summary><code><b>[+] ekaznyra@sec:~$ gpg --decrypt ./classified_dossier.asc</b></code> <i>(Click to decrypt lab specs &amp; security assurance)</i></summary>
+    <summary><code><b>[+] k4z3x0r@sec:~$ gpg --decrypt ./classified_dossier.asc</b></code> <i>(Click to decrypt lab specs &amp; security assurance)</i></summary>
     <br/>
     <div align="left">
       <pre><code>╔═══════════════════════════════════════════════════════════════════════════╗
@@ -113,7 +113,7 @@
 <!-- ─── CONNECT ────────────────────────────────────────────────── -->
 
 <div align="center">
-  <code>ekaznyra@sec:~$ ./connect.sh</code>
+  <code>k4z3x0r@sec:~$ ./connect.sh</code>
 </div>
 
 <br/>
@@ -138,7 +138,7 @@
   <a href="https://t.me/NguyenNgocAnhTu">
     <img src="https://img.shields.io/badge/Telegram-0d1117?style=for-the-badge&logo=telegram&logoColor=22d3ee&labelColor=0d1117" alt="Telegram"/>
   </a>
-  <a href="https://linkedin.com/in/ekaznyra">
+  <a href="https://linkedin.com/in/k4z3x0r">
     <img src="https://img.shields.io/badge/LinkedIn-0d1117?style=for-the-badge&logo=linkedin&logoColor=22d3ee&labelColor=0d1117" alt="LinkedIn"/>
   </a>
   <img src="https://hits.sh/github.com/K4Z3X0R.svg?style=for-the-badge&label=VISITORS&color=22d3ee&labelColor=0d1117" alt="Profile Views"/>

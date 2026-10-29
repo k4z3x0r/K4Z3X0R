@@ -1,5 +1,5 @@
-<svg role="img" aria-label="MOD-01 IDENTITY — Nguyễn Ngọc Anh Tú, alias ekaznyra, Cybersecurity Researcher" viewBox="0 0 900 240" width="900" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New',Consolas,ui-monospace,monospace">
-  <title>MOD-01 // IDENTITY — about ekaznyra</title>
+<svg role="img" aria-label="MOD-01 IDENTITY — Nguyễn Ngọc Anh Tú, alias k4z3x0r, Cybersecurity Researcher" viewBox="0 0 900 240" width="900" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New',Consolas,ui-monospace,monospace">
+  <title>MOD-01 // IDENTITY — about k4z3x0r</title>
   <defs>
     <linearGradient id="m01-panel" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0d111a"/>
@@ -95,8 +95,8 @@
   <line x1="22" y1="52" x2="878" y2="52" stroke="#283246" stroke-width="1"/>
 
   <g font-size="11">
-    <text x="34" y="74" fill="#27c93f">ekaznyra@sec</text><text x="123" y="74" fill="#9aa6b8">:</text><text x="129" y="74" fill="#22d3ee">~$</text><text x="148" y="74" fill="#e6edf3">cat about.md</text>
-    <rect class="m01-caret" x="237" y="65" width="6" height="11" fill="#22d3ee"/>
+    <text x="34" y="74" fill="#27c93f">k4z3x0r@sec</text><text x="116" y="74" fill="#9aa6b8">:</text><text x="122" y="74" fill="#22d3ee">~$</text><text x="141" y="74" fill="#e6edf3">cat about.md</text>
+    <rect class="m01-caret" x="230" y="65" width="6" height="11" fill="#22d3ee"/>
   </g>
 
   <line x1="450" y1="92" x2="450" y2="196" stroke="#1b2230" stroke-width="1"/>
@@ -105,7 +105,7 @@
     <text x="34" y="102" fill="#566072" font-size="10" letter-spacing="1.5"># identity</text>
     <g font-size="11.5">
       <text x="34" y="124" fill="#22d3ee">name</text><text x="120" y="124" fill="#566072">=</text><text x="134" y="124" fill="#e6edf3" filter="url(#m01-soft)" class="m01-glitch">Nguyễn Ngọc Anh Tú</text>
-      <text x="34" y="145" fill="#22d3ee">alias</text><text x="120" y="145" fill="#566072">=</text><text x="134" y="145" fill="#ff5cf2" filter="url(#m01-soft)">ekaznyra</text>
+      <text x="34" y="145" fill="#22d3ee">alias</text><text x="120" y="145" fill="#566072">=</text><text x="134" y="145" fill="#ff5cf2" filter="url(#m01-soft)">k4z3x0r</text>
       <text x="34" y="166" fill="#22d3ee">role</text><text x="120" y="166" fill="#566072">=</text><text x="134" y="166" fill="#e6edf3">Cybersecurity Researcher</text>
       <text x="34" y="187" fill="#22d3ee">location</text><text x="120" y="187" fill="#566072">=</text><text x="134" y="187" fill="#e6edf3">Vietnam</text>
       <text x="34" y="208" fill="#22d3ee">site</text><text x="120" y="208" fill="#566072">=</text><text x="134" y="208" fill="#9aa6b8">nguyenngocanhtu.software</text>

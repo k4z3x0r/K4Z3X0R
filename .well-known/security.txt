@@ -1,6 +1,6 @@
 # ════════════════════════════════════════════════════════════════
 # RFC 9116 Vulnerability Disclosure Policy & Security Contact
-# Identity : NGUYỄN NGỌC ANH TÚ (alias ekaznyra)
+# Identity : NGUYỄN NGỌC ANH TÚ (alias k4z3x0r)
 # Scope    : https://github.com/K4Z3X0R · https://nguyenngocanhtu.software
 # ════════════════════════════════════════════════════════════════
 
@@ -11,4 +11,4 @@ Preferred-Languages: en, vi
 Canonical: https://raw.githubusercontent.com/K4Z3X0R/K4Z3X0R/main/.well-known/security.txt
 Policy: https://nguyenngocanhtu.software/
 Acknowledgments: https://github.com/K4Z3X0R
-Hiring: https://linkedin.com/in/ekaznyra
+Hiring: https://linkedin.com/in/k4z3x0r
