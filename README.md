@@ -3,19 +3,7 @@
 <!-- ════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
-  <img src="assets/header.svg" width="100%" alt="NGUYỄN NGỌC ANH TÚ (k4z3x0r) — Systems Architect &amp; Security Researcher"/>
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="assets/overview.svg" width="100%" alt="Executive Systems Overview — Technical Arsenal, Lab Infrastructure &amp; Verified Telemetry"/>
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="assets/projects.svg" width="100%" alt="Featured Codebases — High-Impact Open-Source Work"/>
+  <img src="assets/header.svg" width="100%" alt="NGUYỄN NGỌC ANH TÚ (k4z3x0r) — Sovereign Systems Architecture Blueprint"/>
 </div>
 
 <br/>
