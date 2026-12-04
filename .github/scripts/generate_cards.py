@@ -23,6 +23,8 @@ LANG_COLORS = {
     "Shell": "#10b981",
     "TypeScript": "#3b82f6",
     "Rust": "#fb923c",
+    "CSS": "#a855f7",
+    "HTML": "#f97316",
 }
 
 FEATURED_SPEC = [
@@ -67,11 +69,11 @@ FEATURED_SPEC = [
         "accent": "#f59e0b",
     },
     {
-        "repo": "zaxor-patches",
-        "title": "zaxor-patches",
-        "line1": "Advanced Zalo Patches for Morphe",
-        "line2": "Privacy · Customization · Performance",
-        "badge": "Morphe",
+        "repo": "K4Z3X0R.github.io",
+        "title": "K4Z3X0R.github.io",
+        "line1": "Sovereign Cyberdeck Portfolio Site",
+        "line2": "Interactive kaze-audit · GitHub Pages",
+        "badge": "LIVE",
         "accent": "#a855f7",
     },
 ]
@@ -94,7 +96,7 @@ def build_telemetry_svg(user: dict, repos: list[dict], synced: str) -> str:
     total_stars = sum(int(r.get("stargazers_count", 0)) for r in public_repos)
     total_forks = sum(int(r.get("forks_count", 0)) for r in public_repos)
     followers = int(user.get("followers", 0))
-    arsenal_count = sum(1 for r in public_repos if r.get("name") != OWNER)
+    arsenal_count = sum(1 for r in public_repos if r.get("name") not in (OWNER, ".github"))
 
     lang_counts: dict[str, int] = {}
     for r in public_repos:

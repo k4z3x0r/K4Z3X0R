@@ -24,7 +24,7 @@
   <a href="https://github.com/K4Z3X0R/kaze-core"><img src="https://img.shields.io/badge/kaze--core-v1.1.0-040711?style=for-the-badge&logo=cplusplus&logoColor=f43f5e&labelColor=070d1b" alt="kaze-core"/></a>
   <a href="https://github.com/K4Z3X0R/bypass-webfilm"><img src="https://img.shields.io/badge/bypass--webfilm-v5.0.0-040711?style=for-the-badge&logo=javascript&logoColor=10b981&labelColor=070d1b" alt="bypass-webfilm"/></a>
   <a href="https://github.com/K4Z3X0R/VMware-Workstation-Pro-For-broadcom"><img src="https://img.shields.io/badge/VMware--Archive-v1.0.0-040711?style=for-the-badge&logo=vmware&logoColor=f59e0b&labelColor=070d1b" alt="VMware Archive"/></a>
-  <a href="https://github.com/K4Z3X0R/zaxor-patches"><img src="https://img.shields.io/badge/zaxor--patches-Kotlin-040711?style=for-the-badge&logo=kotlin&logoColor=a855f7&labelColor=070d1b" alt="zaxor-patches"/></a>
+  <a href="https://k4z3x0r.github.io/"><img src="https://img.shields.io/badge/K4Z3X0R.github.io-LIVE-040711?style=for-the-badge&logo=githubpages&logoColor=a855f7&labelColor=070d1b" alt="K4Z3X0R.github.io"/></a>
 </p>
 
 <br/>
