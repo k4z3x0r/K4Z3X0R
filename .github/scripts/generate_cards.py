@@ -46,8 +46,8 @@ FEATURED_SPEC = [
         "repo": "kaze-core",
         "title": "kaze-core",
         "line1": "C++23 Lock-Free SPSC (384M ops/s)",
-        "line2": "PE32+ / ELF64 Hardening &amp; Entropy CLI",
-        "badge": "C++23",
+        "line2": "PE/ELF Auditor · .pdata · IDA Scanner",
+        "badge": "v1.1.0",
         "accent": "#f43f5e",
     },
     {
