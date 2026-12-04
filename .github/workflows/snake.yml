@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Generate cyberdeck snake (cyan snake · magenta dots)
         uses: Platane/snk/svg-only@v3
