@@ -40,7 +40,7 @@
     <circle cx="49" cy="174" r="4.2" fill="#facc15"/>
     <text x="60" y="178" fill="#e2e8f0" font-size="11" font-weight="600">JavaScript</text>
 
-    <text x="316" y="178" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">&#9733; 73   &#9095; 19</text>
+    <text x="316" y="178" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">&#9733; 74   &#9095; 19</text>
   </g>
   <g>
     <rect x="348" y="56" width="304" height="138" rx="12" fill="#070d1b" fill-opacity="0.94" stroke="#1e293b" stroke-width="1"/>
@@ -58,7 +58,7 @@
     <circle cx="369" cy="174" r="4.2" fill="#38bdf8"/>
     <text x="380" y="178" fill="#e2e8f0" font-size="11" font-weight="600">Python</text>
 
-    <text x="636" y="178" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">&#9733; 23   &#9095; 11</text>
+    <text x="636" y="178" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">&#9733; 24   &#9095; 11</text>
   </g>
   <g>
     <rect x="668" y="56" width="304" height="138" rx="12" fill="#070d1b" fill-opacity="0.94" stroke="#1e293b" stroke-width="1"/>
@@ -94,7 +94,7 @@
     <circle cx="49" cy="328" r="4.2" fill="#facc15"/>
     <text x="60" y="332" fill="#e2e8f0" font-size="11" font-weight="600">JavaScript</text>
 
-    <text x="316" y="332" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">&#9733; 17   &#9095; 8</text>
+    <text x="316" y="332" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">&#9733; 18   &#9095; 8</text>
   </g>
   <g>
     <rect x="348" y="210" width="304" height="138" rx="12" fill="#070d1b" fill-opacity="0.94" stroke="#1e293b" stroke-width="1"/>
@@ -112,7 +112,7 @@
     <circle cx="369" cy="328" r="4.2" fill="#10b981"/>
     <text x="380" y="332" fill="#e2e8f0" font-size="11" font-weight="600">Shell</text>
 
-    <text x="636" y="332" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">&#9733; 9   &#9095; 0</text>
+    <text x="636" y="332" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">&#9733; 10   &#9095; 0</text>
   </g>
   <g>
     <rect x="668" y="210" width="304" height="138" rx="12" fill="#070d1b" fill-opacity="0.94" stroke="#1e293b" stroke-width="1"/>
