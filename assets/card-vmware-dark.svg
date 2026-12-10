@@ -1,63 +1,60 @@
-<svg viewBox="0 0 298 146" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VMware Archive — Broadcom Checksums">
-  <title>VMware Archive — Broadcom Checksums</title>
+<svg viewBox="0 0 298 144" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OPS-05 VMware Archive — HYPERVISOR LAB">
+  <title>OPS-05 · VMware Archive — HYPERVISOR LAB</title>
   <defs>
-    <linearGradient id="cbg-vmware-dark" x1="0" y1="0" x2="0.4" y2="1">
-      <stop offset="0%" stop-color="#0e1421"/>
-      <stop offset="100%" stop-color="#0a0f19"/>
+    <linearGradient id="abg-vmware-dark" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#0d1119"/>
+      <stop offset="100%" stop-color="#090c12"/>
     </linearGradient>
-    <radialGradient id="cbloom-vmware-dark" cx="92%" cy="14%" r="58%">
-      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.16"/>
-      <stop offset="62%" stop-color="#fbbf24" stop-opacity="0.02"/>
-      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    <radialGradient id="aglow-vmware-dark" cx="95%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.14"/>
+      <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="crim-vmware-dark" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0"/>
-      <stop offset="28%" stop-color="#fbbf24" stop-opacity="0.65"/>
-      <stop offset="72%" stop-color="#ffffff" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="cclip-vmware-dark">
-      <rect x="0.5" y="0.5" width="297" height="145" rx="16"/>
+    <clipPath id="aclip-vmware-dark">
+      <rect x="0.5" y="0.5" width="297" height="143" rx="8"/>
     </clipPath>
   </defs>
 
-  <g clip-path="url(#cclip-vmware-dark)">
-    <rect x="0" y="0" width="298" height="146" fill="url(#cbg-vmware-dark)"/>
-    <rect x="0" y="0" width="298" height="146" fill="url(#cbloom-vmware-dark)"/>
-    <line x1="20" y1="1.2" x2="278" y2="1.2" stroke="url(#crim-vmware-dark)" stroke-width="1.3"/>
+  <g clip-path="url(#aclip-vmware-dark)">
+    <rect x="0" y="0" width="298" height="144" fill="url(#abg-vmware-dark)"/>
+    <rect x="0" y="0" width="298" height="144" fill="url(#aglow-vmware-dark)"/>
+
+    <!-- Machined Left Accent Rail -->
+    <rect x="0" y="0" width="3.2" height="144" fill="#f59e0b"/>
 
 
-    <!-- Frosted Accent Emblem -->
-    <rect x="18" y="18" width="36" height="36" rx="10" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.34" stroke-width="1"/>
-    <g transform="translate(24, 24)">
-      <polygon points="12,3.5 19.8,7.8 19.8,16.2 12,20.5 4.2,16.2 4.2,7.8" fill="none" stroke="#fbbf24" stroke-width="1.55" stroke-linejoin="round"/><path d="M 4.2 7.8 L 12 12 L 19.8 7.8 M 12 12 L 12 20.5" fill="none" stroke="#fbbf24" stroke-width="1.35" stroke-linejoin="round"/>
+    <!-- Tactical Icon Box -->
+    <rect x="16" y="16" width="34" height="34" rx="6" fill="#f59e0b" fill-opacity="0.11" stroke="#f59e0b" stroke-opacity="0.34" stroke-width="1"/>
+    <g transform="translate(21, 21)">
+      <rect x="4" y="5" width="16" height="14" rx="2.5" fill="none" stroke="#f59e0b" stroke-width="1.55"/><circle cx="12" cy="12" r="3" fill="none" stroke="#f59e0b" stroke-width="1.45"/><line x1="12" y1="5" x2="12" y2="9" stroke="#f59e0b" stroke-width="1.3"/>
     </g>
 
-    <!-- Repo Name & Category -->
-    <text x="62" y="38" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI Variable Display','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="14.2" font-weight="700" letter-spacing="-0.3">VMware Archive</text>
-    <text x="62" y="54" fill="#fbbf24" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.2" font-weight="600">Broadcom Checksums</text>
+    <!-- Case Code + Repo Title + Domain -->
+    <text x="60" y="36" fill="#f1f5f9" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI Variable Display','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13.8" font-weight="700" letter-spacing="-0.25">VMware Archive</text>
+    <text x="60" y="51" fill="#f59e0b" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.4" font-weight="700" letter-spacing="0.9">OPS-05 // HYPERVISOR LAB</text>
 
-    <!-- Crisp Open-Link Arrow Top Right -->
-    <g transform="translate(268, 20)" fill="none" stroke="#64748b" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M 2 9 L 9 2 M 4 2 L 9 2 L 9 7"/>
+    <!-- Open-Link Tactical Chevron -->
+    <g transform="translate(272, 17)" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M 2 9 L 9 2 M 3.5 2 L 9 2 L 9 7.5"/>
     </g>
 
-    <!-- Concise 2-Line Description -->
-    <text x="18" y="82" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="11.7" font-weight="400">Workstation &amp; Fusion Pro</text>
-    <text x="18" y="99" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="11.7" font-weight="400">installers with SHA-256 notes.</text>
+    <!-- Description -->
+    <text x="16" y="79" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="11.4" font-weight="400">Broadcom workstation builds</text>
+    <text x="16" y="96" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="11.4" font-weight="400">with verified SHA-256 sums.</text>
 
-    <!-- Footer Telemetry Strip -->
-    <line x1="18" y1="102" x2="280" y2="102" stroke="#192336" stroke-width="1"/>
-    <circle cx="22" cy="119.5" r="3.6" fill="#fbbf24"/>
-    <text x="32" y="123.5" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="11.2" font-weight="500">Shell</text>
+    <!-- Footer Divider + Tags + Live Stars/Forks -->
+    <line x1="16" y1="100" x2="282" y2="100" stroke="#18202e" stroke-width="1"/>
+    <rect x="16.0" y="108" width="58.8" height="20" rx="4" fill="#111723" stroke="#222d40" stroke-width="0.9"/>
+    <text x="45.4" y="121.2" text-anchor="middle" fill="#cbd5e1" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.2" font-weight="600">SHA-256</text>
+    <rect x="80.8" y="108" width="46.0" height="20" rx="4" fill="#111723" stroke="#222d40" stroke-width="0.9"/>
+    <text x="103.8" y="121.2" text-anchor="middle" fill="#cbd5e1" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.2" font-weight="600">Shell</text>
 
-    <!-- Live Stars -->
-    <g transform="translate(246, 112.5)">
-      <polygon points="6,0.8 7.6,4.2 11.4,4.7 8.6,7.3 9.3,11.0 6,9.2 2.7,11.0 3.4,7.3 0.6,4.7 4.4,4.2" fill="#fbbf24"/>
+    <g transform="translate(249, 111.5)">
+      <polygon points="6,0.8 7.6,4.2 11.4,4.7 8.6,7.3 9.3,11.0 6,9.2 2.7,11.0 3.4,7.3 0.6,4.7 4.4,4.2" fill="#f59e0b"/>
     </g>
-    <text x="262" y="123.5" fill="#f8fafc" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="11" font-weight="700">10</text>
+    <text x="264" y="122.5" fill="#f1f5f9" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.8" font-weight="700">10</text>
 
   </g>
 
-  <rect x="0.5" y="0.5" width="297" height="145" rx="16" fill="none" stroke="#1e293b" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="297" height="143" rx="8" fill="none" stroke="#1d2534" stroke-width="1"/>
 </svg>
