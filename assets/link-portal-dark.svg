@@ -1,0 +1,25 @@
+<svg viewBox="0 0 218 46" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Portal">
+  <title>Portal</title>
+  <defs>
+    <linearGradient id="bg-l-portal-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131923"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="rim-l-portal-dark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="217" height="45" rx="12" fill="url(#bg-l-portal-dark)" stroke="#262f3d" stroke-width="1"/>
+  <line x1="14" y1="1.1" x2="204" y2="1.1" stroke="url(#rim-l-portal-dark)" stroke-width="1"/>
+
+  <g transform="translate(16, 14)">
+    <circle cx="9" cy="9" r="7" fill="none" stroke="#9aa6b8" stroke-width="1.4"/><ellipse cx="9" cy="9" rx="3.2" ry="7" fill="none" stroke="#9aa6b8" stroke-width="1.2"/><line x1="2.2" y1="9" x2="15.8" y2="9" stroke="#9aa6b8" stroke-width="1.2"/>
+  </g>
+  <text x="44" y="27.5" fill="#f2f5f9" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600">Portal</text>
+  <g transform="translate(193, 18)" fill="none" stroke="#6c7a8e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 2 8 L 8 2 M 3.5 2 L 8 2 L 8 6.5"/>
+  </g>
+</svg>

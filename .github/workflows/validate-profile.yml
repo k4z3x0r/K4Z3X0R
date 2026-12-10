@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate README & Links
+    name: Validate README & SVG Assets
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Verify README integrity
+      - name: Verify README and dual-theme SVG integrity
         shell: python
         run: |
           import re
@@ -41,28 +41,38 @@ jobs:
               print("ERROR: README.md is empty", file=sys.stderr)
               sys.exit(1)
 
-          # Ensure local markdown/HTML image and file references exist
-          img_refs = re.findall(r'<img[^>]+src="([^"]+)"', readme)
-          md_refs = re.findall(r'!\[[^\]]*\]\(([^)\s]+)', readme)
-          local_refs = [
-              ref for ref in (*img_refs, *md_refs)
+          # Verify every local src and srcset reference resolves
+          raw_refs = re.findall(r'(?:src|srcset)="([^"]+)"', readme)
+          local_refs = sorted({
+              ref for ref in raw_refs
               if not ref.startswith(("http://", "https://", "mailto:", "#"))
-          ]
+          })
           missing = [ref for ref in local_refs if not (root / ref).is_file()]
           if missing:
               print("ERROR: Missing local asset references: " + ", ".join(missing), file=sys.stderr)
               sys.exit(1)
 
-          # Validate any SVG files if present
-          assets_dir = root / "assets"
-          svg_count = 0
-          if assets_dir.is_dir():
-              for asset in sorted(assets_dir.glob("*.svg")):
-                  svg_count += 1
-                  svg = ET.parse(asset).getroot()
-                  if svg.tag != "{http://www.w3.org/2000/svg}svg" or not svg.get("viewBox"):
-                      print(f"ERROR: Invalid SVG {asset}", file=sys.stderr)
-                      sys.exit(1)
+          # Validate every SVG asset for XML, viewBox, and WCAG accessibility attributes
+          assets = sorted((root / "assets").glob("*.svg"))
+          if not assets:
+              print("ERROR: No SVG assets found in assets/", file=sys.stderr)
+              sys.exit(1)
 
-          links = re.findall(r'https?://[^\s)>"]+', readme)
-          print(f"OK: README.md validated ({len(readme)} chars, {len(links)} external links, {svg_count} SVGs).")
+          ns = "{http://www.w3.org/2000/svg}"
+          for asset in assets:
+              svg = ET.parse(asset).getroot()
+              if svg.tag != f"{ns}svg":
+                  print(f"ERROR: Invalid root tag in {asset}", file=sys.stderr)
+                  sys.exit(1)
+              if not svg.get("viewBox"):
+                  print(f"ERROR: Missing viewBox in {asset}", file=sys.stderr)
+                  sys.exit(1)
+              if svg.get("role") != "img":
+                  print(f"ERROR: Missing role='img' in {asset}", file=sys.stderr)
+                  sys.exit(1)
+              title = svg.find(f"{ns}title")
+              if title is None or not (title.text or "").strip():
+                  print(f"ERROR: Missing <title> in {asset}", file=sys.stderr)
+                  sys.exit(1)
+
+          print(f"OK: Validated {len(assets)} SVGs and {len(local_refs)} local asset references.")
