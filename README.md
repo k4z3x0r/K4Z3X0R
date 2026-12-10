@@ -1,44 +1,23 @@
-<!-- ════════════════════════════════════════════════════════════════ -->
-<!-- k4z3x0r · NGUYỄN NGỌC ANH TÚ · Systems & Security Architecture  -->
-<!-- ════════════════════════════════════════════════════════════════ -->
+### Nguyễn Ngọc Anh Tú
 
-<div align="center">
-  <img src="assets/header.svg" width="100%" alt="NGUYỄN NGỌC ANH TÚ (k4z3x0r) — Sovereign Cybersecurity & Kernel Exploitation Blueprint"/>
-</div>
+Software developer based in Vietnam (`UTC+7`). I build non-root mobile patching suites, network filtering rulesets, browser userscripts, and practical CLI utilities.
 
-<br/>
+#### Projects
 
-<div align="center">
-  <img src="assets/telemetry.svg" width="100%" alt="K4Z3X0R Live GitHub Telemetry HUD"/>
-</div>
+| Project | Overview | Stack |
+| :--- | :--- | :--- |
+| [**kazexor-patches**](https://github.com/k4z3x0r/kazexor-patches) | Non-root Android patch suite for Morphe across 49+ apps, featuring the `Aurora X0R` adaptive UI, multi-locale support, automated CI gates, and SLSA-attested releases. | Java, Kotlin |
+| [**NguyenNgocAnhTu**](https://github.com/k4z3x0r/NguyenNgocAnhTu) | iOS networking, DNS, and ad-blocking modules & rule collections for Shadowrocket, Loon, Quantumult X, Surge, and Egern. | JavaScript |
+| [**GDrive_Turbo_Copy**](https://github.com/k4z3x0r/GDrive_Turbo_Copy) | Multi-threaded, server-side Google Drive folder copier with resumable checkpoints, idempotent verification, adaptive rate pacing, CLI, Web UI, and Google Colab support. | Python |
+| [**bypass-webfilm**](https://github.com/k4z3x0r/bypass-webfilm) | Userscript for ad removal, anti-adblock bypass, and one-click M3U8 playback handoff (PotPlayer, VLC, IINA) across 68+ Vietnamese streaming sites. | JavaScript |
+| [**VMware-Workstation-Pro**](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom) | Curated archive of VMware Workstation Pro & Fusion Pro installers (Windows, Linux, macOS) with SHA-256 checksums and release notes. | Shell |
 
-<br/>
+#### Focus
 
-<div align="center">
-  <img src="assets/featured.svg" width="100%" alt="K4Z3X0R Flagship Public Repositories Showcase"/>
-</div>
+- **Mobile & Runtime Tooling** — Non-root Android bytecode patching (DEX/Smali, ART compatibility, adaptive overlays) and iOS proxy/DNS filtering rulesets.
+- **Automation & Utilities** — Resumable API workers, rate-paced cloud tools, browser userscripts, and reproducible CI/release pipelines.
+- **Stack** — `Java` · `Kotlin` · `Python` · `JavaScript` · `TypeScript` · `Shell`
 
-<p align="center">
-  <a href="https://github.com/K4Z3X0R/NguyenNgocAnhTu"><img src="https://img.shields.io/badge/NguyenNgocAnhTu-iOS_Suite-040711?style=for-the-badge&logo=apple&logoColor=00f0ff&labelColor=070d1b" alt="NguyenNgocAnhTu"/></a>
-  <a href="https://github.com/K4Z3X0R/GDrive_Turbo_Copy"><img src="https://img.shields.io/badge/GDrive__Turbo__Copy-v2.5.0-040711?style=for-the-badge&logo=googledrive&logoColor=38bdf8&labelColor=070d1b" alt="GDrive_Turbo_Copy"/></a>
-  <a href="https://github.com/K4Z3X0R/kaze-core"><img src="https://img.shields.io/badge/kaze--core-v1.1.0-040711?style=for-the-badge&logo=cplusplus&logoColor=f43f5e&labelColor=070d1b" alt="kaze-core"/></a>
-  <a href="https://github.com/K4Z3X0R/bypass-webfilm"><img src="https://img.shields.io/badge/bypass--webfilm-v5.0.0-040711?style=for-the-badge&logo=javascript&logoColor=10b981&labelColor=070d1b" alt="bypass-webfilm"/></a>
-  <a href="https://github.com/K4Z3X0R/VMware-Workstation-Pro-For-broadcom"><img src="https://img.shields.io/badge/VMware--Archive-v1.0.0-040711?style=for-the-badge&logo=vmware&logoColor=f59e0b&labelColor=070d1b" alt="VMware Archive"/></a>
-  <a href="https://k4z3x0r.github.io/"><img src="https://img.shields.io/badge/K4Z3X0R.github.io-LIVE-040711?style=for-the-badge&logo=githubpages&logoColor=a855f7&labelColor=070d1b" alt="K4Z3X0R.github.io"/></a>
-</p>
+---
 
-<br/>
-
-<div align="center">
-  <img src="assets/snake.svg" width="100%" alt="K4Z3X0R Cyberdeck Contribution Graph Snake"/>
-</div>
-
-<br/>
-
-<p align="center">
-  <a href="https://k4z3x0r.github.io/"><img src="https://img.shields.io/badge/PORTFOLIO-k4z3x0r.github.io-040711?style=for-the-badge&logo=githubpages&logoColor=10b981&labelColor=070d1b" alt="Portfolio"/></a>
-  <a href="https://nguyenngocanhtu.duckdns.org/"><img src="https://img.shields.io/badge/WEB_PORTAL-LIVE-040711?style=for-the-badge&logo=cloudflare&logoColor=00f0ff&labelColor=070d1b" alt="Web Portal"/></a>
-  <a href="https://t.me/NguyenNgocAnhTu"><img src="https://img.shields.io/badge/TELEGRAM-@NguyenNgocAnhTu-040711?style=for-the-badge&logo=telegram&logoColor=38bdf8&labelColor=070d1b" alt="Telegram"/></a>
-  <a href="https://www.facebook.com/NguyenNgocAnhTu.VN"><img src="https://img.shields.io/badge/FACEBOOK-NguyenNgocAnhTu.VN-040711?style=for-the-badge&logo=facebook&logoColor=818cf8&labelColor=070d1b" alt="Facebook"/></a>
-  <a href="https://www.instagram.com/anhtu_lazy"><img src="https://img.shields.io/badge/INSTAGRAM-@anhtu__lazy-040711?style=for-the-badge&logo=instagram&logoColor=f43f5e&labelColor=070d1b" alt="Instagram"/></a>
-</p>
+[Portal](https://nguyenngocanhtu.duckdns.org/) · [Telegram](https://t.me/NguyenNgocAnhTu) · [Facebook](https://www.facebook.com/NguyenNgocAnhTu.VN) · [Instagram](https://www.instagram.com/anhtu_lazy)
