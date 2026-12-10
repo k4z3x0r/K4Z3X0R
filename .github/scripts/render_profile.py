@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Generate dual-theme (dark & light) bespoke architectural SVG assets for k4z3x0r."""
+"""Generate the K4Z3X0R Living 3D Isometric Contribution Monolith & Dock (Dark & Light)."""
 
 from __future__ import annotations
 
+import datetime
 import html
 import json
+import math
 import os
-import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -18,139 +19,101 @@ SANS_FONT = "-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI
 SERIF_FONT = "Georgia,'Iowan Old Style','Times New Roman',serif"
 MONO_FONT = "'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 
-THEMES: dict[str, dict[str, str]] = {
+GRAPHQL_QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    followers { totalCount }
+    repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER) {
+      nodes {
+        stargazerCount
+        forkCount
+      }
+    }
+    contributionsCollection {
+      totalCommitContributions
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays {
+            date
+            contributionCount
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
+THEMES: dict[str, dict[str, Any]] = {
     "dark": {
-        "bg_top": "#131923",
-        "bg_bot": "#0d1117",
-        "surface": "#11161f",
-        "border": "#262f3d",
-        "border_strong": "#364152",
+        "bg_top": "#0e1118",
+        "bg_mid": "#0a0d13",
+        "bg_bot": "#07090e",
+        "border": "#222733",
+        "border_soft": "#191e28",
         "rim": "#ffffff",
-        "rim_opacity": "0.18",
-        "ink": "#f2f5f9",
-        "ink_sub": "#9aa6b8",
-        "ink_muted": "#6c7a8e",
-        "accent": "#7db8ff",
-        "accent_fill_op": "0.12",
-        "accent_stroke_op": "0.38",
-        "pill_bg": "#1a2332",
-        "pill_border": "#2c384b",
-        "pill_ink": "#cbd5e1",
-        "grid_dot": "#94a3b8",
-        "grid_op": "0.11",
-        "glass_top": "#ffffff",
-        "glass_top_op": "0.075",
-        "glass_mid_op": "0.042",
-        "glass_bot_op": "0.022",
-        "line_soft": "#3a475c",
-        "divider": "#1f2836",
-        "bar_track": "#1a2230",
+        "rim_op": "0.14",
+        "gold": "#e6c687",
+        "gold_deep": "#b98e42",
+        "gold_glow_op": "0.17",
+        "ink": "#f3f5f8",
+        "ink_sub": "#9ba3b0",
+        "ink_muted": "#626b7a",
+        "ink_faint": "#3b4250",
+        "divider": "#1c212c",
+        "plinth_top": "#0d1017",
+        "plinth_left": "#06080c",
+        "plinth_right": "#0a0d14",
+        "plinth_stroke": "#252b38",
+        "shadow_op": "0.55",
+        "dot_color": "#94a3b8",
+        "dot_op": "0.08",
+        "pill_bg_top": "#12161f",
+        "pill_bg_bot": "#0b0e14",
+        "tiers": [
+            # (top_fill, left_fill, right_fill, ridge_stroke, ridge_op)
+            ("#131822", "#0c0f16", "#10141d", "#1e2533", "0.70"),  # 0: flush obsidian tile
+            ("#222938", "#131722", "#1a202e", "#323c50", "0.75"),  # 1: basalt low
+            ("#394457", "#1e2532", "#2b3446", "#56657e", "0.80"),  # 2: dark brushed titanium
+            ("#7e8da3", "#343e4f", "#546278", "#c2cfdf", "0.85"),  # 3: burnished platinum
+            ("#f0d396", "#7c5b24", "#b88a3c", "#fff0cb", "0.95"),  # 4: liquid champagne gold
+        ],
     },
     "light": {
-        "bg_top": "#ffffff",
-        "bg_bot": "#f6f8fb",
-        "surface": "#ffffff",
-        "border": "#d6dfe9",
-        "border_strong": "#b8c5d6",
+        "bg_top": "#fdfcfa",
+        "bg_mid": "#f8f6f2",
+        "bg_bot": "#f2efe9",
+        "border": "#ddd8ce",
+        "border_soft": "#e8e3da",
         "rim": "#ffffff",
-        "rim_opacity": "0.95",
-        "ink": "#0f172a",
-        "ink_sub": "#475569",
-        "ink_muted": "#64748b",
-        "accent": "#2563eb",
-        "accent_fill_op": "0.08",
-        "accent_stroke_op": "0.30",
-        "pill_bg": "#f1f5f9",
-        "pill_border": "#d7e0ea",
-        "pill_ink": "#334155",
-        "grid_dot": "#64748b",
-        "grid_op": "0.14",
-        "glass_top": "#1e293b",
-        "glass_top_op": "0.055",
-        "glass_mid_op": "0.032",
-        "glass_bot_op": "0.018",
-        "line_soft": "#cbd5e1",
-        "divider": "#e5ebf2",
-        "bar_track": "#e6ecf3",
+        "rim_op": "0.95",
+        "gold": "#b68129",
+        "gold_deep": "#8b5f19",
+        "gold_glow_op": "0.10",
+        "ink": "#14161a",
+        "ink_sub": "#4f5561",
+        "ink_muted": "#7c828f",
+        "ink_faint": "#b5b0a6",
+        "divider": "#e5e0d7",
+        "plinth_top": "#eae6de",
+        "plinth_left": "#cbc5b9",
+        "plinth_right": "#dcd7cc",
+        "plinth_stroke": "#cfc9bc",
+        "shadow_op": "0.14",
+        "dot_color": "#78716c",
+        "dot_op": "0.11",
+        "pill_bg_top": "#ffffff",
+        "pill_bg_bot": "#f6f3ee",
+        "tiers": [
+            ("#ece8e0", "#ddd8ce", "#e4dfd6", "#dad4c9", "0.85"),  # 0: etched alabaster
+            ("#d9d5cc", "#b6b1a7", "#c9c4ba", "#e8e4dc", "0.85"),  # 1: pale limestone
+            ("#a7aeb9", "#727a88", "#8e96a4", "#cdd3dc", "0.80"),  # 2: satin pewter
+            ("#4e596b", "#2a323f", "#3d4758", "#8d99ab", "0.80"),  # 3: architectural graphite
+            ("#e3ba6a", "#8a601d", "#ba8834", "#fae4b2", "0.95"),  # 4: satin gallery bronze-gold
+        ],
     },
 }
-
-LANG_COLORS: dict[str, dict[str, str]] = {
-    "dark": {
-        "Java": "#e09f67",
-        "Kotlin": "#a78bfa",
-        "JavaScript": "#e5c07b",
-        "Python": "#6cb6ff",
-        "Shell": "#6ee7b7",
-        "TypeScript": "#60a5fa",
-    },
-    "light": {
-        "Java": "#b45309",
-        "Kotlin": "#7c3aed",
-        "JavaScript": "#b7791f",
-        "Python": "#2563eb",
-        "Shell": "#047857",
-        "TypeScript": "#1d4ed8",
-    },
-}
-
-PROJECTS = [
-    {
-        "slug": "kazexor",
-        "repo": "kazexor-patches",
-        "title": "kazexor-patches",
-        "fallback_tag": "v1.87.0",
-        "line1": "Non-root Android patch suite for Morphe across 49+ apps, featuring",
-        "line2": "the Aurora X0R adaptive UI, 200+ locales, CI gates & SLSA releases.",
-        "stack": "Java · Kotlin",
-        "lang_key": "Java",
-        "layout": "wide",
-    },
-    {
-        "slug": "ios",
-        "repo": "NguyenNgocAnhTu",
-        "title": "NguyenNgocAnhTu",
-        "fallback_tag": "v3.2.6-apex",
-        "line1": "iOS networking, DNS & ad-blocking suite for",
-        "line2": "Shadowrocket, Loon, Quantumult X, Surge & Egern.",
-        "stack": "JavaScript",
-        "lang_key": "JavaScript",
-        "layout": "half_tall",
-    },
-    {
-        "slug": "gdrive",
-        "repo": "GDrive_Turbo_Copy",
-        "title": "GDrive_Turbo_Copy",
-        "fallback_tag": "v2.5.0",
-        "line1": "Multi-threaded server-side Drive copier with",
-        "line2": "resumable state, AIMD pacing, CLI, Web UI & Colab.",
-        "stack": "Python",
-        "lang_key": "Python",
-        "layout": "half_tall",
-    },
-    {
-        "slug": "webfilm",
-        "repo": "bypass-webfilm",
-        "title": "bypass-webfilm",
-        "fallback_tag": "v5.0.0",
-        "line1": "Streaming adblock, anti-adblock mitigation &",
-        "line2": "M3U8 handoff (PotPlayer, VLC, IINA) on 68+ sites.",
-        "stack": "JavaScript",
-        "lang_key": "JavaScript",
-        "layout": "half_compact",
-    },
-    {
-        "slug": "vmware",
-        "repo": "VMware-Workstation-Pro-For-broadcom",
-        "title": "VMware-Workstation-Pro",
-        "fallback_tag": "v1.0.0",
-        "line1": "Curated VMware Workstation & Fusion Pro archive",
-        "line2": "(Windows, Linux, macOS) with SHA-256 checksums.",
-        "stack": "Shell",
-        "lang_key": "Shell",
-        "layout": "half_compact",
-    },
-]
 
 LINKS = [
     {"slug": "portal", "label": "Portal", "icon": "globe"},
@@ -160,510 +123,411 @@ LINKS = [
 ]
 
 
-def gh_get(url: str) -> Any:
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "User-Agent": "k4z3x0r-profile-renderer",
-    }
-    if TOKEN:
-        headers["Authorization"] = f"Bearer {TOKEN}"
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return json.loads(resp.read().decode("utf-8"))
-
-
-def fetch_latest_tag(owner: str, repo: str, fallback: str) -> str:
-    try:
-        data = gh_get(f"https://api.github.com/repos/{owner}/{repo}/releases/latest")
-        tag = data.get("tag_name")
-        if isinstance(tag, str) and tag.strip():
-            return tag.strip()
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError):
-        pass
-    return fallback
+def fetch_github_data() -> dict[str, Any]:
+    if not TOKEN:
+        raise RuntimeError("GITHUB_TOKEN is required for GraphQL contribution calendar queries.")
+    payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": OWNER}}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {TOKEN}",
+            "Content-Type": "application/json",
+            "User-Agent": "k4z3x0r-monolith-renderer",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        body = json.loads(resp.read().decode("utf-8"))
+    if "errors" in body:
+        raise RuntimeError(f"GraphQL error: {body['errors']}")
+    return body["data"]["user"]
 
 
 def esc(text: str) -> str:
     return html.escape(text, quote=True)
 
 
-def pill_width(text: str, char_w: float = 6.2, pad: float = 20.0) -> int:
-    return max(54, int(round(len(text) * char_w + pad)))
+def tier_index(count: int, max_c: int) -> int:
+    if count <= 0:
+        return 0
+    if count >= max(45, int(max_c * 0.13)):
+        return 4
+    if count >= 15:
+        return 3
+    if count >= 5:
+        return 2
+    return 1
 
 
-def render_stats_cluster(right_x: float, baseline_y: float, stars: int, forks: int, color: str) -> str:
-    """Render crisp cross-platform vector star, fork, and arrow icons aligned right."""
-    s_txt = str(stars)
-    f_txt = str(forks)
-    s_w = len(s_txt) * 7.2
-    f_w = len(f_txt) * 7.2
-
-    # Build right-to-left so everything snaps cleanly to right_x
-    arrow_x = right_x - 10
-    cy = baseline_y - 4.2
-    parts = [
-        # Crisp diagonal arrow icon (10x10)
-        f'    <g transform="translate({arrow_x:.1f}, {cy - 4.5:.1f})" fill="none" stroke="{color}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">'
-        f'<path d="M 2 8 L 8 2 M 3.5 2 L 8 2 L 8 6.5"/>'
-        f"</g>"
-    ]
-
-    cursor = arrow_x - 16
-    if forks > 0:
-        fork_text_x = cursor
-        fork_icon_x = fork_text_x - f_w - 14
-        parts.append(
-            f'    <g transform="translate({fork_icon_x:.1f}, {cy - 5.5:.1f})" fill="none" stroke="{color}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">'
-            f'<circle cx="3" cy="2.5" r="1.4"/><circle cx="9" cy="2.5" r="1.4"/><circle cx="6" cy="9.5" r="1.4"/>'
-            f'<path d="M 3 3.9 C 3 6.2 6 6 6 8.1 M 9 3.9 C 9 6.2 6 6 6 8.1"/>'
-            f"</g>"
-        )
-        parts.append(
-            f'    <text x="{fork_text_x:.1f}" y="{baseline_y:.1f}" text-anchor="end" fill="{color}" font-family="{MONO_FONT}" font-size="11.8" font-weight="500">{f_txt}</text>'
-        )
-        cursor = fork_icon_x - 14
-
-    star_text_x = cursor
-    star_icon_x = star_text_x - s_w - 15
-    parts.append(
-        f'    <g transform="translate({star_icon_x:.1f}, {cy - 5.5:.1f})" fill="none" stroke="{color}" stroke-width="1.2" stroke-linejoin="round">'
-        f'<polygon points="6,1 7.55,4.15 11,4.65 8.5,7.08 9.09,10.5 6,8.88 2.91,10.5 3.5,7.08 1,4.65 4.45,4.15"/>'
-        f"</g>"
-    )
-    parts.append(
-        f'    <text x="{star_text_x:.1f}" y="{baseline_y:.1f}" text-anchor="end" fill="{color}" font-family="{MONO_FONT}" font-size="11.8" font-weight="500">{s_txt}</text>'
-    )
-    return "\n".join(parts)
+def pillar_height(count: int, max_c: int) -> float:
+    if count <= 0:
+        return 0.0
+    norm = math.log1p(count) / math.log1p(max(1, max_c))
+    return 6.5 + 168.0 * (norm ** 1.75)
 
 
-def build_hero_svg(theme_name: str) -> str:
+def fmt_pts(pts: list[tuple[float, float]]) -> str:
+    return " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+
+
+def build_monolith_svg(theme_name: str, data: dict[str, Any]) -> str:
     t = THEMES[theme_name]
-    w, h = 920, 252
+    w_svg, h_svg = 920, 560
 
-    return f'''<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nguyễn Ngọc Anh Tú (k4z3x0r) — Profile Header">
-  <title>Nguyễn Ngọc Anh Tú (k4z3x0r)</title>
+    cal = data["contributionsCollection"]["contributionCalendar"]
+    all_weeks = cal["weeks"]
+    weeks = all_weeks[-52:] if len(all_weeks) >= 52 else all_weeks
+    n_weeks = len(weeks)
+
+    # Compute real summary telemetry
+    total_contribs = int(cal["totalContributions"])
+    followers = int(data["followers"]["totalCount"])
+    total_stars = sum(int(n["stargazerCount"]) for n in data["repositories"]["nodes"])
+
+    active_days = sum(
+        1
+        for wk in all_weeks
+        for day in wk["contributionDays"]
+        if int(day["contributionCount"]) > 0
+    )
+    max_count = 1
+    peak_info = (0, 0, 0, "")  # (count, wi, di, date)
+    grid: list[list[tuple[int, str]]] = []
+    for wi, wk in enumerate(weeks):
+        days = wk["contributionDays"]
+        col: list[tuple[int, str]] = []
+        for di in range(7):
+            if di < len(days):
+                cnt = int(days[di]["contributionCount"])
+                dt = str(days[di]["date"])
+            else:
+                cnt, dt = 0, ""
+            if cnt > max_count:
+                max_count = cnt
+            if cnt > peak_info[0]:
+                peak_info = (cnt, wi, di, dt)
+            col.append((cnt, dt))
+        grid.append(col)
+
+    # Extract year span from calendar
+    first_date = weeks[0]["contributionDays"][0]["date"]
+    last_date = weeks[-1]["contributionDays"][-1]["date"]
+    year_span = f"{first_date[:4]} — {last_date[:4]}" if first_date[:4] != last_date[:4] else last_date[:4]
+
+    # Isometric panoramic axonometric basis
+    # u = week vector (52 steps right & gently up-right)
+    # v = day vector (7 steps down-right & forward)
+    ux, uy = 13.75, -2.35
+    vx, vy = 14.35, 9.15
+    ox, oy = 64.0, 412.0
+
+    def proj(wf: float, df: float) -> tuple[float, float]:
+        return (ox + wf * ux + df * vx, oy + wf * uy + df * vy)
+
+    # Architectural plinth polygon (with subtle margin around the 52x7 tiles)
+    pad_w = 0.85
+    pad_d = 0.72
+    plinth_thick = 15.0
+    pb_back = proj(n_weeks - 1 + pad_w, -pad_d)
+    pb_right = proj(n_weeks - 1 + pad_w, 6 + pad_d)
+    pb_front = proj(-pad_w, 6 + pad_d)
+    pb_left = proj(-pad_w, -pad_d)
+
+    plinth_top_pts = [pb_back, pb_right, pb_front, pb_left]
+    plinth_left_pts = [
+        pb_left,
+        pb_front,
+        (pb_front[0], pb_front[1] + plinth_thick),
+        (pb_left[0], pb_left[1] + plinth_thick),
+    ]
+    plinth_right_pts = [
+        pb_front,
+        pb_right,
+        (pb_right[0], pb_right[1] + plinth_thick),
+        (pb_front[0], pb_front[1] + plinth_thick),
+    ]
+    shadow_pts = [(x, y + plinth_thick + 8.0) for (x, y) in plinth_top_pts]
+
+    # Subtle month engravings at evenly spaced calendar month starts along front-right plinth bevel
+    month_labels_svg: list[str] = []
+    target_months = {1, 3, 5, 7, 9, 11}
+    seen_ym: set[tuple[int, int]] = set()
+    for wi in range(n_weeks):
+        dt_str = grid[wi][0][1]
+        if not dt_str:
+            continue
+        d_obj = datetime.date.fromisoformat(dt_str)
+        ym = (d_obj.year, d_obj.month)
+        if d_obj.month in target_months and ym not in seen_ym and wi >= 2 and wi <= n_weeks - 2:
+            seen_ym.add(ym)
+            m_abbr = d_obj.strftime("%b").upper()
+            mx, my = proj(float(wi), 6 + pad_d + 0.35)
+            month_labels_svg.append(
+                f'    <text x="{mx:.1f}" y="{my + plinth_thick + 14:.1f}" text-anchor="middle" fill="{t["ink_faint"]}" '
+                f'font-family="{MONO_FONT}" font-size="8.4" font-weight="600" letter-spacing="1.4">{m_abbr}</text>'
+            )
+
+    # Precompute tile half-extents (gap factor 0.84 for crisp architectural grooves)
+    g = 0.415
+    dux, duy = g * ux, g * uy
+    dvx, dvy = g * vx, g * vy
+
+    # Painter's Algorithm: back-to-front => wi descending (51..0), di ascending (0..6)
+    pillars_svg: list[str] = []
+    gold_halos_svg: list[str] = []
+    peak_top_xy = (0.0, 0.0)
+
+    for wi in range(n_weeks - 1, -1, -1):
+        for di in range(7):
+            cnt, _ = grid[wi][di]
+            cx, cy = proj(float(wi), float(di))
+            h_p = pillar_height(cnt, max_count)
+            ti = tier_index(cnt, max_count)
+            top_c, left_c, right_c, ridge_c, ridge_op = t["tiers"][ti]
+
+            # 4 base vertices of tile
+            p_back = (cx + dux - dvx, cy + duy - dvy)
+            p_right = (cx + dux + dvx, cy + duy + dvy)
+            p_front = (cx - dux + dvx, cy - duy + dvy)
+            p_left = (cx - dux - dvx, cy - duy - dvy)
+
+            if h_p <= 0.0:
+                # Recessed matte plinth tile
+                pillars_svg.append(
+                    f'    <polygon points="{fmt_pts([p_back, p_right, p_front, p_left])}" '
+                    f'fill="{top_c}" stroke="{ridge_c}" stroke-width="0.45" stroke-opacity="{ridge_op}"/>'
+                )
+            else:
+                t_back = (p_back[0], p_back[1] - h_p)
+                t_right = (p_right[0], p_right[1] - h_p)
+                t_front = (p_front[0], p_front[1] - h_p)
+                t_left = (p_left[0], p_left[1] - h_p)
+
+                top_fill = f"url(#gold-cap-{theme_name})" if ti == 4 else top_c
+                right_fill = f"url(#gold-side-{theme_name})" if ti == 4 else right_c
+
+                # Left-front face (shadow), Right-front face (mid), Top cap (lit)
+                pillars_svg.append(
+                    f'    <g>'
+                    f'<polygon points="{fmt_pts([t_left, t_front, p_front, p_left])}" fill="{left_c}"/>'
+                    f'<polygon points="{fmt_pts([t_front, t_right, p_right, p_front])}" fill="{right_fill}"/>'
+                    f'<polygon points="{fmt_pts([t_back, t_right, t_front, t_left])}" fill="{top_fill}"/>'
+                    f'<polyline points="{fmt_pts([t_left, t_back, t_right])}" fill="none" stroke="{ridge_c}" stroke-width="0.65" stroke-opacity="{ridge_op}"/>'
+                    f'<line x1="{t_front[0]:.1f}" y1="{t_front[1]:.1f}" x2="{p_front[0]:.1f}" y2="{p_front[1]:.1f}" stroke="{ridge_c}" stroke-width="0.4" stroke-opacity="0.32"/>'
+                    f'</g>'
+                )
+
+                if ti == 4:
+                    # Subtle warm gallery light puddle on the summit
+                    gold_halos_svg.append(
+                        f'    <circle cx="{cx:.1f}" cy="{cy - h_p:.1f}" r="18" fill="url(#peak-halo-{theme_name})" class="breathe"/>'
+                    )
+
+                if wi == peak_info[1] and di == peak_info[2]:
+                    peak_top_xy = (cx, cy - h_p)
+
+    # Architectural elevation callout pin directly above the undisputed highest spire
+    px, py = peak_top_xy
+    peak_date_fmt = (
+        datetime.date.fromisoformat(peak_info[3]).strftime("%b %d").upper()
+        if peak_info[3]
+        else ""
+    )
+    callout_y = max(112.0, py - 32.0)
+    callout_svg = f'''    <g>
+      <line x1="{px:.1f}" y1="{py - 4:.1f}" x2="{px:.1f}" y2="{callout_y + 10.5:.1f}" stroke="{t['gold']}" stroke-width="0.95" stroke-dasharray="2 2.5" opacity="0.85"/>
+      <circle cx="{px:.1f}" cy="{py - 3:.1f}" r="2.3" fill="{t['gold']}" class="breathe"/>
+      <rect x="{px - 63:.1f}" y="{callout_y - 11:.1f}" width="126" height="21" rx="10.5" fill="{t['pill_bg_top']}" fill-opacity="0.94" stroke="{t['gold']}" stroke-opacity="0.50" stroke-width="0.9"/>
+      <text x="{px:.1f}" y="{callout_y + 3:.1f}" text-anchor="middle" fill="{t['gold']}" font-family="{MONO_FONT}" font-size="9.2" font-weight="600" letter-spacing="0.9">PEAK {peak_info[0]} · {peak_date_fmt}</text>
+    </g>'''
+
+    # Legend 5 isometric diamonds flush with right margin (x = 876)
+    peak_str = str(peak_info[0])
+    peak_w = len(peak_str) * 6.0
+    legend_right_x = 876.0 - peak_w - 14.0
+    legend_diamonds = []
+    for idx, tier in enumerate(t["tiers"]):
+        lx = legend_right_x - (4 - idx) * 18.0
+        ly = 534
+        legend_diamonds.append(
+            f'    <polygon points="{lx:.1f},{ly - 4.5} {lx + 6.5:.1f},{ly} {lx:.1f},{ly + 4.5} {lx - 6.5:.1f},{ly}" '
+            f'fill="{tier[0]}" stroke="{tier[3]}" stroke-width="0.55" stroke-opacity="0.75"/>'
+        )
+    legend_zero_x = legend_right_x - 4 * 18.0 - 15.0
+
+    # 3 quiet monumental metrics under the quote
+    stat_items = [
+        (f"{total_contribs:,}", "contributions"),
+        (f"{active_days}", "active days"),
+        (f"{total_stars:,}", "stars"),
+        (f"{followers:,}", "followers"),
+    ]
+    stats_svg = []
+    for idx, (val, lbl) in enumerate(stat_items):
+        sx = 44 + idx * 102
+        if idx > 0:
+            stats_svg.append(
+                f'      <line x1="{sx - 16}" y1="158" x2="{sx - 16}" y2="192" stroke="{t["divider"]}" stroke-width="1"/>'
+            )
+        val_color = t["gold"] if idx == 0 else t["ink"]
+        stats_svg.append(
+            f'      <text x="{sx}" y="177" fill="{val_color}" font-family="{SANS_FONT}" font-size="20" font-weight="700" letter-spacing="-0.4">{esc(val)}</text>\n'
+            f'      <text x="{sx}" y="193" fill="{t["ink_muted"]}" font-family="{SANS_FONT}" font-size="10.5" font-weight="500">{esc(lbl)}</text>'
+        )
+
+    return f'''<svg viewBox="0 0 {w_svg} {h_svg}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nguyễn Ngọc Anh Tú (k4z3x0r) — Living 3D Contribution Monolith">
+  <title>Nguyễn Ngọc Anh Tú (k4z3x0r) — Living 3D Contribution Monolith</title>
   <defs>
-    <linearGradient id="bg-{theme_name}" x1="0" y1="0" x2="0.4" y2="1">
+    <linearGradient id="bg-{theme_name}" x1="0" y1="0" x2="0.2" y2="1">
       <stop offset="0%" stop-color="{t['bg_top']}"/>
+      <stop offset="55%" stop-color="{t['bg_mid']}"/>
       <stop offset="100%" stop-color="{t['bg_bot']}"/>
     </linearGradient>
+
     <linearGradient id="rim-{theme_name}" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{t['rim']}" stop-opacity="0"/>
-      <stop offset="22%" stop-color="{t['rim']}" stop-opacity="{t['rim_opacity']}"/>
-      <stop offset="56%" stop-color="{t['accent']}" stop-opacity="0.34"/>
-      <stop offset="82%" stop-color="{t['rim']}" stop-opacity="{t['rim_opacity']}"/>
+      <stop offset="20%" stop-color="{t['rim']}" stop-opacity="{t['rim_op']}"/>
+      <stop offset="68%" stop-color="{t['gold']}" stop-opacity="0.48"/>
+      <stop offset="86%" stop-color="{t['rim']}" stop-opacity="{t['rim_op']}"/>
       <stop offset="100%" stop-color="{t['rim']}" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="ambient-{theme_name}" cx="78%" cy="42%" r="48%">
-      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="{'0.13' if theme_name == 'dark' else '0.08'}"/>
-      <stop offset="58%" stop-color="{t['accent']}" stop-opacity="0.02"/>
-      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
+
+    <radialGradient id="studio-spot-{theme_name}" cx="78%" cy="42%" r="44%">
+      <stop offset="0%" stop-color="{t['gold']}" stop-opacity="{t['gold_glow_op']}"/>
+      <stop offset="48%" stop-color="{t['gold']}" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="{t['gold']}" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="dots-{theme_name}" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="10" cy="10" r="0.85" fill="{t['grid_dot']}" fill-opacity="{t['grid_op']}"/>
+
+    <radialGradient id="peak-halo-{theme_name}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{t['gold']}" stop-opacity="{'0.34' if theme_name == 'dark' else '0.18'}"/>
+      <stop offset="100%" stop-color="{t['gold']}" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="gold-cap-{theme_name}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{'#fff0c7' if theme_name == 'dark' else '#f4d38d'}"/>
+      <stop offset="55%" stop-color="{'#e7c47a' if theme_name == 'dark' else '#dfb25c'}"/>
+      <stop offset="100%" stop-color="{'#c89844' if theme_name == 'dark' else '#bd8a31'}"/>
+    </linearGradient>
+
+    <linearGradient id="gold-side-{theme_name}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{'#d0a352' if theme_name == 'dark' else '#c9963d'}"/>
+      <stop offset="100%" stop-color="{'#6d4f1d' if theme_name == 'dark' else '#7d5618'}"/>
+    </linearGradient>
+
+    <linearGradient id="sheen-{theme_name}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t['gold']}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t['gold']}" stop-opacity="{'0.055' if theme_name == 'dark' else '0.045'}"/>
+      <stop offset="100%" stop-color="{t['gold']}" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="micro-grid-{theme_name}" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="0.75" fill="{t['dot_color']}" fill-opacity="{t['dot_op']}"/>
     </pattern>
-    <radialGradient id="dot-fade-{theme_name}" cx="76%" cy="50%" r="54%">
+
+    <radialGradient id="grid-fade-{theme_name}" cx="68%" cy="48%" r="58%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="75%" stop-color="#ffffff" stop-opacity="0.35"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
-    <mask id="dot-mask-{theme_name}">
-      <rect x="0" y="0" width="{w}" height="{h}" fill="url(#dot-fade-{theme_name})"/>
+    <mask id="grid-mask-{theme_name}">
+      <rect x="0" y="0" width="{w_svg}" height="{h_svg}" fill="url(#grid-fade-{theme_name})"/>
     </mask>
-    <linearGradient id="plane-stroke-{theme_name}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0.78"/>
-      <stop offset="50%" stop-color="{t['border_strong']}" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0.38"/>
-    </linearGradient>
-    <linearGradient id="plane-sheen-{theme_name}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="{'0.14' if theme_name == 'dark' else '0.09'}"/>
-      <stop offset="48%" stop-color="{t['glass_top']}" stop-opacity="{t['glass_top_op']}"/>
-      <stop offset="100%" stop-color="{t['glass_top']}" stop-opacity="0.01"/>
-    </linearGradient>
-    <clipPath id="frame-clip-{theme_name}">
-      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="16"/>
+
+    <filter id="plinth-shadow-{theme_name}" x="-10%" y="-20%" width="120%" height="150%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+
+    <clipPath id="monolith-clip-{theme_name}">
+      <rect x="0.5" y="0.5" width="{w_svg - 1}" height="{h_svg - 1}" rx="16"/>
     </clipPath>
   </defs>
 
   <style>
-    .pulse {{ animation: breathe 5.5s ease-in-out infinite; }}
-    .drift {{ animation: floatY 8s ease-in-out infinite; }}
-    @keyframes breathe {{
-      0%, 100% {{ opacity: 0.48; }}
+    .breathe {{ animation: pulseSoft 5.4s ease-in-out infinite; }}
+    .sweep {{ animation: glide 14s linear infinite; }}
+    @keyframes pulseSoft {{
+      0%, 100% {{ opacity: 0.55; }}
       50% {{ opacity: 1; }}
     }}
-    @keyframes floatY {{
-      0%, 100% {{ transform: translateY(0px); }}
-      50% {{ transform: translateY(-3px); }}
+    @keyframes glide {{
+      0% {{ transform: translateX(-340px); }}
+      100% {{ transform: translateX(1260px); }}
     }}
     @media (prefers-reduced-motion: reduce) {{
-      .pulse, .drift {{ animation: none; }}
+      .breathe, .sweep {{ animation: none; }}
     }}
   </style>
 
-  <!-- Base Surface -->
-  <g clip-path="url(#frame-clip-{theme_name})">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#bg-{theme_name})"/>
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#ambient-{theme_name})"/>
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#dots-{theme_name})" mask="url(#dot-mask-{theme_name})"/>
+  <g clip-path="url(#monolith-clip-{theme_name})">
+    <!-- Gallery Background & Studio Spotlight -->
+    <rect x="0" y="0" width="{w_svg}" height="{h_svg}" fill="url(#bg-{theme_name})"/>
+    <rect x="0" y="0" width="{w_svg}" height="{h_svg}" fill="url(#studio-spot-{theme_name})"/>
+    <rect x="0" y="0" width="{w_svg}" height="{h_svg}" fill="url(#micro-grid-{theme_name})" mask="url(#grid-mask-{theme_name})"/>
 
-    <!-- Top Specular Highlight Hairline -->
-    <line x1="24" y1="1.2" x2="{w - 24}" y2="1.2" stroke="url(#rim-{theme_name})" stroke-width="1.2"/>
+    <!-- Whisper-slow gallery light sweep -->
+    <rect x="0" y="0" width="240" height="{h_svg}" fill="url(#sheen-{theme_name})" class="sweep"/>
 
-    <!-- Architectural Isometric Layered Glass Stack (Right Visual Anchor) -->
-    <g transform="translate(736, 130)">
-      <!-- Subtle vertical & horizontal reference axes -->
-      <line x1="0" y1="-90" x2="0" y2="88" stroke="{t['line_soft']}" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.7"/>
-      <line x1="-116" y1="0" x2="116" y2="0" stroke="{t['line_soft']}" stroke-width="0.6" stroke-dasharray="2 5" opacity="0.38"/>
+    <!-- Top Specular Bezel Rim -->
+    <line x1="24" y1="1.2" x2="{w_svg - 24}" y2="1.2" stroke="url(#rim-{theme_name})" stroke-width="1.2"/>
 
-      <!-- Plane 1 (Bottom / Core Layer) -->
-      <g transform="translate(0, 35)">
-        <polygon points="0,-43 106,0 0,43 -106,0" fill="{t['glass_top']}" fill-opacity="{t['glass_bot_op']}" stroke="{t['border_strong']}" stroke-width="0.95"/>
-        <line x1="-53" y1="-21.5" x2="53" y2="21.5" stroke="{t['line_soft']}" stroke-width="0.65" opacity="0.5"/>
-        <line x1="53" y1="-21.5" x2="-53" y2="21.5" stroke="{t['line_soft']}" stroke-width="0.65" opacity="0.5"/>
-      </g>
-
-      <!-- Plane 2 (Middle / Runtime Layer) -->
-      <g transform="translate(0, 0)">
-        <polygon points="0,-43 106,0 0,43 -106,0" fill="{t['glass_top']}" fill-opacity="{t['glass_mid_op']}" stroke="{t['border_strong']}" stroke-width="1.05"/>
-        <polygon points="0,-24 60,0 0,24 -60,0" fill="none" stroke="{t['accent']}" stroke-width="0.8" stroke-opacity="0.4"/>
-        <circle cx="-60" cy="0" r="2.1" fill="{t['accent']}" fill-opacity="0.65"/>
-        <circle cx="60" cy="0" r="2.1" fill="{t['accent']}" fill-opacity="0.65"/>
-      </g>
-
-      <!-- Plane 3 (Top / Precision Glass Layer — calm drift) -->
-      <g class="drift">
-        <g transform="translate(0, -35)">
-          <polygon points="0,-43 106,0 0,43 -106,0" fill="url(#plane-sheen-{theme_name})" stroke="url(#plane-stroke-{theme_name})" stroke-width="1.25"/>
-          <polygon points="0,-16.5 41,0 0,16.5 -41,0" fill="{t['accent']}" fill-opacity="{t['accent_fill_op']}" stroke="{t['accent']}" stroke-width="0.95" stroke-opacity="0.7"/>
-          <line x1="0" y1="-43" x2="0" y2="-16.5" stroke="{t['accent']}" stroke-width="0.8" stroke-opacity="0.5"/>
-          <line x1="0" y1="16.5" x2="0" y2="43" stroke="{t['accent']}" stroke-width="0.8" stroke-opacity="0.5"/>
-          <circle cx="0" cy="0" r="6" fill="{t['accent']}" fill-opacity="0.16" class="pulse"/>
-          <circle cx="0" cy="0" r="3" fill="{t['accent']}" class="pulse"/>
-        </g>
-      </g>
-
-      <!-- Vertical Corner Alignment Pins -->
-      <line x1="-106" y1="-35" x2="-106" y2="35" stroke="{t['line_soft']}" stroke-width="0.75" stroke-dasharray="2 3" opacity="0.6"/>
-      <line x1="106" y1="-35" x2="106" y2="35" stroke="{t['line_soft']}" stroke-width="0.75" stroke-dasharray="2 3" opacity="0.6"/>
-      <circle cx="0" cy="-78" r="1.9" fill="{t['ink_muted']}" opacity="0.7"/>
-      <circle cx="0" cy="78" r="1.9" fill="{t['ink_muted']}" opacity="0.7"/>
-    </g>
-
-    <!-- Left Editorial Content -->
-    <g transform="translate(40, 36)">
-      <!-- Monogram Mark & Handle -->
-      <g>
-        <rect x="0" y="0" width="24" height="24" rx="6" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1"/>
-        <path d="M 8 7 L 8 17 M 8 12 L 15.5 7 M 10.5 10.5 L 16 17" fill="none" stroke="{t['ink']}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="34" y="16" fill="{t['ink_sub']}" font-family="{MONO_FONT}" font-size="12.5" font-weight="600" letter-spacing="0.4">k4z3x0r</text>
-        <circle cx="102" cy="12" r="1.5" fill="{t['ink_muted']}" opacity="0.65"/>
-        <text x="114" y="16" fill="{t['ink_muted']}" font-family="{SANS_FONT}" font-size="12" font-weight="500">Vietnam · UTC+7</text>
-      </g>
-
-      <!-- Primary Display Name -->
-      <text x="0" y="76" fill="{t['ink']}" font-family="{SANS_FONT}" font-size="34" font-weight="700" letter-spacing="-0.8">Nguyễn Ngọc Anh Tú</text>
-
-      <!-- Authentic Epigraph -->
-      <text x="0" y="110" fill="{t['ink_sub']}" font-family="{SERIF_FONT}" font-size="17" font-style="italic">“how is the system used?”</text>
-
-      <!-- Quiet Hairline Rule -->
-      <line x1="0" y1="132" x2="468" y2="132" stroke="{t['divider']}" stroke-width="1"/>
-
-      <!-- Grounded Focus Copy -->
-      <text x="0" y="158" fill="{t['ink_sub']}" font-family="{SANS_FONT}" font-size="13" font-weight="400">Software developer building non-root Android patching suites, iOS network</text>
-      <text x="0" y="178" fill="{t['ink_sub']}" font-family="{SANS_FONT}" font-size="13" font-weight="400">privacy rulesets, browser userscripts, and practical automation utilities.</text>
-    </g>
-  </g>
-
-  <!-- Crisp Outer Border -->
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="16" fill="none" stroke="{t['border']}" stroke-width="1"/>
-</svg>
-'''
-
-
-def build_kazexor_card(theme_name: str, meta: dict[str, Any], tag: str) -> str:
-    t = THEMES[theme_name]
-    w, h = 920, 168
-    stars = int(meta.get("stargazers_count", 0))
-    forks = int(meta.get("forks_count", 0))
-    lang_color = LANG_COLORS[theme_name]["Java"]
-    p_w = pill_width(tag)
-
-    # Refined 8x4 modular patch matrix artwork
-    matrix_rects = []
-    opacities = [
-        [0.14, 0.24, 0.42, 0.20, 0.68, 0.30, 0.18, 0.12],
-        [0.22, 0.55, 0.28, 0.84, 0.32, 0.48, 0.22, 0.16],
-        [0.16, 0.30, 0.74, 0.36, 0.26, 0.64, 0.34, 0.14],
-        [0.10, 0.18, 0.25, 0.44, 0.52, 0.24, 0.16, 0.10],
-    ]
-    for r_idx, row in enumerate(opacities):
-        for c_idx, op in enumerate(row):
-            rx = 656 + c_idx * 28
-            ry = 28 + r_idx * 28
-            is_hi = op >= 0.62
-            fill = t["accent"] if is_hi else t["grid_dot"]
-            fill_op = f"{op * (0.40 if theme_name == 'dark' else 0.26):.2f}"
-            stroke = t["accent"] if is_hi else t["border_strong"]
-            stroke_op = f"{min(0.88, op):.2f}" if is_hi else "0.55"
-            matrix_rects.append(
-                f'    <rect x="{rx}" y="{ry}" width="21" height="21" rx="5" fill="{fill}" fill-opacity="{fill_op}" stroke="{stroke}" stroke-opacity="{stroke_op}" stroke-width="0.9"/>'
-            )
-
-    tag_x = 36 + 162
-
-    return f'''<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="kazexor-patches — Featured Repository">
-  <title>kazexor-patches ({esc(tag)})</title>
-  <defs>
-    <linearGradient id="bg-k-{theme_name}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{t['bg_top']}"/>
-      <stop offset="100%" stop-color="{t['bg_bot']}"/>
-    </linearGradient>
-    <linearGradient id="rim-k-{theme_name}" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t['rim']}" stop-opacity="0"/>
-      <stop offset="30%" stop-color="{t['accent']}" stop-opacity="0.40"/>
-      <stop offset="70%" stop-color="{t['rim']}" stop-opacity="{t['rim_opacity']}"/>
-      <stop offset="100%" stop-color="{t['rim']}" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="glow-k-{theme_name}" cx="86%" cy="50%" r="42%">
-      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="{'0.10' if theme_name == 'dark' else '0.06'}"/>
-      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="clip-k-{theme_name}">
-      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14"/>
-    </clipPath>
-  </defs>
-
-  <g clip-path="url(#clip-k-{theme_name})">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#bg-k-{theme_name})"/>
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#glow-k-{theme_name})"/>
-    <line x1="20" y1="1.1" x2="{w - 20}" y2="1.1" stroke="url(#rim-k-{theme_name})" stroke-width="1.2"/>
-
-    <!-- Right Modular Patch Matrix -->
+    <!-- Top Architectural Colophon Bar -->
     <g>
-{chr(10).join(matrix_rects)}
+      <!-- Faceted K Monogram Emblem -->
+      <polygon points="56,28 68,35 68,49 56,56 44,49 44,35" fill="{t['pill_bg_top']}" stroke="{t['gold']}" stroke-opacity="0.55" stroke-width="1"/>
+      <path d="M 52.5 36.5 L 52.5 47.5 M 52.5 42 L 59.5 36.5 M 55 40.5 L 60 47.5" fill="none" stroke="{t['ink']}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="80" y="45.5" fill="{t['ink']}" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="2.6">K4Z3X0R</text>
+      <circle cx="164" cy="42" r="1.4" fill="{t['gold']}" opacity="0.75"/>
+      <text x="176" y="45.5" fill="{t['ink_muted']}" font-family="{MONO_FONT}" font-size="10.5" letter-spacing="0.8">{esc(year_span)}</text>
+
+      <text x="876" y="45.5" text-anchor="end" fill="{t['ink_muted']}" font-family="{MONO_FONT}" font-size="10" letter-spacing="1.4">10°46′N · 106°42′E · UTC+7</text>
+      <line x1="44" y1="68" x2="876" y2="68" stroke="{t['divider']}" stroke-width="0.9"/>
     </g>
 
-    <!-- Left Content -->
-    <text x="36" y="45" fill="{t['ink']}" font-family="{SANS_FONT}" font-size="19.5" font-weight="700" letter-spacing="-0.4">kazexor-patches</text>
+    <!-- Upper-Left Monumental Editorial Identity -->
+    <g>
+      <text x="44" y="114" fill="{t['ink']}" font-family="{SANS_FONT}" font-size="35" font-weight="700" letter-spacing="-0.9">Nguyễn Ngọc Anh Tú</text>
+      <text x="44" y="143" fill="{t['ink_sub']}" font-family="{SERIF_FONT}" font-size="17.5" font-style="italic">“how is the system used?”</text>
+{chr(10).join(stats_svg)}
+    </g>
 
-    <!-- Release Tag Pill -->
-    <rect x="{tag_x}" y="27" width="{p_w}" height="22" rx="11" fill="{t['accent']}" fill-opacity="{t['accent_fill_op']}" stroke="{t['accent']}" stroke-opacity="{t['accent_stroke_op']}" stroke-width="0.9"/>
-    <text x="{tag_x + p_w / 2:.1f}" y="41.5" text-anchor="middle" fill="{t['accent']}" font-family="{MONO_FONT}" font-size="10.5" font-weight="600">{esc(tag)}</text>
+    <!-- Architectural Plinth Cast Shadow -->
+    <polygon points="{fmt_pts(shadow_pts)}" fill="#000000" fill-opacity="{t['shadow_op']}" filter="url(#plinth-shadow-{theme_name})"/>
 
-    <!-- Featured Label -->
-    <rect x="{tag_x + p_w + 8}" y="27" width="68" height="22" rx="11" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="0.9"/>
-    <text x="{tag_x + p_w + 42}" y="41.5" text-anchor="middle" fill="{t['pill_ink']}" font-family="{SANS_FONT}" font-size="10.5" font-weight="600">Featured</text>
+    <!-- Extruded Architectural Plinth Slab -->
+    <g>
+      <polygon points="{fmt_pts(plinth_left_pts)}" fill="{t['plinth_left']}"/>
+      <polygon points="{fmt_pts(plinth_right_pts)}" fill="{t['plinth_right']}"/>
+      <polygon points="{fmt_pts(plinth_top_pts)}" fill="{t['plinth_top']}" stroke="{t['plinth_stroke']}" stroke-width="0.9"/>
+      <polyline points="{fmt_pts([pb_left, pb_front, pb_right])}" fill="none" stroke="{t['gold']}" stroke-opacity="0.22" stroke-width="0.85"/>
+    </g>
 
-    <!-- Description -->
-    <text x="36" y="79" fill="{t['ink_sub']}" font-family="{SANS_FONT}" font-size="13.2" font-weight="400">Non-root Android patch suite for Morphe across 49+ apps, featuring</text>
-    <text x="36" y="100" fill="{t['ink_sub']}" font-family="{SANS_FONT}" font-size="13.2" font-weight="400">the Aurora X0R adaptive UI, 200+ locales, CI gates &amp; SLSA releases.</text>
+    <!-- Month Engravings along Plinth Bevel -->
+{chr(10).join(month_labels_svg)}
 
-    <!-- Subtle Divider -->
-    <line x1="36" y1="120" x2="612" y2="120" stroke="{t['divider']}" stroke-width="1"/>
+    <!-- 3D Sculptural 365-Day Contribution Monoliths (Exact Painter's Order) -->
+    <g>
+{chr(10).join(pillars_svg)}
+    </g>
 
-    <!-- Footer Metadata -->
-    <circle cx="42" cy="141" r="4" fill="{lang_color}"/>
-    <text x="54" y="145" fill="{t['ink_sub']}" font-family="{SANS_FONT}" font-size="12" font-weight="500">Java · Kotlin</text>
+    <!-- Summit Golden Ambient Halos -->
+    <g>
+{chr(10).join(gold_halos_svg)}
+    </g>
 
-{render_stats_cluster(612, 145, stars, forks, t['ink_muted'])}
+    <!-- Highest Spire Architectural Callout -->
+{callout_svg}
+
+    <!-- Gallery Placard Footer -->
+    <line x1="44" y1="514" x2="876" y2="514" stroke="{t['divider']}" stroke-width="0.9"/>
+    <text x="44" y="538" fill="{t['ink_muted']}" font-family="{MONO_FONT}" font-size="9.5" letter-spacing="1.4">SCULPTED FROM 365 DAYS OF LIVE GITHUB ACTIVITY</text>
+    <text x="{legend_zero_x:.1f}" y="538" text-anchor="end" fill="{t['ink_muted']}" font-family="{MONO_FONT}" font-size="9.2" letter-spacing="0.8">0</text>
+{chr(10).join(legend_diamonds)}
+    <text x="876" y="538" text-anchor="end" fill="{t['gold']}" font-family="{MONO_FONT}" font-size="9.2" font-weight="600" letter-spacing="0.6">{peak_info[0]}</text>
   </g>
 
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="none" stroke="{t['border']}" stroke-width="1"/>
-</svg>
-'''
-
-
-def card_motif(slug: str, t: dict[str, str], w: int) -> str:
-    """Whisper-quiet architectural geometric motif centered in a uniform 44x44 optical box."""
-    cx = w - 50
-    cy = 44
-    stroke = t["border_strong"]
-    acc = t["accent"]
-    if slug == "ios":
-        return f'''    <g transform="translate({cx}, {cy})" opacity="0.62">
-      <circle cx="0" cy="0" r="20" fill="none" stroke="{stroke}" stroke-width="0.95"/>
-      <circle cx="0" cy="0" r="12.5" fill="none" stroke="{stroke}" stroke-width="0.9" stroke-dasharray="3 3"/>
-      <circle cx="0" cy="0" r="5.5" fill="none" stroke="{acc}" stroke-width="1.15"/>
-      <circle cx="0" cy="0" r="2" fill="{acc}"/>
-    </g>'''
-    if slug == "gdrive":
-        return f'''    <g transform="translate({cx - 20}, {cy - 13})" opacity="0.62">
-      <line x1="3" y1="3" x2="36" y2="3" stroke="{stroke}" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="10" y1="13" x2="40" y2="13" stroke="{acc}" stroke-width="1.35" stroke-linecap="round"/>
-      <line x1="0" y1="23" x2="32" y2="23" stroke="{stroke}" stroke-width="1.2" stroke-linecap="round"/>
-      <circle cx="40" cy="13" r="2.4" fill="{acc}"/>
-      <circle cx="3" cy="3" r="1.5" fill="{stroke}"/>
-      <circle cx="0" cy="23" r="1.5" fill="{stroke}"/>
-    </g>'''
-    if slug == "webfilm":
-        return f'''    <g transform="translate({cx - 21}, {cy - 14})" opacity="0.62">
-      <rect x="0" y="0" width="42" height="28" rx="6" fill="none" stroke="{stroke}" stroke-width="1.05"/>
-      <polygon points="17,8.5 17,19.5 27.5,14" fill="none" stroke="{acc}" stroke-width="1.2" stroke-linejoin="round"/>
-    </g>'''
-    # vmware
-    return f'''    <g transform="translate({cx - 17}, {cy - 16})" opacity="0.62">
-      <rect x="0" y="10" width="22" height="22" rx="4.5" fill="none" stroke="{stroke}" stroke-width="1.05"/>
-      <rect x="13" y="0" width="22" height="22" rx="4.5" fill="{t['surface']}" stroke="{acc}" stroke-width="1.15"/>
-    </g>'''
-
-
-def build_half_card(theme_name: str, spec: dict[str, Any], meta: dict[str, Any], tag: str) -> str:
-    t = THEMES[theme_name]
-    w = 452
-    h = 168 if spec["layout"] == "half_tall" else 156
-    stars = int(meta.get("stargazers_count", 0))
-    forks = int(meta.get("forks_count", 0))
-    lang_color = LANG_COLORS[theme_name].get(spec["lang_key"], t["ink_muted"])
-    p_w = pill_width(tag)
-
-    desc_y1 = 90 if h == 168 else 85
-    desc_y2 = 110 if h == 168 else 104
-    div_y = h - 46
-    foot_y = h - 22
-    tag_y = 48
-
-    return f'''<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(spec['title'])} repository card">
-  <title>{esc(spec['title'])} ({esc(tag)})</title>
-  <defs>
-    <linearGradient id="bg-{spec['slug']}-{theme_name}" x1="0" y1="0" x2="0.6" y2="1">
-      <stop offset="0%" stop-color="{t['bg_top']}"/>
-      <stop offset="100%" stop-color="{t['bg_bot']}"/>
-    </linearGradient>
-    <linearGradient id="rim-{spec['slug']}-{theme_name}" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t['rim']}" stop-opacity="0"/>
-      <stop offset="45%" stop-color="{t['rim']}" stop-opacity="{t['rim_opacity']}"/>
-      <stop offset="100%" stop-color="{t['rim']}" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="clip-{spec['slug']}-{theme_name}">
-      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14"/>
-    </clipPath>
-  </defs>
-
-  <g clip-path="url(#clip-{spec['slug']}-{theme_name})">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#bg-{spec['slug']}-{theme_name})"/>
-    <line x1="18" y1="1.1" x2="{w - 18}" y2="1.1" stroke="url(#rim-{spec['slug']}-{theme_name})" stroke-width="1.1"/>
-
-{card_motif(spec['slug'], t, w)}
-
-    <!-- Title & Version Pill -->
-    <text x="28" y="38" fill="{t['ink']}" font-family="{SANS_FONT}" font-size="16.5" font-weight="700" letter-spacing="-0.3">{esc(spec['title'])}</text>
-    <rect x="28" y="{tag_y}" width="{p_w}" height="19" rx="9.5" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="0.85"/>
-    <text x="{28 + p_w / 2:.1f}" y="{tag_y + 13}" text-anchor="middle" fill="{t['pill_ink']}" font-family="{MONO_FONT}" font-size="10" font-weight="600">{esc(tag)}</text>
-
-    <!-- Description -->
-    <text x="28" y="{desc_y1}" fill="{t['ink_sub']}" font-family="{SANS_FONT}" font-size="12.8" font-weight="400">{esc(spec['line1'])}</text>
-    <text x="28" y="{desc_y2}" fill="{t['ink_sub']}" font-family="{SANS_FONT}" font-size="12.8" font-weight="400">{esc(spec['line2'])}</text>
-
-    <!-- Divider -->
-    <line x1="28" y1="{div_y}" x2="{w - 28}" y2="{div_y}" stroke="{t['divider']}" stroke-width="1"/>
-
-    <!-- Footer -->
-    <circle cx="34" cy="{foot_y - 4}" r="3.8" fill="{lang_color}"/>
-    <text x="45" y="{foot_y}" fill="{t['ink_sub']}" font-family="{SANS_FONT}" font-size="12" font-weight="500">{esc(spec['stack'])}</text>
-
-{render_stats_cluster(w - 28, foot_y, stars, forks, t['ink_muted'])}
-  </g>
-
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="none" stroke="{t['border']}" stroke-width="1"/>
-</svg>
-'''
-
-
-def build_metrics_svg(theme_name: str, user: dict[str, Any], repos: list[dict[str, Any]]) -> str:
-    t = THEMES[theme_name]
-    w, h = 920, 114
-    public_repos = [r for r in repos if not r.get("private", False)]
-    project_repos = [r for r in public_repos if r.get("name") not in (OWNER, OWNER.upper(), ".github")]
-
-    total_stars = sum(int(r.get("stargazers_count", 0)) for r in public_repos)
-    total_forks = sum(int(r.get("forks_count", 0)) for r in public_repos)
-    followers = int(user.get("followers", 0))
-    active_projects = len(project_repos)
-
-    lang_counts: dict[str, int] = {}
-    for r in project_repos:
-        lang = r.get("language")
-        if lang:
-            lang_counts[lang] = lang_counts.get(lang, 0) + 1
-    sorted_langs = sorted(lang_counts.items(), key=lambda kv: (-kv[1], kv[0]))
-    total_lang = max(1, sum(v for _, v in sorted_langs))
-
-    stats = [
-        (str(total_stars), "Total stars"),
-        (str(followers), "Followers"),
-        (str(total_forks), "Public forks"),
-        (str(active_projects), "Public projects"),
-    ]
-
-    cols_svg = []
-    col_w = (w - 72) / 4.0
-    for idx, (val, label) in enumerate(stats):
-        cx = 36 + idx * col_w
-        if idx > 0:
-            cols_svg.append(
-                f'    <line x1="{cx - 14:.1f}" y1="22" x2="{cx - 14:.1f}" y2="62" stroke="{t["divider"]}" stroke-width="1"/>'
-            )
-        cols_svg.append(
-            f'    <text x="{cx:.1f}" y="44" fill="{t["ink"]}" font-family="{SANS_FONT}" font-size="24" font-weight="700" letter-spacing="-0.6">{esc(val)}</text>\n'
-            f'    <text x="{cx:.1f}" y="62" fill="{t["ink_muted"]}" font-family="{SANS_FONT}" font-size="11.5" font-weight="500">{esc(label)}</text>'
-        )
-
-    bar_x = 36.0
-    bar_w = float(w - 72)
-    bar_y = 78
-    segs = []
-    legend = []
-    cur_x = bar_x
-    # Even optical spacing across legend items using native tspan kerning
-    lx = 36.0
-    for idx, (lang, cnt) in enumerate(sorted_langs):
-        seg_w = (cnt / total_lang) * bar_w
-        if idx == len(sorted_langs) - 1:
-            seg_w = max(4.0, (bar_x + bar_w) - cur_x)
-        color = LANG_COLORS[theme_name].get(lang, t["ink_muted"])
-        segs.append(
-            f'    <rect x="{cur_x:.1f}" y="{bar_y}" width="{max(2.0, seg_w - 3):.1f}" height="4" rx="2" fill="{color}"/>'
-        )
-        cur_x += seg_w
-        pct = round((cnt / total_lang) * 100)
-        legend.append(
-            f'    <circle cx="{lx + 3:.1f}" cy="96" r="3" fill="{color}"/>'
-            f'<text x="{lx + 12:.1f}" y="99.5" fill="{t["ink_sub"]}" font-family="{SANS_FONT}" font-size="11.2" font-weight="500">'
-            f'{esc(lang)}<tspan dx="6" fill="{t["ink_muted"]}" font-family="{MONO_FONT}" font-size="10.5">{pct}%</tspan></text>'
-        )
-        lx += max(96.0, len(lang) * 6.5 + 62.0)
-
-    return f'''<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="k4z3x0r GitHub Overview Metrics">
-  <title>GitHub Overview</title>
-  <defs>
-    <linearGradient id="bg-m-{theme_name}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{t['bg_top']}"/>
-      <stop offset="100%" stop-color="{t['bg_bot']}"/>
-    </linearGradient>
-    <linearGradient id="rim-m-{theme_name}" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t['rim']}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{t['rim']}" stop-opacity="{t['rim_opacity']}"/>
-      <stop offset="100%" stop-color="{t['rim']}" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="clip-m-{theme_name}">
-      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14"/>
-    </clipPath>
-  </defs>
-
-  <g clip-path="url(#clip-m-{theme_name})">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#bg-m-{theme_name})"/>
-    <line x1="20" y1="1.1" x2="{w - 20}" y2="1.1" stroke="url(#rim-m-{theme_name})" stroke-width="1.1"/>
-
-{chr(10).join(cols_svg)}
-
-    <rect x="{bar_x:.1f}" y="{bar_y}" width="{bar_w:.1f}" height="4" rx="2" fill="{t['bar_track']}"/>
-{chr(10).join(segs)}
-{chr(10).join(legend)}
-  </g>
-
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="none" stroke="{t['border']}" stroke-width="1"/>
+  <!-- Crisp Precision Outer Border -->
+  <rect x="0.5" y="0.5" width="{w_svg - 1}" height="{h_svg - 1}" rx="16" fill="none" stroke="{t['border']}" stroke-width="1"/>
 </svg>
 '''
 
@@ -671,9 +535,9 @@ def build_metrics_svg(theme_name: str, user: dict[str, Any], repos: list[dict[st
 def link_icon_svg(icon: str, stroke: str) -> str:
     if icon == "globe":
         return (
-            f'<circle cx="9" cy="9" r="7" fill="none" stroke="{stroke}" stroke-width="1.4"/>'
-            f'<ellipse cx="9" cy="9" rx="3.2" ry="7" fill="none" stroke="{stroke}" stroke-width="1.2"/>'
-            f'<line x1="2.2" y1="9" x2="15.8" y2="9" stroke="{stroke}" stroke-width="1.2"/>'
+            f'<circle cx="9" cy="9" r="7" fill="none" stroke="{stroke}" stroke-width="1.35"/>'
+            f'<ellipse cx="9" cy="9" rx="3.2" ry="7" fill="none" stroke="{stroke}" stroke-width="1.15"/>'
+            f'<line x1="2.2" y1="9" x2="15.8" y2="9" stroke="{stroke}" stroke-width="1.15"/>'
         )
     if icon == "telegram":
         return (
@@ -684,9 +548,8 @@ def link_icon_svg(icon: str, stroke: str) -> str:
         return (
             f'<rect x="2" y="2" width="14" height="14" rx="3.5" fill="none" stroke="{stroke}" stroke-width="1.35"/>'
             f'<path d="M 10 15.5 L 10 9.2 L 12.2 9.2 M 10 9.2 L 8 9.2 M 10 9.2 L 10 7.1 C 10 6.1 10.6 5.5 11.8 5.5 L 12.6 5.5" '
-            f'fill="none" stroke="{stroke}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'fill="none" stroke="{stroke}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>'
         )
-    # instagram
     return (
         f'<rect x="2" y="2" width="14" height="14" rx="4" fill="none" stroke="{stroke}" stroke-width="1.35"/>'
         f'<circle cx="9" cy="9" r="3.2" fill="none" stroke="{stroke}" stroke-width="1.35"/>'
@@ -701,21 +564,21 @@ def build_link_pill(theme_name: str, spec: dict[str, str]) -> str:
   <title>{esc(spec['label'])}</title>
   <defs>
     <linearGradient id="bg-l-{spec['slug']}-{theme_name}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{t['bg_top']}"/>
-      <stop offset="100%" stop-color="{t['bg_bot']}"/>
+      <stop offset="0%" stop-color="{t['pill_bg_top']}"/>
+      <stop offset="100%" stop-color="{t['pill_bg_bot']}"/>
     </linearGradient>
     <linearGradient id="rim-l-{spec['slug']}-{theme_name}" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{t['rim']}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{t['rim']}" stop-opacity="{t['rim_opacity']}"/>
+      <stop offset="50%" stop-color="{t['gold']}" stop-opacity="0.32"/>
       <stop offset="100%" stop-color="{t['rim']}" stop-opacity="0"/>
     </linearGradient>
   </defs>
 
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="url(#bg-l-{spec['slug']}-{theme_name})" stroke="{t['border']}" stroke-width="1"/>
-  <line x1="14" y1="1.1" x2="{w - 14}" y2="1.1" stroke="url(#rim-l-{spec['slug']}-{theme_name})" stroke-width="1"/>
+  <line x1="16" y1="1.1" x2="{w - 16}" y2="1.1" stroke="url(#rim-l-{spec['slug']}-{theme_name})" stroke-width="1"/>
 
   <g transform="translate(16, 14)">
-    {link_icon_svg(spec['icon'], t['ink_sub'])}
+    {link_icon_svg(spec['icon'], t['gold'])}
   </g>
   <text x="44" y="27.5" fill="{t['ink']}" font-family="{SANS_FONT}" font-size="13" font-weight="600">{esc(spec['label'])}</text>
   <g transform="translate({w - 25}, 18)" fill="none" stroke="{t['ink_muted']}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
@@ -730,31 +593,11 @@ def main() -> None:
     assets = root / "assets"
     assets.mkdir(exist_ok=True)
 
-    user = gh_get(f"https://api.github.com/users/{OWNER}")
-    repos = gh_get(f"https://api.github.com/users/{OWNER}/repos?per_page=100&type=owner")
-    by_name = {r["name"]: r for r in repos}
-
-    tags: dict[str, str] = {}
-    for spec in PROJECTS:
-        tags[spec["repo"]] = fetch_latest_tag(OWNER, spec["repo"], spec["fallback_tag"])
-
+    data = fetch_github_data()
     written = 0
     for theme_name in ("dark", "light"):
-        (assets / f"hero-{theme_name}.svg").write_text(build_hero_svg(theme_name), encoding="utf-8")
-        written += 1
-
-        for spec in PROJECTS:
-            meta = by_name.get(spec["repo"], {})
-            tag = tags[spec["repo"]]
-            if spec["layout"] == "wide":
-                svg = build_kazexor_card(theme_name, meta, tag)
-            else:
-                svg = build_half_card(theme_name, spec, meta, tag)
-            (assets / f"card-{spec['slug']}-{theme_name}.svg").write_text(svg, encoding="utf-8")
-            written += 1
-
-        (assets / f"metrics-{theme_name}.svg").write_text(
-            build_metrics_svg(theme_name, user, repos), encoding="utf-8"
+        (assets / f"monolith-{theme_name}.svg").write_text(
+            build_monolith_svg(theme_name, data), encoding="utf-8"
         )
         written += 1
 
@@ -764,7 +607,7 @@ def main() -> None:
             )
             written += 1
 
-    print(f"OK: Generated {written} dual-theme architectural SVG assets for {OWNER}.")
+    print(f"OK: Generated {written} living 3D monolith & dock SVGs for {OWNER}.")
 
 
 if __name__ == "__main__":

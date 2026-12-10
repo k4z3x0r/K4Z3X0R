@@ -2,24 +2,24 @@
   <title>Telegram</title>
   <defs>
     <linearGradient id="bg-l-telegram-dark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#131923"/>
-      <stop offset="100%" stop-color="#0d1117"/>
+      <stop offset="0%" stop-color="#12161f"/>
+      <stop offset="100%" stop-color="#0b0e14"/>
     </linearGradient>
     <linearGradient id="rim-l-telegram-dark" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#e6c687" stop-opacity="0.32"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
   </defs>
 
-  <rect x="0.5" y="0.5" width="217" height="45" rx="12" fill="url(#bg-l-telegram-dark)" stroke="#262f3d" stroke-width="1"/>
-  <line x1="14" y1="1.1" x2="204" y2="1.1" stroke="url(#rim-l-telegram-dark)" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="217" height="45" rx="12" fill="url(#bg-l-telegram-dark)" stroke="#222733" stroke-width="1"/>
+  <line x1="16" y1="1.1" x2="202" y2="1.1" stroke="url(#rim-l-telegram-dark)" stroke-width="1"/>
 
   <g transform="translate(16, 14)">
-    <path d="M 16 2.5 L 2 8.3 L 7.4 10.4 L 14 5.2 L 9.4 11.7 L 9.4 15.5 L 12 12.8 L 14.8 14.8 Z" fill="none" stroke="#9aa6b8" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 16 2.5 L 2 8.3 L 7.4 10.4 L 14 5.2 L 9.4 11.7 L 9.4 15.5 L 12 12.8 L 14.8 14.8 Z" fill="none" stroke="#e6c687" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
-  <text x="44" y="27.5" fill="#f2f5f9" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600">Telegram</text>
-  <g transform="translate(193, 18)" fill="none" stroke="#6c7a8e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+  <text x="44" y="27.5" fill="#f3f5f8" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600">Telegram</text>
+  <g transform="translate(193, 18)" fill="none" stroke="#626b7a" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
     <path d="M 2 8 L 8 2 M 3.5 2 L 8 2 L 8 6.5"/>
   </g>
 </svg>
