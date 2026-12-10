@@ -1,0 +1,67 @@
+<svg viewBox="0 0 298 146" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="bypass-webfilm — Cinema Pro v5.0">
+  <title>bypass-webfilm — Cinema Pro v5.0</title>
+  <defs>
+    <linearGradient id="cbg-webfilm-dark" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#0e1421"/>
+      <stop offset="100%" stop-color="#0a0f19"/>
+    </linearGradient>
+    <radialGradient id="cbloom-webfilm-dark" cx="92%" cy="14%" r="58%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.16"/>
+      <stop offset="62%" stop-color="#fb7185" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crim-webfilm-dark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#fb7185" stop-opacity="0.65"/>
+      <stop offset="72%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cclip-webfilm-dark">
+      <rect x="0.5" y="0.5" width="297" height="145" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cclip-webfilm-dark)">
+    <rect x="0" y="0" width="298" height="146" fill="url(#cbg-webfilm-dark)"/>
+    <rect x="0" y="0" width="298" height="146" fill="url(#cbloom-webfilm-dark)"/>
+    <line x1="20" y1="1.2" x2="278" y2="1.2" stroke="url(#crim-webfilm-dark)" stroke-width="1.3"/>
+
+
+    <!-- Frosted Accent Emblem -->
+    <rect x="18" y="18" width="36" height="36" rx="10" fill="#fb7185" fill-opacity="0.12" stroke="#fb7185" stroke-opacity="0.34" stroke-width="1"/>
+    <g transform="translate(24, 24)">
+      <rect x="3.5" y="5" width="17" height="14" rx="3.2" fill="none" stroke="#fb7185" stroke-width="1.6"/><polygon points="10,9 16,12 10,15" fill="#fb7185"/>
+    </g>
+
+    <!-- Repo Name & Category -->
+    <text x="62" y="38" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI Variable Display','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="14.2" font-weight="700" letter-spacing="-0.3">bypass-webfilm</text>
+    <text x="62" y="54" fill="#fb7185" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.2" font-weight="600">Cinema Pro v5.0</text>
+
+    <!-- Crisp Open-Link Arrow Top Right -->
+    <g transform="translate(268, 20)" fill="none" stroke="#64748b" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 2 9 L 9 2 M 4 2 L 9 2 L 9 7"/>
+    </g>
+
+    <!-- Concise 2-Line Description -->
+    <text x="18" y="82" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="11.7" font-weight="400">Adblock &amp; M3U8 handoff for</text>
+    <text x="18" y="99" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="11.7" font-weight="400">68+ VN film &amp; anime sites.</text>
+
+    <!-- Footer Telemetry Strip -->
+    <line x1="18" y1="102" x2="280" y2="102" stroke="#192336" stroke-width="1"/>
+    <circle cx="22" cy="119.5" r="3.6" fill="#fb7185"/>
+    <text x="32" y="123.5" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="11.2" font-weight="500">JavaScript</text>
+
+    <!-- Live Stars -->
+    <g transform="translate(200, 112.5)">
+      <polygon points="6,0.8 7.6,4.2 11.4,4.7 8.6,7.3 9.3,11.0 6,9.2 2.7,11.0 3.4,7.3 0.6,4.7 4.4,4.2" fill="#fbbf24"/>
+    </g>
+    <text x="216" y="123.5" fill="#f8fafc" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="11" font-weight="700">18</text>
+    <g transform="translate(248, 112.5)" fill="none" stroke="#64748b" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="3" cy="3" r="1.7"/><circle cx="9.5" cy="3" r="1.7"/><circle cx="6.25" cy="10.5" r="1.7"/>
+      <path d="M 3 4.8 C 3 7.2 6.25 7.2 6.25 8.8 M 9.5 4.8 C 9.5 7.2 6.25 7.2 6.25 8.8"/>
+    </g>
+    <text x="263" y="123.5" fill="#94a3b8" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="11" font-weight="600">8</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="297" height="145" rx="16" fill="none" stroke="#1e293b" stroke-width="1"/>
+</svg>

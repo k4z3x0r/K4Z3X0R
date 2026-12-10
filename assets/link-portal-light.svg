@@ -1,25 +1,30 @@
-<svg viewBox="0 0 218 46" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Portal">
+<svg viewBox="0 0 218 54" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Portal — duckdns.org">
   <title>Portal</title>
   <defs>
-    <linearGradient id="bg-l-portal-light" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="lbg-portal-light" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#f6f3ee"/>
+      <stop offset="100%" stop-color="#f8fafd"/>
     </linearGradient>
-    <linearGradient id="rim-l-portal-light" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#b68129" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    <linearGradient id="lrim-portal-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#0284c7" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
     </linearGradient>
   </defs>
 
-  <rect x="0.5" y="0.5" width="217" height="45" rx="12" fill="url(#bg-l-portal-light)" stroke="#ddd8ce" stroke-width="1"/>
-  <line x1="16" y1="1.1" x2="202" y2="1.1" stroke="url(#rim-l-portal-light)" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="217" height="53" rx="13" fill="url(#lbg-portal-light)" stroke="#dde5f0" stroke-width="1"/>
+  <line x1="16" y1="1.1" x2="202" y2="1.1" stroke="url(#lrim-portal-light)" stroke-width="1.1"/>
 
-  <g transform="translate(16, 14)">
-    <circle cx="9" cy="9" r="7" fill="none" stroke="#b68129" stroke-width="1.35"/><ellipse cx="9" cy="9" rx="3.2" ry="7" fill="none" stroke="#b68129" stroke-width="1.15"/><line x1="2.2" y1="9" x2="15.8" y2="9" stroke="#b68129" stroke-width="1.15"/>
+  <!-- Tinted Icon Badge -->
+  <rect x="11" y="11" width="32" height="32" rx="9" fill="#0284c7" fill-opacity="0.10" stroke="#0284c7" stroke-opacity="0.24" stroke-width="1"/>
+  <g transform="translate(18, 18)">
+    <circle cx="9" cy="9" r="6.8" fill="none" stroke="#0284c7" stroke-width="1.45"/><ellipse cx="9" cy="9" rx="3.1" ry="6.8" fill="none" stroke="#0284c7" stroke-width="1.2"/><line x1="2.4" y1="9" x2="15.6" y2="9" stroke="#0284c7" stroke-width="1.2"/>
   </g>
-  <text x="44" y="27.5" fill="#14161a" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600">Portal</text>
-  <g transform="translate(193, 18)" fill="none" stroke="#7c828f" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M 2 8 L 8 2 M 3.5 2 L 8 2 L 8 6.5"/>
+
+  <text x="53" y="25.5" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI Variable Display','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.8" font-weight="600">Portal</text>
+  <text x="53" y="39.5" fill="#64748b" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.0" font-weight="500">duckdns.org</text>
+
+  <g transform="translate(196, 22)" fill="none" stroke="#64748b" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 1.5 7.5 L 7.5 1.5 M 3.5 1.5 L 7.5 1.5 L 7.5 5.5"/>
   </g>
 </svg>
