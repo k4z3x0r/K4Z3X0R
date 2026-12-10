@@ -22,7 +22,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 960px;
-    height: 278px;
+    height: 292px;
     overflow: hidden;
     background: var(--outer-bg, #0d1117);
     font-family: 'JetBrainsMono', monospace;
@@ -32,7 +32,7 @@
   .card {
     position: relative;
     width: 960px;
-    height: 278px;
+    height: 292px;
     border-radius: 14px;
     overflow: hidden;
     background: var(--panel-bg);
@@ -42,17 +42,25 @@
 
   .top-rim {
     position: absolute;
-    top: 0; left: 20px; right: 20px;
-    height: 1.5px;
+    top: 0; left: 0; right: 0;
+    height: 1.8px;
     background: linear-gradient(90deg, transparent, var(--cyan) 32%, var(--emerald) 70%, transparent);
-    opacity: 0.65;
+    opacity: 0.72;
     z-index: 6;
   }
+  .top-runner {
+    position: absolute;
+    top: 0;
+    width: 170px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ffffff 50%, var(--emerald) 75%, transparent);
+    z-index: 7;
+  }
 
-  /* Left Console Pane (59%) */
+  /* Left Console Pane */
   .console-pane {
-    width: 576px;
-    height: 278px;
+    width: 564px;
+    height: 292px;
     background: var(--console-bg);
     border-right: 1px solid var(--border);
     display: flex;
@@ -68,73 +76,84 @@
     align-items: center;
     justify-content: space-between;
   }
-  .dots {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
+  .dots { display: flex; align-items: center; gap: 7px; }
   .dot { width: 8px; height: 8px; border-radius: 50%; }
-  .term-title {
-    font-size: 10.2px;
-    font-weight: 700;
-    color: var(--ink-muted);
-    margin-left: 10px;
-  }
-  .term-sync {
-    font-size: 9.5px;
-    font-weight: 700;
-    color: var(--emerald);
-    letter-spacing: 0.06em;
-  }
+  .term-title { font-size: 10.2px; font-weight: 700; color: var(--ink-muted); margin-left: 10px; }
+  .term-sync { font-size: 9.5px; font-weight: 700; color: var(--emerald); letter-spacing: 0.06em; }
 
   .term-body {
     flex: 1;
-    padding: 14px 20px 12px;
+    padding: 13px 18px 12px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    font-size: 11px;
-    line-height: 1.5;
+    font-size: 10.8px;
+    line-height: 1.45;
   }
 
-  .cmd-head {
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .cmd-user { color: var(--crimson); }
-
-  .log-rows {
+  .cmd-row {
     display: flex;
-    flex-direction: column;
-    gap: 5px;
+    align-items: center;
+    justify-content: space-between;
   }
+  .cmd-head { font-weight: 700; color: var(--ink); }
+  .cmd-user { color: var(--crimson); }
+  .prog-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9.2px;
+    font-weight: 700;
+    color: var(--emerald);
+  }
+  .prog-track {
+    width: 66px;
+    height: 5px;
+    border-radius: 99px;
+    background: var(--track-bg);
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--cyan), var(--emerald));
+  }
+
+  .log-rows { display: flex; flex-direction: column; gap: 4px; }
   .log-row {
     display: flex;
     align-items: baseline;
     gap: 8px;
+    padding: 2px 6px;
+    border-radius: 4px;
     white-space: nowrap;
   }
   .tag-ok { color: var(--emerald); font-weight: 700; width: 44px; flex-shrink: 0; }
   .tag-k  { color: var(--cyan); font-weight: 700; width: 64px; flex-shrink: 0; }
   .tag-v  { color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; }
 
-  /* Continuous scrolling encrypted inspection ticker */
-  .ticker-box {
-    position: relative;
-    height: 24px;
-    border-radius: 6px;
+  /* Dual-row parallax live packet + hex dump stream */
+  .stream-box {
+    border-radius: 7px;
     background: var(--ticker-bg);
     border: 1px solid var(--border);
-    overflow: hidden;
+    padding: 5px 0;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: 3px;
+    overflow: hidden;
   }
   .ticker-track {
     white-space: nowrap;
-    font-size: 9.6px;
+    font-size: 9.2px;
     font-weight: 700;
     color: var(--ink-muted);
-    will-change: transform;
+  }
+  .hex-track {
+    white-space: nowrap;
+    font-size: 8.6px;
+    color: var(--hex-dim);
+    letter-spacing: 0.08em;
   }
   .ticker-hi { color: var(--cyan); }
   .ticker-cr { color: var(--crimson); }
@@ -143,7 +162,7 @@
   .live-prompt {
     display: flex;
     align-items: center;
-    font-size: 11px;
+    font-size: 10.8px;
     color: var(--ink);
   }
   .cur {
@@ -155,12 +174,11 @@
     border-radius: 1px;
   }
 
-  /* Right Capability Radar Pane (41%) */
+  /* Right Dual-Sweep Radar + Live Waveform Pane */
   .radar-pane {
     flex: 1;
-    height: 278px;
-    position: relative;
-    padding: 16px 22px 14px;
+    height: 292px;
+    padding: 15px 22px 13px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -184,13 +202,12 @@
   }
 
   canvas#radarCanvas {
-    width: 340px;
-    height: 174px;
+    width: 352px;
+    height: 186px;
     display: block;
     margin: 0 auto;
   }
 
-  /* Bottom Language Spectrum Strip */
   .lang-wrap {
     display: flex;
     flex-direction: column;
@@ -198,13 +215,20 @@
   }
   .lang-bar {
     position: relative;
-    height: 6px;
+    height: 6.5px;
     border-radius: 999px;
     overflow: hidden;
     display: flex;
     gap: 2.5px;
   }
   .lang-seg { height: 100%; border-radius: 999px; }
+  .lang-glint {
+    position: absolute;
+    top: 0;
+    width: 64px;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
+  }
   .lang-legend {
     display: flex;
     justify-content: space-between;
@@ -212,21 +236,14 @@
     font-weight: 700;
     color: var(--ink-muted);
   }
-  .lang-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .lang-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-  }
+  .lang-item { display: inline-flex; align-items: center; gap: 5px; }
+  .lang-dot { width: 6px; height: 6px; border-radius: 50%; }
 </style>
 </head>
 <body>
   <div class="card">
     <div class="top-rim"></div>
+    <div class="top-runner" id="topRunner"></div>
 
     <div class="console-pane">
       <div class="term-bar">
@@ -242,18 +259,27 @@
       </div>
 
       <div class="term-body">
-        <div class="cmd-head"><span class="cmd-user">k4z3x0r@sec-lab</span> ~ $ ./kaze-sec --verify --realtime</div>
-
-        <div class="log-rows">
-          <div class="log-row"><span class="tag-ok">[PASS]</span><span class="tag-k">ED25519</span><span class="tag-v">Hardware-signed commits · SLSA Build Provenance</span></div>
-          <div class="log-row"><span class="tag-ok">[LIVE]</span><span class="tag-k">LATEST</span><span class="tag-v" id="rowLatest">kazexor-patches @ ecdb470 (v1.100.0) · 11 Dec 04:06 ICT</span></div>
-          <div class="log-row"><span class="tag-ok">[SURF]</span><span class="tag-k">DOMAINS</span><span class="tag-v">Android DEX/ELF64 · iOS DNS/MITM · Anti-Adblock</span></div>
-          <div class="log-row"><span class="tag-ok">[STAT]</span><span class="tag-k">METRICS</span><span class="tag-v" id="rowMetrics">1,998 ops/yr · 1,636 commits · 274 PRs · 143d streak</span></div>
+        <div class="cmd-row">
+          <div class="cmd-head"><span class="cmd-user">k4z3x0r@sec-lab</span> ~ $ ./kaze-sec --verify</div>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+            <span id="progTxt">100%</span>
+          </div>
         </div>
 
-        <div class="ticker-box">
+        <div class="log-rows">
+          <div class="log-row" id="lr0"><span class="tag-ok">[PASS]</span><span class="tag-k">ED25519</span><span class="tag-v">Hardware-signed commits · SLSA Build Provenance</span></div>
+          <div class="log-row" id="lr1"><span class="tag-ok">[LIVE]</span><span class="tag-k">LATEST</span><span class="tag-v" id="rowLatest">NguyenNgocAnhTu @ f3c4a97 (v3.2.6-apex) · 11 Dec 06:19 ICT</span></div>
+          <div class="log-row" id="lr2"><span class="tag-ok">[SURF]</span><span class="tag-k">DOMAINS</span><span class="tag-v">Android DEX/ELF64 · iOS DNS/MITM · Anti-Adblock</span></div>
+          <div class="log-row" id="lr3"><span class="tag-ok">[STAT]</span><span class="tag-k">METRICS</span><span class="tag-v" id="rowMetrics">2,003 ops/yr · 1,640 commits · 274 PRs · 143d streak</span></div>
+        </div>
+
+        <div class="stream-box">
           <div class="ticker-track" id="tickerTrack">
             &nbsp;&nbsp;<span class="ticker-em">[ELF64]</span> RELRO+NX+PIE&nbsp;&nbsp;·&nbsp;&nbsp;<span class="ticker-hi">[TLS1.3]</span> 0-LEAK&nbsp;&nbsp;·&nbsp;&nbsp;<span class="ticker-cr">[DEX]</span> 408 PATCHES&nbsp;&nbsp;·&nbsp;&nbsp;<span class="ticker-em">[ED25519]</span> VERIFIED&nbsp;&nbsp;·&nbsp;&nbsp;<span class="ticker-hi">[DNS]</span> FILTER ACTIVE&nbsp;&nbsp;·&nbsp;&nbsp;<span class="ticker-cr">[SLSA]</span> ATTESTED&nbsp;&nbsp;·&nbsp;&nbsp;<span class="ticker-em">[ELF64]</span> RELRO+NX+PIE&nbsp;&nbsp;·&nbsp;&nbsp;<span class="ticker-hi">[TLS1.3]</span> 0-LEAK&nbsp;&nbsp;·&nbsp;&nbsp;<span class="ticker-cr">[DEX]</span> 408 PATCHES&nbsp;&nbsp;·&nbsp;&nbsp;<span class="ticker-em">[ED25519]</span> VERIFIED&nbsp;&nbsp;·&nbsp;&nbsp;<span class="ticker-hi">[DNS]</span> FILTER ACTIVE&nbsp;&nbsp;·&nbsp;&nbsp;<span class="ticker-cr">[SLSA]</span> ATTESTED
+          </div>
+          <div class="hex-track" id="hexTrack">
+            &nbsp;0x0000 7F 45 4C 46 02 01 01 00 · 0x0010 64 65 78 0A 30 33 39 00 · 0x0020 16 03 03 00 F8 01 00 00 · 0x0030 50 4B 03 04 14 00 08 08 · 0x0000 7F 45 4C 46 02 01 01 00 · 0x0010 64 65 78 0A 30 33 39 00 · 0x0020 16 03 03 00 F8 01 00 00 · 0x0030 50 4B 03 04 14 00 08 08
           </div>
         </div>
 
@@ -269,7 +295,7 @@
         <span class="radar-badge" id="radarBadge">● ACTIVE SCAN</span>
       </div>
 
-      <canvas id="radarCanvas" width="680" height="348"></canvas>
+      <canvas id="radarCanvas" width="704" height="372"></canvas>
 
       <div class="lang-wrap">
         <div class="lang-bar" id="langBar"></div>
@@ -282,39 +308,45 @@
 const THEMES = {
   dark: {
     outerBg: '#0d1117',
-    panelBg: 'linear-gradient(145deg, #0e131e 0%, #090c14 100%)',
-    consoleBg: '#070a10',
-    hdrBg: '#0c111b',
-    tickerBg: '#0a0f18',
-    border: '#1d2738',
+    panelBg: 'linear-gradient(145deg, #0e1421 0%, #080c14 100%)',
+    consoleBg: '#06090f',
+    hdrBg: '#0c111c',
+    tickerBg: '#090e17',
+    trackBg: '#162033',
+    border: '#1d283b',
     ink: '#f8fafc',
     inkSoft: '#cbd5e1',
     inkMuted: '#64748b',
+    hexDim: '#3f506b',
     crimson: '#ff2e58',
     cyan: '#00e5ff',
     emerald: '#10b981',
     amber: '#f59e0b',
-    ringCol: 'rgba(148, 163, 184, 0.16)',
-    axisCol: 'rgba(148, 163, 184, 0.20)',
+    rowHi: 'rgba(0, 229, 255, 0.065)',
+    ringCol: 'rgba(148, 163, 184, 0.17)',
+    axisCol: 'rgba(148, 163, 184, 0.22)',
     langColors: { Java: '#f59e0b', Kotlin: '#a78bfa', JavaScript: '#00e5ff', Python: '#10b981', Shell: '#94a3b8' },
     isDark: true,
   },
   light: {
     outerBg: '#ffffff',
-    panelBg: 'linear-gradient(145deg, #ffffff 0%, #f5f8fd 100%)',
+    panelBg: 'linear-gradient(145deg, #ffffff 0%, #f4f8fd 100%)',
     consoleBg: '#f7f9fc',
-    hdrBg: '#eef3f9',
+    hdrBg: '#edf3fa',
     tickerBg: '#ffffff',
-    border: '#d5dfec',
-    ink: '#09111f',
+    trackBg: '#dde5f0',
+    border: '#d4dfec',
+    ink: '#08101e',
     inkSoft: '#334155',
     inkMuted: '#64748b',
+    hexDim: '#94a3b8',
     crimson: '#e11d48',
     cyan: '#0284c7',
     emerald: '#059669',
     amber: '#d97706',
-    ringCol: 'rgba(15, 23, 42, 0.12)',
-    axisCol: 'rgba(15, 23, 42, 0.15)',
+    rowHi: 'rgba(2, 132, 199, 0.065)',
+    ringCol: 'rgba(15, 23, 42, 0.13)',
+    axisCol: 'rgba(15, 23, 42, 0.16)',
     langColors: { Java: '#d97706', Kotlin: '#6d28d9', JavaScript: '#0284c7', Python: '#059669', Shell: '#475569' },
     isDark: false,
   }
@@ -322,12 +354,12 @@ const THEMES = {
 
 let T = THEMES.dark;
 let M = {
-  latest_repo: 'kazexor-patches',
-  latest_sha: 'ecdb470',
-  latest_rel_tag: 'v1.100.0',
-  latest_push_ict: '11 Dec 04:06 ICT',
-  total_contributions: 1998,
-  total_commits: 1636,
+  latest_repo: 'NguyenNgocAnhTu',
+  latest_sha: 'f3c4a97',
+  latest_rel_tag: 'v3.2.6-apex',
+  latest_push_ict: '11 Dec 06:19 ICT',
+  total_contributions: 2003,
+  total_commits: 1640,
   total_prs: 274,
   active_days: 196,
   best_streak: 143,
@@ -343,6 +375,14 @@ const rCanvas = document.getElementById('radarCanvas');
 const rCtx = rCanvas.getContext('2d');
 const SPINNER = ['|', '/', '-', '\\'];
 
+// Dynamic radar target blips inside the 4-axis scope
+const SCOPE_BLIPS = [
+  { ang: -0.95, r: 0.56, col: 'crimson' },
+  { ang:  0.65, r: 0.68, col: 'cyan'    },
+  { ang:  2.25, r: 0.52, col: 'emerald' },
+  { ang: -2.40, r: 0.64, col: 'amber'   },
+];
+
 window.initScene = function(themeName, metrics) {
   T = THEMES[themeName] || THEMES.dark;
   if (metrics) M = { ...M, ...metrics };
@@ -352,10 +392,12 @@ window.initScene = function(themeName, metrics) {
   s.setProperty('--console-bg', T.consoleBg);
   s.setProperty('--hdr-bg', T.hdrBg);
   s.setProperty('--ticker-bg', T.tickerBg);
+  s.setProperty('--track-bg', T.trackBg);
   s.setProperty('--border', T.border);
   s.setProperty('--ink', T.ink);
   s.setProperty('--ink-soft', T.inkSoft);
   s.setProperty('--ink-muted', T.inkMuted);
+  s.setProperty('--hex-dim', T.hexDim);
   s.setProperty('--crimson', T.crimson);
   s.setProperty('--cyan', T.cyan);
   s.setProperty('--emerald', T.emerald);
@@ -366,7 +408,6 @@ window.initScene = function(themeName, metrics) {
   document.getElementById('rowMetrics').textContent =
     `${Number(M.total_contributions).toLocaleString('en-US')} ops/yr · ${Number(M.total_commits).toLocaleString('en-US')} commits · ${M.total_prs} PRs · ${M.best_streak}d streak`;
 
-  // Populate live language bar & legend
   const bar = document.getElementById('langBar');
   const leg = document.getElementById('langLegend');
   bar.innerHTML = '';
@@ -385,45 +426,73 @@ window.initScene = function(themeName, metrics) {
     item.innerHTML = `<span class="lang-dot" style="background:${col}"></span><span>${shortN} ${Math.round(lg.pct)}%</span>`;
     leg.appendChild(item);
   }
+  const glint = document.createElement('div');
+  glint.className = 'lang-glint';
+  glint.id = 'langGlint';
+  bar.appendChild(glint);
 };
 
 window.renderFrame = function(u) {
   const theta = u * Math.PI * 2;
 
-  // 1. Live sync spinner & radar active pulse
-  const sp = SPINNER[Math.floor(u * 16) % 4];
+  // Top laser runner + language sheen
+  document.getElementById('topRunner').style.left = `${(-170 + u * 1130).toFixed(1)}px`;
+  const lgGlint = document.getElementById('langGlint');
+  if (lgGlint) lgGlint.style.left = `${(-64 + u * 420).toFixed(1)}px`;
+
+  // Live spinner + oscillating attestation progress gauge
+  const sp = SPINNER[Math.floor(u * 20) % 4];
   document.getElementById('syncBadge').textContent = `[${sp}] AUTO-SYNC 15M`;
-  document.getElementById('radarBadge').style.opacity = `${(0.55 + 0.45 * Math.sin(theta * 2)).toFixed(2)}`;
+  document.getElementById('radarBadge').style.opacity = `${(0.50 + 0.50 * Math.sin(theta * 3)).toFixed(2)}`;
 
-  // 2. Smooth seamless ticker scroll (scrolls exact half of duplicated track)
-  const track = document.getElementById('tickerTrack');
-  const halfW = track.scrollWidth / 2;
-  track.style.transform = `translateX(${(-u * halfW).toFixed(1)}px)`;
+  const progP = u < 0.35 ? (0.35 + (u / 0.35) * 0.65) : 1.0;
+  document.getElementById('progFill').style.width = `${Math.round(progP * 100)}%`;
+  document.getElementById('progTxt').textContent = `${Math.round(progP * 100)}%`;
 
-  // 3. Real-time typing prompt
+  // Sequential active row scan highlight
+  const activeRow = Math.floor(u * 4) % 4;
+  for (let i = 0; i < 4; i++) {
+    document.getElementById(`lr${i}`).style.background = i === activeRow ? T.rowHi : 'transparent';
+  }
+
+  // Dual-row opposing parallax stream scroll (seamless 50% width loop!)
+  const tTrack = document.getElementById('tickerTrack');
+  const hTrack = document.getElementById('hexTrack');
+  tTrack.style.transform = `translateX(${(-u * (tTrack.scrollWidth / 2)).toFixed(1)}px)`;
+  hTrack.style.transform = `translateX(${(-(1 - u) * (hTrack.scrollWidth / 2)).toFixed(1)}px)`;
+
+  // Live typing command
   const cmd = `watch -n 900 ./kaze-audit --target ${M.latest_repo} --verify`;
   let nc = cmd.length;
-  if (u < 0.55) nc = Math.floor((u / 0.55) * cmd.length);
+  if (u < 0.52) nc = Math.floor((u / 0.52) * cmd.length);
   else if (u > 0.88) nc = Math.max(0, Math.floor(((1 - u) / 0.12) * cmd.length));
   document.getElementById('typedCmd').textContent = cmd.slice(0, nc);
-  document.getElementById('termCur').style.opacity = (Math.sin(theta * 4) >= -0.2 || u < 0.55) ? '1' : '0.1';
+  document.getElementById('termCur').style.opacity = (Math.sin(theta * 5) >= -0.2 || u < 0.52) ? '1' : '0.1';
 
-  // 4. Draw Animated 4-Axis Defense Capability Radar Scope on Canvas (2x Retina)
-  const W = 340, H = 174;
+  // Dual-Sweep Hyper-Dynamic 4-Axis Radar Scope + Mini Live Waveform
+  const W = 352, H = 186;
   rCtx.save();
   rCtx.scale(2, 2);
   rCtx.clearRect(0, 0, W, H);
 
-  const cx = W / 2, cy = H / 2 + 2, R = 64;
+  const cx = W / 2, cy = 82, R = 60;
 
-  // 4 concentric rings + diagonal axes
+  // Concentric rings + subtle rotating dashed calibration bezel
   for (let i = 1; i <= 4; i++) {
     rCtx.strokeStyle = T.ringCol;
-    rCtx.lineWidth = i === 4 ? 1.0 : 0.7;
-    rCtx.beginPath();
-    rCtx.arc(cx, cy, (R * i) / 4, 0, Math.PI * 2);
-    rCtx.stroke();
+    rCtx.lineWidth = i === 4 ? 1.1 : 0.7;
+    rCtx.beginPath(); rCtx.arc(cx, cy, (R * i) / 4, 0, Math.PI * 2); rCtx.stroke();
   }
+  rCtx.save();
+  rCtx.translate(cx, cy);
+  rCtx.rotate(-theta);
+  rCtx.strokeStyle = T.cyan;
+  rCtx.globalAlpha = 0.28;
+  rCtx.setLineDash([8, 12]);
+  rCtx.lineWidth = 1.0;
+  rCtx.beginPath(); rCtx.arc(0, 0, R + 6, 0, Math.PI * 2); rCtx.stroke();
+  rCtx.restore();
+
   rCtx.strokeStyle = T.axisCol;
   rCtx.lineWidth = 0.75;
   rCtx.beginPath();
@@ -431,41 +500,63 @@ window.renderFrame = function(u) {
   rCtx.moveTo(cx, cy - R - 8); rCtx.lineTo(cx, cy + R + 8);
   rCtx.stroke();
 
-  // Live sweeping radar wedge
+  // Primary CW Cyan Sweep + Counter-Rotating Secondary Crimson Pulse
   const swAng = theta - Math.PI / 2;
-  const slices = 14;
-  for (let s = 0; s < slices; s++) {
-    const f = s / slices;
-    const a0 = swAng - f * 1.1;
-    const a1 = swAng - (f + 1 / slices) * 1.1;
+  const swB = -theta + Math.PI / 2;
+  for (let s = 0; s < 14; s++) {
+    const f = s / 14;
     rCtx.fillStyle = T.cyan;
-    rCtx.globalAlpha = Math.pow(1 - f, 1.8) * (T.isDark ? 0.32 : 0.22);
+    rCtx.globalAlpha = Math.pow(1 - f, 1.8) * (T.isDark ? 0.34 : 0.22);
     rCtx.beginPath();
     rCtx.moveTo(cx, cy);
-    rCtx.arc(cx, cy, R, a1, a0);
+    rCtx.arc(cx, cy, R, swAng - (f + 1/14) * 1.15, swAng - f * 1.15);
+    rCtx.closePath();
+    rCtx.fill();
+
+    rCtx.fillStyle = T.crimson;
+    rCtx.globalAlpha = Math.pow(1 - f, 2.1) * (T.isDark ? 0.20 : 0.14);
+    rCtx.beginPath();
+    rCtx.moveTo(cx, cy);
+    rCtx.arc(cx, cy, R * 0.78, swB + f * 0.75, swB + (f + 1/14) * 0.75);
     rCtx.closePath();
     rCtx.fill();
   }
-  rCtx.globalAlpha = 0.85;
+  rCtx.globalAlpha = 0.90;
   rCtx.strokeStyle = T.cyan;
-  rCtx.lineWidth = 1.4;
-  rCtx.beginPath();
-  rCtx.moveTo(cx, cy);
-  rCtx.lineTo(cx + Math.cos(swAng) * R, cy + Math.sin(swAng) * R);
-  rCtx.stroke();
+  rCtx.lineWidth = 1.5;
+  rCtx.beginPath(); rCtx.moveTo(cx, cy); rCtx.lineTo(cx + Math.cos(swAng)*R, cy + Math.sin(swAng)*R); rCtx.stroke();
   rCtx.globalAlpha = 1;
 
-  // Breathing 4-Axis Capability Polygon
+  // Target blips pinging inside radar scope
+  for (const bl of SCOPE_BLIPS) {
+    const bx = cx + Math.cos(bl.ang) * R * bl.r;
+    const by = cy + Math.sin(bl.ang) * R * bl.r;
+    const bcol = bl.col === 'crimson' ? T.crimson : (bl.col === 'cyan' ? T.cyan : (bl.col === 'emerald' ? T.emerald : T.amber));
+    const diff = ((swAng - bl.ang) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    const ping = Math.pow(Math.max(0, 1 - diff / 1.8), 2.0);
+    if (ping > 0.05) {
+      rCtx.strokeStyle = bcol;
+      rCtx.globalAlpha = ping * 0.85;
+      rCtx.lineWidth = 1.1;
+      rCtx.beginPath(); rCtx.arc(bx, by, 2.5 + (1 - ping) * 11, 0, Math.PI * 2); rCtx.stroke();
+    }
+    rCtx.globalAlpha = 0.35 + 0.65 * ping;
+    rCtx.fillStyle = bcol;
+    rCtx.beginPath(); rCtx.arc(bx, by, 2.3, 0, Math.PI * 2); rCtx.fill();
+  }
+  rCtx.globalAlpha = 1;
+
+  // Breathing 4-Axis Defense Capability Polygon
   const axes = [
-    { label: 'BINARY RE',   ang: -Math.PI / 2, val: 0.90 + 0.04 * Math.sin(theta * 2),       col: T.crimson, lx: cx,      ly: cy - R - 13, align: 'center' },
-    { label: 'NET DEFENSE', ang: 0,            val: 0.92 + 0.04 * Math.cos(theta * 2),       col: T.cyan,    lx: cx + R + 12, ly: cy + 3,  align: 'left'   },
-    { label: 'TRUST/SLSA',  ang: Math.PI / 2,  val: 0.94 + 0.03 * Math.sin(theta * 2 + 1.5), col: T.emerald, lx: cx,      ly: cy + R + 15, align: 'center' },
-    { label: 'EVASION',     ang: Math.PI,      val: 0.86 + 0.05 * Math.cos(theta * 2 + 1.1), col: T.amber,   lx: cx - R - 12, ly: cy + 3,  align: 'right'  },
+    { label: 'BINARY RE',   ang: -Math.PI / 2, val: 0.90 + 0.05 * Math.sin(theta * 2),       col: T.crimson, lx: cx,      ly: cy - R - 11, align: 'center' },
+    { label: 'NET DEFENSE', ang: 0,            val: 0.92 + 0.05 * Math.cos(theta * 2),       col: T.cyan,    lx: cx + R + 12, ly: cy + 3,  align: 'left'   },
+    { label: 'TRUST/SLSA',  ang: Math.PI / 2,  val: 0.94 + 0.04 * Math.sin(theta * 2 + 1.5), col: T.emerald, lx: cx,      ly: cy + R + 14, align: 'center' },
+    { label: 'EVASION',     ang: Math.PI,      val: 0.86 + 0.06 * Math.cos(theta * 2 + 1.1), col: T.amber,   lx: cx - R - 12, ly: cy + 3,  align: 'right'  },
   ];
   const polyPts = axes.map(ax => [cx + Math.cos(ax.ang) * R * ax.val, cy + Math.sin(ax.ang) * R * ax.val]);
 
   const pGrad = rCtx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-  pGrad.addColorStop(0, T.isDark ? 'rgba(255,46,88,0.38)' : 'rgba(225,29,72,0.22)');
+  pGrad.addColorStop(0, T.isDark ? 'rgba(255,46,88,0.40)' : 'rgba(225,29,72,0.22)');
   pGrad.addColorStop(1, T.isDark ? 'rgba(0,229,255,0.34)' : 'rgba(2,132,199,0.20)');
   rCtx.fillStyle = pGrad;
   rCtx.beginPath();
@@ -477,44 +568,63 @@ window.renderFrame = function(u) {
   sGrad.addColorStop(0, T.crimson);
   sGrad.addColorStop(1, T.cyan);
   rCtx.strokeStyle = sGrad;
-  rCtx.lineWidth = 1.8;
+  rCtx.lineWidth = 1.9;
   rCtx.stroke();
 
-  // Pulsing diamond vertices + sharp axis labels
-  rCtx.font = '700 8.8px JetBrainsMono, monospace';
+  rCtx.font = '700 8.6px JetBrainsMono, monospace';
   axes.forEach((ax, i) => {
     const [px, py] = polyPts[i];
-    // Highlight vertex when radar beam passes near it
     const diff = ((swAng - ax.ang) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
     const ping = Math.pow(Math.max(0, 1 - diff / 1.4), 2.0);
     if (ping > 0.05) {
       rCtx.strokeStyle = ax.col;
-      rCtx.globalAlpha = ping * 0.85;
-      rCtx.lineWidth = 1.2;
-      rCtx.beginPath();
-      rCtx.arc(px, py, 3.5 + (1 - ping) * 10, 0, Math.PI * 2);
-      rCtx.stroke();
+      rCtx.globalAlpha = ping * 0.90;
+      rCtx.lineWidth = 1.3;
+      rCtx.beginPath(); rCtx.arc(px, py, 3.5 + (1 - ping) * 11, 0, Math.PI * 2); rCtx.stroke();
     }
     rCtx.globalAlpha = 1;
     rCtx.fillStyle = ax.col;
-    rCtx.beginPath();
-    rCtx.arc(px, py, 3.2, 0, Math.PI * 2);
-    rCtx.fill();
+    rCtx.beginPath(); rCtx.arc(px, py, 3.3, 0, Math.PI * 2); rCtx.fill();
     rCtx.fillStyle = '#ffffff';
-    rCtx.beginPath();
-    rCtx.arc(px, py, 1.3, 0, Math.PI * 2);
-    rCtx.fill();
+    rCtx.beginPath(); rCtx.arc(px, py, 1.3, 0, Math.PI * 2); rCtx.fill();
 
     rCtx.textAlign = ax.align;
-    rCtx.fillStyle = ping > 0.25 ? ax.col : T.inkMuted;
+    rCtx.fillStyle = ping > 0.20 ? ax.col : T.inkMuted;
     rCtx.fillText(ax.label, ax.lx, ax.ly);
   });
+
+  // Live Mini Carrier Waveform Strip right beneath the radar!
+  const wy = 172;
+  rCtx.strokeStyle = T.crimson;
+  rCtx.lineWidth = 1.35;
+  rCtx.globalAlpha = 0.85;
+  rCtx.beginPath();
+  for (let x = 22; x <= W - 22; x += 2) {
+    const f = (x - 22) / (W - 44);
+    const env = Math.sin(f * Math.PI);
+    const y = wy + Math.sin(f * 10 * Math.PI - theta * 3) * 6.5 * env * (0.6 + 0.4 * Math.cos(f * 4 * Math.PI + theta));
+    if (x === 22) rCtx.moveTo(x, y); else rCtx.lineTo(x, y);
+  }
+  rCtx.stroke();
+
+  rCtx.strokeStyle = T.cyan;
+  rCtx.lineWidth = 1.0;
+  rCtx.globalAlpha = 0.65;
+  rCtx.beginPath();
+  for (let x = 22; x <= W - 22; x += 2) {
+    const f = (x - 22) / (W - 44);
+    const env = Math.sin(f * Math.PI);
+    const y = wy + Math.cos(f * 14 * Math.PI + theta * 2) * 4.2 * env;
+    if (x === 22) rCtx.moveTo(x, y); else rCtx.lineTo(x, y);
+  }
+  rCtx.stroke();
+  rCtx.globalAlpha = 1;
 
   rCtx.restore();
 };
 
 window.initScene('dark', M);
-window.renderFrame(0.25);
+window.renderFrame(0.28);
 </script>
 </body>
 </html>

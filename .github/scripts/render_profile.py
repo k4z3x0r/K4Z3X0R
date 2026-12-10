@@ -223,12 +223,12 @@ ARSENAL_REPOS = [
 ]
 
 LINKS = [
-    {"slug": "portal", "label": "Portal", "sub": "duckdns.org", "icon": "globe", "accent_key": "crimson"},
-    {"slug": "telegram", "label": "Telegram", "sub": "@NguyenNgocAnhTu", "icon": "telegram", "accent_key": "cyan"},
-    {"slug": "facebook", "label": "Facebook", "sub": "NguyenNgocAnhTu.VN", "icon": "facebook", "accent_key": "violet"},
-    {"slug": "instagram", "label": "Instagram", "sub": "@k4z3x0r", "icon": "instagram", "accent_key": "crimson"},
-    {"slug": "tiktok", "label": "TikTok", "sub": "@k4z3or", "icon": "tiktok", "accent_key": "cyan"},
-    {"slug": "spotify", "label": "Spotify", "sub": "Playlist", "icon": "spotify", "accent_key": "emerald"},
+    {"slug": "portal", "label": "Portal", "sub": "duckdns.org", "icon": "globe", "accent_key": "crimson", "delay": "0s"},
+    {"slug": "telegram", "label": "Telegram", "sub": "@NguyenNgocAnhTu", "icon": "telegram", "accent_key": "cyan", "delay": "0.8s"},
+    {"slug": "facebook", "label": "Facebook", "sub": "NguyenNgocAnhTu.VN", "icon": "facebook", "accent_key": "violet", "delay": "1.6s"},
+    {"slug": "instagram", "label": "Instagram", "sub": "@k4z3x0r", "icon": "instagram", "accent_key": "crimson", "delay": "2.4s"},
+    {"slug": "tiktok", "label": "TikTok", "sub": "@k4z3or", "icon": "tiktok", "accent_key": "cyan", "delay": "3.2s"},
+    {"slug": "spotify", "label": "Spotify", "sub": "Playlist", "icon": "spotify", "accent_key": "emerald", "delay": "4.0s"},
 ]
 
 
@@ -543,6 +543,34 @@ def build_arsenal_card_svg(theme_name: str, spec: dict[str, Any], m: dict[str, A
     d1_y = 92 if is_large else 82
     d2_y = 111 if is_large else 99
 
+    # Animated live vector schematics inside flagship cards (runs at native 60 FPS on GitHub!)
+    schematic_svg = ""
+    if is_large:
+        if spec["icon"] == "shield_net":
+            schematic_svg = (
+                f'    <g opacity="{"0.26" if is_dark else "0.20"}" fill="none" stroke="{accent}">\n'
+                f'      <circle cx="422" cy="54" r="14" stroke-width="1" class="ring-pulse"/>\n'
+                f'      <circle cx="422" cy="54" r="28" stroke-width="0.9" stroke-dasharray="6 5" class="spin-cw"/>\n'
+                f'      <circle cx="422" cy="54" r="42" stroke-width="0.7" stroke-dasharray="3 7" class="spin-ccw"/>\n'
+                f'      <line x1="374" y1="54" x2="470" y2="54" stroke-width="0.65" opacity="0.5"/>\n'
+                f'      <line x1="422" y1="12" x2="422" y2="96" stroke-width="0.65" opacity="0.5"/>\n'
+                f'      <circle cx="422" cy="54" r="2.8" fill="{accent}" stroke="none" class="led"/>\n'
+                f'    </g>'
+            )
+        else:
+            schematic_svg = (
+                f'    <g opacity="{"0.28" if is_dark else "0.20"}" fill="none" stroke="{accent}">\n'
+                f'      <g class="spin-cw">\n'
+                f'        <polygon points="422,20 451,37 451,71 422,88 393,71 393,37" stroke-width="1"/>\n'
+                f'      </g>\n'
+                f'      <g class="spin-ccw">\n'
+                f'        <polygon points="422,31 442,42 442,66 422,77 402,66 402,42" stroke-width="0.9" stroke-dasharray="4 4"/>\n'
+                f'      </g>\n'
+                f'      <circle cx="422" cy="54" r="9" stroke-width="0.9" class="ring-pulse"/>\n'
+                f'      <circle cx="422" cy="54" r="2.8" fill="{accent}" stroke="none" class="led"/>\n'
+                f'    </g>'
+            )
+
     return f'''<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(spec['code'])} {esc(spec['display_name'])} — {esc(spec['domain'])}">
   <title>{esc(spec['code'])} · {esc(spec['display_name'])} — {esc(spec['domain'])}</title>
   <defs>
@@ -550,19 +578,19 @@ def build_arsenal_card_svg(theme_name: str, spec: dict[str, Any], m: dict[str, A
       <stop offset="0%" stop-color="{t['panel_top']}"/>
       <stop offset="100%" stop-color="{t['panel_bot']}"/>
     </linearGradient>
-    <radialGradient id="cglow-{slug}-{theme_name}" cx="92%" cy="10%" r="60%">
-      <stop offset="0%" stop-color="{accent}" stop-opacity="{'0.18' if is_dark else '0.11'}"/>
-      <stop offset="60%" stop-color="{accent}" stop-opacity="0.025"/>
+    <radialGradient id="cglow-{slug}-{theme_name}" cx="92%" cy="10%" r="62%">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="{'0.22' if is_dark else '0.12'}"/>
+      <stop offset="60%" stop-color="{accent}" stop-opacity="0.03"/>
       <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="crim-{slug}-{theme_name}" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{accent}" stop-opacity="0"/>
-      <stop offset="32%" stop-color="{accent}" stop-opacity="{'0.78' if is_dark else '0.62'}"/>
+      <stop offset="32%" stop-color="{accent}" stop-opacity="{'0.85' if is_dark else '0.68'}"/>
       <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="csheen-{slug}-{theme_name}" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{t['sheen']}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{t['sheen']}" stop-opacity="{t['sheen_op']}"/>
+      <stop offset="50%" stop-color="{t['sheen']}" stop-opacity="{'0.085' if is_dark else '0.06'}"/>
       <stop offset="100%" stop-color="{t['sheen']}" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="cclip-{slug}-{theme_name}">
@@ -571,31 +599,47 @@ def build_arsenal_card_svg(theme_name: str, spec: dict[str, Any], m: dict[str, A
   </defs>
 
   <style>
-    .led {{ animation: ledBlink 2.8s ease-in-out infinite; }}
-    .sheen {{ animation: sheenSlide 8.5s ease-in-out infinite; animation-delay: {spec['delay']}; }}
-    @keyframes ledBlink {{ 0%, 100% {{ opacity: 0.4; }} 50% {{ opacity: 1; }} }}
+    .led {{ animation: ledBlink 2.2s ease-in-out infinite; }}
+    .sheen {{ animation: sheenSlide 6.4s ease-in-out infinite; animation-delay: {spec['delay']}; }}
+    .border-run {{ stroke-dasharray: 20 80; animation: borderTrace 5.2s linear infinite; animation-delay: {spec['delay']}; }}
+    .spin-cw {{ transform-origin: 422px 54px; animation: rotCW 14s linear infinite; }}
+    .spin-ccw {{ transform-origin: 422px 54px; animation: rotCCW 10s linear infinite; }}
+    .ring-pulse {{ transform-origin: 422px 54px; animation: rPulse 2.8s ease-in-out infinite; }}
+    .eq1 {{ animation: eqBounce 1.1s ease-in-out infinite; transform-origin: center bottom; }}
+    .eq2 {{ animation: eqBounce 1.1s ease-in-out infinite 0.25s; transform-origin: center bottom; }}
+    .eq3 {{ animation: eqBounce 1.1s ease-in-out infinite 0.50s; transform-origin: center bottom; }}
+    @keyframes ledBlink {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
     @keyframes sheenSlide {{
-      0%, 58% {{ transform: translateX(-180px) skewX(-22deg); }}
-      88%, 100% {{ transform: translateX({w + 180}px) skewX(-22deg); }}
+      0%, 42% {{ transform: translateX(-180px) skewX(-22deg); }}
+      82%, 100% {{ transform: translateX({w + 180}px) skewX(-22deg); }}
     }}
-    @media (prefers-reduced-motion: reduce) {{ .led, .sheen {{ animation: none; }} }}
+    @keyframes borderTrace {{
+      0% {{ stroke-dashoffset: 100; }}
+      100% {{ stroke-dashoffset: 0; }}
+    }}
+    @keyframes rotCW {{ 0% {{ transform: rotate(0deg); }} 100% {{ transform: rotate(360deg); }} }}
+    @keyframes rotCCW {{ 0% {{ transform: rotate(360deg); }} 100% {{ transform: rotate(0deg); }} }}
+    @keyframes rPulse {{ 0%, 100% {{ opacity: 0.35; transform: scale(0.82); }} 50% {{ opacity: 1; transform: scale(1.22); }} }}
+    @keyframes eqBounce {{ 0%, 100% {{ transform: scaleY(0.35); }} 50% {{ transform: scaleY(1); }} }}
+    @media (prefers-reduced-motion: reduce) {{ .led, .sheen, .border-run, .spin-cw, .spin-ccw, .ring-pulse, .eq1, .eq2, .eq3 {{ animation: none; }} }}
   </style>
 
   <g clip-path="url(#cclip-{slug}-{theme_name})">
     <rect x="0" y="0" width="{w}" height="{h}" fill="url(#cbg-{slug}-{theme_name})"/>
     <rect x="0" y="0" width="{w}" height="{h}" fill="url(#cglow-{slug}-{theme_name})"/>
     <line x1="18" y1="1.2" x2="{w - 18}" y2="1.2" stroke="url(#crim-{slug}-{theme_name})" stroke-width="1.5"/>
+{schematic_svg}
 
     <!-- Animated glass specular sheen -->
-    <rect x="0" y="-20" width="120" height="{h + 40}" fill="url(#csheen-{slug}-{theme_name})" class="sheen"/>
+    <rect x="0" y="-20" width="130" height="{h + 40}" fill="url(#csheen-{slug}-{theme_name})" class="sheen"/>
 
-    <rect x="{pad}" y="{20 if is_large else 17}" width="36" height="36" rx="9" fill="{accent}" fill-opacity="{'0.13' if is_dark else '0.10'}" stroke="{accent}" stroke-opacity="0.38" stroke-width="1"/>
+    <rect x="{pad}" y="{20 if is_large else 17}" width="36" height="36" rx="9" fill="{accent}" fill-opacity="{'0.14' if is_dark else '0.10'}" stroke="{accent}" stroke-opacity="0.42" stroke-width="1"/>
     <g transform="translate({pad + 6}, {26 if is_large else 23})">
       {arsenal_icon_svg(spec['icon'], accent)}
     </g>
 
     <text x="{text_x}" y="{title_y}" fill="{t['ink']}" font-family="{DISPLAY_FONT_SVG}" font-size="{title_fs}" font-weight="700" letter-spacing="-0.3">{esc(spec['display_name'])}</text>
-    <circle cx="{text_x + 3.5}" cy="{domain_y - 3.2}" r="2.4" fill="{accent}" class="led"/>
+    <circle cx="{text_x + 3.5}" cy="{domain_y - 3.2}" r="2.5" fill="{accent}" class="led"/>
     <text x="{text_x + 11}" y="{domain_y}" fill="{accent}" font-family="{MONO_FONT_SVG}" font-size="9.5" font-weight="700" letter-spacing="0.85">{esc(spec['code'])} // {esc(spec['domain'])}</text>
 
     <g transform="translate({w - 28}, {21 if is_large else 18})" fill="none" stroke="{t['ink_muted']}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
@@ -608,6 +652,13 @@ def build_arsenal_card_svg(theme_name: str, spec: dict[str, Any], m: dict[str, A
     <line x1="{pad}" y1="{h - 46}" x2="{w - pad}" y2="{h - 46}" stroke="{t['divider']}" stroke-width="1"/>
 {chr(10).join(tags_svg)}
 
+    <!-- Live 3-bar activity micro-equalizer -->
+    <g transform="translate({star_x - 35}, {h - 33})">
+      <rect x="0" y="1" width="2.2" height="10" rx="1" fill="{accent}" class="eq1"/>
+      <rect x="4" y="1" width="2.2" height="10" rx="1" fill="{accent}" class="eq2"/>
+      <rect x="8" y="1" width="2.2" height="10" rx="1" fill="{accent}" class="eq3"/>
+    </g>
+
     <g transform="translate({star_x - 16}, {h - 33})">
       <polygon points="6,0.8 7.6,4.2 11.4,4.7 8.6,7.3 9.3,11.0 6,9.2 2.7,11.0 3.4,7.3 0.6,4.7 4.4,4.2" fill="{t['amber']}"/>
     </g>
@@ -616,6 +667,8 @@ def build_arsenal_card_svg(theme_name: str, spec: dict[str, Any], m: dict[str, A
   </g>
 
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="{rx}" fill="none" stroke="{t['border']}" stroke-width="1"/>
+  <!-- 60 FPS Glowing Perimeter Laser Runner -->
+  <rect x="0.8" y="0.8" width="{w - 1.6}" height="{h - 1.6}" rx="{rx}" pathLength="100" fill="none" stroke="{accent}" stroke-width="1.35" stroke-opacity="{'0.85' if is_dark else '0.68'}" stroke-linecap="round" class="border-run"/>
 </svg>
 '''
 
@@ -663,6 +716,7 @@ def build_link_pill(theme_name: str, spec: dict[str, str]) -> str:
     accent = t[spec["accent_key"]]
     w, h = 312, 54
     slug = spec["slug"]
+    delay = spec.get("delay", "0s")
 
     return f'''<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(spec['label'])} — {esc(spec['sub'])}">
   <title>{esc(spec['label'])}</title>
@@ -673,19 +727,36 @@ def build_link_pill(theme_name: str, spec: dict[str, str]) -> str:
     </linearGradient>
     <linearGradient id="lrim-{slug}-{theme_name}" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{accent}" stop-opacity="0"/>
-      <stop offset="45%" stop-color="{accent}" stop-opacity="{'0.65' if is_dark else '0.50'}"/>
+      <stop offset="45%" stop-color="{accent}" stop-opacity="{'0.72' if is_dark else '0.55'}"/>
       <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lsheen-{slug}-{theme_name}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t['sheen']}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t['sheen']}" stop-opacity="{'0.08' if is_dark else '0.055'}"/>
+      <stop offset="100%" stop-color="{t['sheen']}" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="lclip-{slug}-{theme_name}">
       <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="11"/>
     </clipPath>
   </defs>
 
+  <style>
+    .lsheen {{ animation: lSheen 5.6s ease-in-out infinite; animation-delay: {delay}; }}
+    .ltrace {{ stroke-dasharray: 18 82; animation: lTrace 4.8s linear infinite; animation-delay: {delay}; }}
+    @keyframes lSheen {{
+      0%, 40% {{ transform: translateX(-120px) skewX(-22deg); }}
+      82%, 100% {{ transform: translateX({w + 120}px) skewX(-22deg); }}
+    }}
+    @keyframes lTrace {{ 0% {{ stroke-dashoffset: 100; }} 100% {{ stroke-dashoffset: 0; }} }}
+    @media (prefers-reduced-motion: reduce) {{ .lsheen, .ltrace {{ animation: none; }} }}
+  </style>
+
   <g clip-path="url(#lclip-{slug}-{theme_name})">
     <rect x="0" y="0" width="{w}" height="{h}" fill="url(#lbg-{slug}-{theme_name})"/>
     <line x1="16" y1="1.1" x2="{w - 16}" y2="1.1" stroke="url(#lrim-{slug}-{theme_name})" stroke-width="1.2"/>
+    <rect x="0" y="-10" width="90" height="{h + 20}" fill="url(#lsheen-{slug}-{theme_name})" class="lsheen"/>
 
-    <rect x="12" y="11" width="32" height="32" rx="8" fill="{accent}" fill-opacity="{'0.13' if is_dark else '0.10'}" stroke="{accent}" stroke-opacity="0.34" stroke-width="0.9"/>
+    <rect x="12" y="11" width="32" height="32" rx="8" fill="{accent}" fill-opacity="{'0.14' if is_dark else '0.10'}" stroke="{accent}" stroke-opacity="0.38" stroke-width="0.9"/>
     <g transform="translate(19, 18)">
       {link_icon_svg(spec['icon'], accent)}
     </g>
@@ -699,6 +770,7 @@ def build_link_pill(theme_name: str, spec: dict[str, str]) -> str:
   </g>
 
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="11" fill="none" stroke="{t['border']}" stroke-width="1"/>
+  <rect x="0.8" y="0.8" width="{w - 1.6}" height="{h - 1.6}" rx="11" pathLength="100" fill="none" stroke="{accent}" stroke-width="1.2" stroke-opacity="{'0.78' if is_dark else '0.62'}" stroke-linecap="round" class="ltrace"/>
 </svg>
 '''
 
@@ -750,9 +822,9 @@ def main() -> None:
                 theme_name=theme_name,
                 metrics=metrics,
                 width=960,
-                height=456,
-                n_frames=52,
-                duration_ms=52,
+                height=468,
+                n_frames=64,
+                duration_ms=42,
                 out_path=h_path,
                 colors=256,
                 dither=Image.Dither.NONE,
@@ -764,11 +836,11 @@ def main() -> None:
                 theme_name=theme_name,
                 metrics=metrics,
                 width=960,
-                height=278,
-                n_frames=44,
-                duration_ms=56,
+                height=292,
+                n_frames=56,
+                duration_ms=42,
                 out_path=s_path,
-                colors=160,
+                colors=192,
                 dither=Image.Dither.NONE,
             )
 
