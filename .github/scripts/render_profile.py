@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Generate K4Z3X0R Tactical Infosec Dossier & Cryptanalytic Aegis SVGs (Dark & Light)."""
+"""Generate K4Z3X0R Real-Time Cinematic 3D Infosec GIFs & Dual-Theme SVGs."""
 
 from __future__ import annotations
 
+import argparse
+import datetime
+import hashlib
 import html
 import json
 import math
@@ -11,18 +14,25 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
 OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER", "k4z3x0r")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
+REPO_ROOT = Path(__file__).resolve().parents[2]
+FONTS_DIR = REPO_ROOT / ".github" / "fonts"
+STATE_FILE = REPO_ROOT / ".github" / "telemetry_state.json"
 
-DISPLAY_FONT = (
+ICT_TZ = datetime.timezone(datetime.timedelta(hours=7))
+
+DISPLAY_FONT_SVG = (
     "-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI Variable Display',"
     "'Inter','Segoe UI',Helvetica,Arial,sans-serif"
 )
-SANS_FONT = (
+SANS_FONT_SVG = (
     "-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text',"
     "'Inter','Segoe UI',Helvetica,Arial,sans-serif"
 )
-MONO_FONT = (
+MONO_FONT_SVG = (
     "'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',"
     "Menlo,Consolas,monospace"
 )
@@ -35,13 +45,28 @@ query($login: String!) {
     bio
     location
     followers { totalCount }
-    repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER, orderBy: {field: STARGAZERS, direction: DESC}) {
+    repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER, orderBy: {field: PUSHED_AT, direction: DESC}) {
       totalCount
       nodes {
         name
         description
         stargazerCount
         forkCount
+        pushedAt
+        latestRelease {
+          tagName
+          publishedAt
+        }
+        defaultBranchRef {
+          name
+          target {
+            ... on Commit {
+              abbreviatedOid
+              committedDate
+              messageHeadline
+            }
+          }
+        }
         primaryLanguage {
           name
           color
@@ -78,35 +103,33 @@ query($login: String!) {
 
 THEMES: dict[str, dict[str, Any]] = {
     "dark": {
-        "bg_top": "#0a0d13",
-        "bg_mid": "#080b10",
-        "bg_bot": "#06080c",
-        "panel_top": "#0d1119",
-        "panel_bot": "#090c12",
-        "header_bg": "#0d121b",
+        "bg_top": "#090c12",
+        "bg_mid": "#070a0f",
+        "bg_bot": "#05070b",
+        "panel_top": "#0d111a",
+        "panel_bot": "#090c13",
+        "header_bg": "#0c111b",
         "console_bg": "#06080d",
-        "surface": "#121824",
-        "border": "#1d2534",
-        "border_hi": "#2d384c",
+        "surface": "#111724",
+        "border": "#1d2636",
+        "border_hi": "#2d3a50",
         "bracket": "#475569",
-        "divider": "#18202e",
-        "rim": "#ffffff",
+        "divider": "#182130",
         "ink": "#f1f5f9",
         "ink_soft": "#cbd5e1",
         "ink_sub": "#94a3b8",
         "ink_muted": "#64748b",
-        "ink_faint": "#3a4559",
-        "hex_ghost": "#334155",
-        "hex_ghost_op": "0.24",
+        "ink_faint": "#3b475d",
         "crimson": "#ff3b5c",
-        "crimson_soft": "#fb7185",
+        "crimson_hi": "#ff6b84",
         "ice": "#38bdf8",
+        "ice_hi": "#7dd3fc",
         "emerald": "#10b981",
         "amber": "#f59e0b",
         "violet": "#a78bfa",
-        "bar_track": "#151c29",
-        "tag_bg": "#111723",
-        "tag_stroke": "#222d40",
+        "bar_track": "#151d2b",
+        "tag_bg": "#101623",
+        "tag_stroke": "#222e42",
         "lang_palette": {
             "Java": "#f59e0b",
             "Kotlin": "#a78bfa",
@@ -119,34 +142,32 @@ THEMES: dict[str, dict[str, Any]] = {
     },
     "light": {
         "bg_top": "#ffffff",
-        "bg_mid": "#fafbfd",
-        "bg_bot": "#f3f6fa",
+        "bg_mid": "#f9fbfe",
+        "bg_bot": "#f2f5fa",
         "panel_top": "#ffffff",
         "panel_bot": "#f7f9fc",
-        "header_bg": "#f4f7fb",
+        "header_bg": "#f3f6fb",
         "console_bg": "#f6f8fb",
-        "surface": "#eef2f7",
-        "border": "#d6dee9",
-        "border_hi": "#bac6d8",
+        "surface": "#edf2f7",
+        "border": "#d5dde9",
+        "border_hi": "#b8c4d6",
         "bracket": "#64748b",
         "divider": "#e2e8f0",
-        "rim": "#ffffff",
         "ink": "#0b1220",
         "ink_soft": "#334155",
         "ink_sub": "#475569",
         "ink_muted": "#64748b",
         "ink_faint": "#94a3b8",
-        "hex_ghost": "#94a3b8",
-        "hex_ghost_op": "0.22",
         "crimson": "#dc2626",
-        "crimson_soft": "#e11d48",
+        "crimson_hi": "#ef4444",
         "ice": "#0284c7",
+        "ice_hi": "#0ea5e9",
         "emerald": "#059669",
         "amber": "#d97706",
         "violet": "#6d28d9",
         "bar_track": "#e2e8f0",
         "tag_bg": "#f1f5f9",
-        "tag_stroke": "#cfd8e5",
+        "tag_stroke": "#ced8e6",
         "lang_palette": {
             "Java": "#d97706",
             "Kotlin": "#6d28d9",
@@ -239,6 +260,42 @@ def esc(text: str) -> str:
     return html.escape(text, quote=True)
 
 
+def hex_rgba(hex_str: str, alpha: int = 255) -> tuple[int, int, int, int]:
+    h = hex_str.lstrip("#")
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha)
+
+
+def lerp_rgb(c1: tuple[int, int, int], c2: tuple[int, int, int], u: float) -> tuple[int, int, int]:
+    u = max(0.0, min(1.0, u))
+    return (
+        int(c1[0] + (c2[0] - c1[0]) * u),
+        int(c1[1] + (c2[1] - c1[1]) * u),
+        int(c1[2] + (c2[2] - c1[2]) * u),
+    )
+
+
+def load_font(filename: str, size: int) -> ImageFont.FreeTypeFont:
+    path = FONTS_DIR / filename
+    if path.is_file():
+        return ImageFont.truetype(str(path), size)
+    # Fallback to system fonts if bundled fonts are missing
+    for candidate in (
+        "C:/Windows/Fonts/segoeuib.ttf",
+        "C:/Windows/Fonts/consolab.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ):
+        if Path(candidate).is_file():
+            return ImageFont.truetype(candidate, size)
+    return ImageFont.load_default()
+
+
+def format_ict(iso_ts: str | None) -> str:
+    if not iso_ts:
+        return "LIVE ICT"
+    dt = datetime.datetime.fromisoformat(iso_ts.replace("Z", "+00:00")).astimezone(ICT_TZ)
+    return dt.strftime("%d %b %H:%M ICT")
+
+
 def fetch_github_data() -> dict[str, Any]:
     if not TOKEN:
         raise RuntimeError("GITHUB_TOKEN is required for GraphQL profile queries.")
@@ -249,7 +306,7 @@ def fetch_github_data() -> dict[str, Any]:
         headers={
             "Authorization": f"Bearer {TOKEN}",
             "Content-Type": "application/json",
-            "User-Agent": "k4z3x0r-infosec-dossier",
+            "User-Agent": "k4z3x0r-realtime-cinema",
         },
         method="POST",
     )
@@ -268,6 +325,35 @@ def compute_metrics(data: dict[str, Any]) -> dict[str, Any]:
     total_forks = sum(int(r.get("forkCount", 0)) for r in repos_nodes)
     followers = int(data["followers"]["totalCount"])
 
+    # Latest active non-profile repository (excludes self profile repo to prevent refresh loops)
+    latest_repo_node = None
+    for r in repos_nodes:
+        if r["name"].lower() != OWNER.lower():
+            latest_repo_node = r
+            break
+    if latest_repo_node is None and repos_nodes:
+        latest_repo_node = repos_nodes[0]
+
+    latest_repo_name = latest_repo_node["name"] if latest_repo_node else "kazexor-patches"
+    latest_target = (
+        (latest_repo_node.get("defaultBranchRef") or {}).get("target") or {}
+        if latest_repo_node
+        else {}
+    )
+    latest_sha = str(latest_target.get("abbreviatedOid") or "HEAD")
+    latest_push_iso = str(
+        latest_target.get("committedDate")
+        or (latest_repo_node.get("pushedAt") if latest_repo_node else "")
+        or ""
+    )
+    latest_push_ict = format_ict(latest_push_iso)
+    latest_rel_tag = (
+        (latest_repo_node.get("latestRelease") or {}).get("tagName") or ""
+        if latest_repo_node
+        else ""
+    )
+
+    # Language bytes across public owned repos
     lang_bytes: dict[str, int] = {}
     for r in repos_nodes:
         for edge in r.get("languages", {}).get("edges", []):
@@ -281,7 +367,7 @@ def compute_metrics(data: dict[str, Any]) -> dict[str, Any]:
     top_langs = sorted_langs[:4]
     top_total = max(1, sum(sz for _, sz in top_langs))
     languages = [
-        {"name": name, "bytes": sz, "pct": (sz / top_total) * 100.0}
+        {"name": name, "bytes": sz, "pct": round((sz / top_total) * 100.0, 1)}
         for name, sz in top_langs
     ]
 
@@ -304,6 +390,38 @@ def compute_metrics(data: dict[str, Any]) -> dict[str, Any]:
             else:
                 cur_streak = 0
 
+    # Per-repo telemetry map for deterministic real-time state hashing
+    repo_summary = {}
+    for spec in ARSENAL_REPOS:
+        rn = spec["repo"]
+        info = repo_map.get(rn, {})
+        repo_summary[rn] = {
+            "stars": int(info.get("stargazerCount", 0)),
+            "forks": int(info.get("forkCount", 0)),
+            "release": (info.get("latestRelease") or {}).get("tagName") or "",
+            "sha": ((info.get("defaultBranchRef") or {}).get("target") or {}).get("abbreviatedOid") or "",
+        }
+
+    fingerprint_obj = {
+        "total_contributions": int(cal["totalContributions"]),
+        "total_commits": int(cc["totalCommitContributions"]),
+        "total_prs": int(cc["totalPullRequestContributions"]),
+        "total_stars": total_stars,
+        "total_forks": total_forks,
+        "followers": followers,
+        "active_days": active_days,
+        "best_streak": best_streak,
+        "latest_repo": latest_repo_name,
+        "latest_sha": latest_sha,
+        "latest_push_iso": latest_push_iso,
+        "latest_rel_tag": latest_rel_tag,
+        "repos": repo_summary,
+        "languages": [(lg["name"], lg["pct"]) for lg in languages],
+    }
+    state_hash = hashlib.sha256(
+        json.dumps(fingerprint_obj, sort_keys=True).encode("utf-8")
+    ).hexdigest()[:16]
+
     return {
         "name": data.get("name") or "Nguyễn Ngọc Anh Tú",
         "login": data.get("login") or OWNER,
@@ -317,338 +435,855 @@ def compute_metrics(data: dict[str, Any]) -> dict[str, Any]:
         "followers": followers,
         "active_days": active_days,
         "best_streak": best_streak,
+        "latest_repo": latest_repo_name,
+        "latest_sha": latest_sha,
+        "latest_push_ict": latest_push_ict,
+        "latest_rel_tag": latest_rel_tag,
         "repo_map": repo_map,
+        "repo_summary": repo_summary,
         "languages": languages,
+        "fingerprint_obj": fingerprint_obj,
+        "state_hash": state_hash,
     }
 
 
-def corner_brackets(
-    w: int,
-    h: int,
-    color: str,
-    pad: float = 10.0,
-    arm: float = 10.0,
-    op: float = 0.55,
-    top_y: float | None = None,
-) -> str:
-    """Machined precision L-brackets at all 4 corners (Swiss defense hardware language)."""
-    x0, y0 = pad, (top_y if top_y is not None else pad)
-    x1, y1 = w - pad, h - pad
-    return (
-        f'    <g fill="none" stroke="{color}" stroke-width="1.15" stroke-linecap="square" opacity="{op:.2f}">\n'
-        f'      <path d="M {x0} {y0 + arm} L {x0} {y0} L {x0 + arm} {y0}"/>\n'
-        f'      <path d="M {x1 - arm} {y0} L {x1} {y0} L {x1} {y0 + arm}"/>\n'
-        f'      <path d="M {x0} {y1 - arm} L {x0} {y1} L {x0 + arm} {y1}"/>\n'
-        f'      <path d="M {x1 - arm} {y1} L {x1} {y1} L {x1} {y1 - arm}"/>\n'
-        f'    </g>'
+# ══════════════════════════════════════════════════════════════════════════════
+# 3D ICOSAHEDRON MATH & REAL-TIME CINEMATIC GIF RENDERING ENGINE
+# ══════════════════════════════════════════════════════════════════════════════
+
+def build_icosahedron() -> tuple[list[tuple[float, float, float]], list[tuple[int, int, int]], list[tuple[int, int]]]:
+    phi = (1.0 + math.sqrt(5.0)) / 2.0
+    raw_verts = [
+        (-1, phi, 0), (1, phi, 0), (-1, -phi, 0), (1, -phi, 0),
+        (0, -1, phi), (0, 1, phi), (0, -1, -phi), (0, 1, -phi),
+        (phi, 0, -1), (phi, 0, 1), (-phi, 0, -1), (-phi, 0, 1),
+    ]
+    verts = []
+    for x, y, z in raw_verts:
+        ln = math.sqrt(x * x + y * y + z * z)
+        verts.append((x / ln, y / ln, z / ln))
+
+    faces = [
+        (0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11),
+        (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8),
+        (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9),
+        (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1),
+    ]
+    edge_set: set[tuple[int, int]] = set()
+    for a, b, c in faces:
+        for u, v in ((a, b), (b, c), (c, a)):
+            edge_set.add((min(u, v), max(u, v)))
+    return verts, faces, sorted(edge_set)
+
+
+ICO_VERTS, ICO_FACES, ICO_EDGES = build_icosahedron()
+
+
+def rot_3d(x: float, y: float, z: float, ax: float, ay: float, az: float) -> tuple[float, float, float]:
+    # Rotate around Y
+    cy, sy = math.cos(ay), math.sin(ay)
+    x1 = x * cy + z * sy
+    z1 = -x * sy + z * cy
+    y1 = y
+    # Rotate around X
+    cx, sx = math.cos(ax), math.sin(ax)
+    y2 = y1 * cx - z1 * sx
+    z2 = y1 * sx + z1 * cx
+    x2 = x1
+    # Rotate around Z
+    cz, sz = math.cos(az), math.sin(az)
+    x3 = x2 * cz - y2 * sz
+    y3 = x2 * sz + y2 * cz
+    return (x3, y3, z2)
+
+
+def draw_rounded_rect_aa(
+    draw: ImageDraw.ImageDraw,
+    box: tuple[float, float, float, float],
+    radius: float,
+    fill: tuple[int, int, int, int] | None = None,
+    outline: tuple[int, int, int, int] | None = None,
+    width: int = 1,
+) -> None:
+    draw.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
+
+
+def build_shared_palette(frames_rgb: list[Image.Image], max_colors: int = 256) -> Image.Image:
+    """Create a flicker-free global adaptive palette sampled across representative keyframes."""
+    n = len(frames_rgb)
+    sample_indices = sorted({0, n // 4, n // 2, (3 * n) // 4})
+    w, h = frames_rgb[0].size
+    strip = Image.new("RGB", (w, h * len(sample_indices)))
+    for i, idx in enumerate(sample_indices):
+        strip.paste(frames_rgb[idx], (0, i * h))
+    return strip.quantize(colors=max_colors, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+
+
+def save_optimized_gif(frames_rgb: list[Image.Image], out_path: Path, duration_ms: int, colors: int = 256) -> int:
+    palette_img = build_shared_palette(frames_rgb, max_colors=colors)
+    quantized = [
+        f.quantize(palette=palette_img, dither=Image.Dither.NONE)
+        for f in frames_rgb
+    ]
+    quantized[0].save(
+        out_path,
+        save_all=True,
+        append_images=quantized[1:],
+        duration=duration_ms,
+        loop=0,
+        optimize=True,
+        disposal=2,
     )
+    return out_path.stat().st_size
 
 
-def build_dossier_svg(theme_name: str, m: dict[str, Any]) -> str:
-    """Hero Piece 1: Tactical Information Security Dossier & Cryptanalytic Aegis Core."""
+def render_cinema_gif(theme_name: str, m: dict[str, Any], out_path: Path) -> int:
+    """Render a 48-frame 20 FPS true-3D Cinematic Infosec Hero GIF (2x supersampled)."""
     t = THEMES[theme_name]
     is_dark = t["is_dark"]
-    w, h = 920, 392
 
-    # Radar / Aegis Scope center on right half
-    cx, cy = 720.0, 214.0
+    W, H = 920, 412
+    S = 2  # 2x supersampling for razor-sharp typography & anti-aliased 3D geometry
+    SW, SH = W * S, H * S
+    N_FRAMES = 48  # 2.4s seamless loop @ 20 FPS
 
-    # 72 precision bezel degree ticks around outer scope ring (r=126)
-    ticks_svg: list[str] = []
+    # Load 2x scaled designer fonts (full Vietnamese coverage)
+    f_display = load_font("BeVietnamPro-Bold.ttf", 35 * S)
+    f_role = load_font("BeVietnamPro-Medium.ttf", 14 * S)
+    f_sans_sb = load_font("BeVietnamPro-Bold.ttf", 11 * S)
+    f_sans_sm = load_font("BeVietnamPro-Medium.ttf", 10 * S)
+    f_mono_b = load_font("JetBrainsMono-Bold.ttf", 11 * S)
+    f_mono_md = load_font("JetBrainsMono-Bold.ttf", 12 * S)
+    f_mono_stat = load_font("JetBrainsMono-Bold.ttf", 17 * S)
+    f_mono_sm = load_font("JetBrainsMono-Bold.ttf", 9 * S)
+    f_mono_xs = load_font("JetBrainsMono-Regular.ttf", 9 * S)
+    f_mono_hex = load_font("JetBrainsMono-Regular.ttf", 8 * S)
+
+    # Pre-render static anodized backdrop at 2x resolution
+    base = Image.new("RGBA", (SW, SH), hex_rgba(t["bg_mid"], 255))
+    bd = ImageDraw.Draw(base, "RGBA")
+
+    # Smooth vertical matte carbon / archival paper gradient
+    c_top = hex_rgba(t["bg_top"])[:3]
+    c_bot = hex_rgba(t["bg_bot"])[:3]
+    for y in range(0, SH, 2):
+        col = lerp_rgb(c_top, c_bot, y / SH)
+        bd.line([(0, y), (SW, y)], fill=(*col, 255), width=2)
+
+    # Subtle radial volumetric spotlight behind 3D Aegis core
+    spot = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(spot, "RGBA")
+    cx, cy = 724.0 * S, 220.0 * S
+    cr_col = hex_rgba(t["crimson"])[:3]
+    ic_col = hex_rgba(t["ice"])[:3]
+    em_col = hex_rgba(t["emerald"])[:3]
+    am_col = hex_rgba(t["amber"])[:3]
+    sd.ellipse(
+        (cx - 210 * S, cy - 170 * S, cx + 210 * S, cy + 170 * S),
+        fill=(*cr_col, 32 if is_dark else 16),
+    )
+    sd.ellipse(
+        (cx - 120 * S, cy - 110 * S, cx + 190 * S, cy + 150 * S),
+        fill=(*ic_col, 20 if is_dark else 12),
+    )
+    spot = spot.filter(ImageFilter.GaussianBlur(radius=48 * S))
+    base = Image.alpha_composite(base, spot)
+    bd = ImageDraw.Draw(base, "RGBA")
+
+    # Precision blueprint grid faded around right scope
+    grid_layer = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grid_layer, "RGBA")
+    grid_c = hex_rgba(t["border"], 54 if is_dark else 65)
+    step = 24 * S
+    for gx in range(470 * S, SW, step):
+        gd.line([(gx, 42 * S), (gx, SH - 12 * S)], fill=grid_c, width=1)
+    for gy in range(42 * S, SH, step):
+        gd.line([(470 * S, gy), (SW - 10 * S, gy)], fill=grid_c, width=1)
+    base = Image.alpha_composite(base, grid_layer)
+    bd = ImageDraw.Draw(base, "RGBA")
+
+    # Top machined classification bar
+    bd.rectangle((0, 0, SW, 40 * S), fill=hex_rgba(t["header_bg"], 242))
+    bd.line([(0, 40 * S), (SW, 40 * S)], fill=hex_rgba(t["border"], 255), width=S)
+
+    # Specular crimson-to-ice top edge rim
+    for x in range(0, SW, 4):
+        u = x / SW
+        if u < 0.25:
+            a = int((u / 0.25) * (215 if is_dark else 175))
+            c = cr_col
+        elif u < 0.65:
+            mix = (u - 0.25) / 0.40
+            c = lerp_rgb(cr_col, ic_col, mix)
+            a = int((1.0 - mix * 0.45) * (215 if is_dark else 175))
+        else:
+            a = int(max(0.0, (1.0 - (u - 0.65) / 0.35)) * (120 if is_dark else 90))
+            c = ic_col
+        bd.line([(x, S), (x + 4, S)], fill=(*c, a), width=2 * S)
+
+    # Header titles & crisp Ed25519 Verified pill (explicit opaque tint for zero alpha bleed)
+    bd.text((38 * S, 13 * S), "INFOSEC // SECURITY RESEARCH", font=f_mono_b, fill=hex_rgba(t["ink"], 255))
+    pill_fill = (12, 34, 29, 255) if is_dark else (232, 248, 242, 255)
+    pill_stroke = (16, 185, 129, 130) if is_dark else (5, 150, 105, 115)
+    draw_rounded_rect_aa(
+        bd,
+        (308 * S, 10 * S, 448 * S, 30 * S),
+        radius=4 * S,
+        fill=pill_fill,
+        outline=pill_stroke,
+        width=S,
+    )
+    bd.ellipse((318 * S, 17 * S, 324 * S, 23 * S), fill=(*em_col, 255))
+    bd.text((330 * S, 14 * S), "ED25519 VERIFIED", font=f_mono_sm, fill=(*em_col, 255))
+
+    right_hdr = f"@{m['login'].upper()} · {m['location'].upper()}"
+    rh_w = bd.textlength(right_hdr, font=f_mono_sm)
+    bd.text((SW - 24 * S - rh_w, 14 * S), right_hdr, font=f_mono_sm, fill=hex_rgba(t["ink_muted"], 255))
+
+    # LEFT EDITORIAL CREDENTIAL
+    bd.text((38 * S, 58 * S), m["name"], font=f_display, fill=hex_rgba(t["ink"], 255))
+    bd.text(
+        (38 * S, 106 * S),
+        "Information Security · Reverse Engineering · Network Defense",
+        font=f_role,
+        fill=hex_rgba(t["crimson"], 255),
+    )
+
+    # Signature terminal prompt container
+    draw_rounded_rect_aa(
+        bd,
+        (38 * S, 136 * S, 502 * S, 168 * S),
+        radius=6 * S,
+        fill=hex_rgba(t["console_bg"], 255),
+        outline=hex_rgba(t["border"], 255),
+        width=S,
+    )
+    bd.text((52 * S, 144 * S), "$", font=f_mono_md, fill=hex_rgba(t["crimson"], 255))
+    bd.text((68 * S, 144 * S), m["bio"], font=f_mono_md, fill=hex_rgba(t["ink_soft"], 255))
+    bio_end_x = 68 * S + bd.textlength(m["bio"], font=f_mono_md)
+    uid_w = bd.textlength("UID:0xK4", font=f_mono_sm)
+    bd.text((490 * S - uid_w, 146.5 * S), "UID:0xK4", font=f_mono_sm, fill=hex_rgba(t["ink_faint"], 255))
+
+    # Core Security Disciplines (2x2 static plates)
+    bd.text((38 * S, 182 * S), "CORE SECURITY DISCIPLINES", font=f_mono_sm, fill=hex_rgba(t["ink_muted"], 255))
+    disciplines = [
+        ("0x01", "Mobile Reverse Engineering", "Android DEX · Smali · ELF64", cr_col),
+        ("0x02", "Network & DNS Defense", "iOS Proxy · MITM · Adblock", ic_col),
+        ("0x03", "Web & Anti-Detection", "DOM Hardening · Anti-Adblock", am_col),
+        ("0x04", "Supply-Chain Integrity", "SLSA · SHA-256 · SSH Ed25519", em_col),
+    ]
+    disc_boxes: list[tuple[float, float, float, float, tuple[int, int, int]]] = []
+    for idx, (code, title, sub, acc) in enumerate(disciplines):
+        col = idx % 2
+        row = idx // 2
+        dx0 = (38 + col * 236) * S
+        dy0 = (200 + row * 48) * S
+        dx1 = dx0 + 226 * S
+        dy1 = dy0 + 40 * S
+        disc_boxes.append((dx0, dy0, dx1, dy1, acc))
+        draw_rounded_rect_aa(
+            bd,
+            (dx0, dy0, dx1, dy1),
+            radius=6 * S,
+            fill=hex_rgba(t["tag_bg"], 255),
+            outline=hex_rgba(t["border"], 255),
+            width=S,
+        )
+        bd.rounded_rectangle((dx0, dy0 + 6 * S, dx0 + 2.5 * S, dy1 - 6 * S), radius=S, fill=(*acc, 255))
+        bd.text((dx0 + 11 * S, dy0 + 6 * S), title, font=f_sans_sb, fill=hex_rgba(t["ink"], 255))
+        cw = bd.textlength(code, font=f_mono_sm)
+        bd.text((dx1 - 10 * S - cw, dy0 + 7 * S), code, font=f_mono_sm, fill=(*acc, 255))
+        bd.text((dx0 + 11 * S, dy0 + 22 * S), sub, font=f_mono_xs, fill=hex_rgba(t["ink_muted"], 255))
+
+    # Divider + 5 Live Telemetry Readouts
+    bd.line([(38 * S, 304 * S), (502 * S, 304 * S)], fill=hex_rgba(t["divider"], 255), width=S)
+    stats = [
+        (f"{m['total_contributions']:,}", "Ops / 365d", hex_rgba(t["crimson"], 255)),
+        (f"{m['total_stars']:,}", "GitHub stars", hex_rgba(t["ink"], 255)),
+        (f"{m['total_forks']:,}", "Forks", hex_rgba(t["ink"], 255)),
+        (f"{m['followers']:,}", "Followers", hex_rgba(t["ink"], 255)),
+        (f"{m['best_streak']}d", "Peak streak", hex_rgba(t["emerald"], 255)),
+    ]
+    for idx, (val, lbl, col) in enumerate(stats):
+        sx = (38 + idx * 94) * S
+        if idx > 0:
+            bd.line([(sx - 12 * S, 314 * S), (sx - 12 * S, 348 * S)], fill=hex_rgba(t["divider"], 255), width=S)
+        bd.text((sx, 313 * S), val, font=f_mono_stat, fill=col)
+        bd.text((sx, 336 * S), lbl, font=f_sans_sm, fill=hex_rgba(t["ink_muted"], 255))
+
+    # Bottom-left live oscilloscope & real-time push strip frame
+    draw_rounded_rect_aa(
+        bd,
+        (38 * S, 362 * S, 502 * S, 394 * S),
+        radius=6 * S,
+        fill=hex_rgba(t["console_bg"], 255),
+        outline=hex_rgba(t["border"], 255),
+        width=S,
+    )
+    rel_suffix = f" · {m['latest_rel_tag']}" if m["latest_rel_tag"] else ""
+    left_live = f"{m['latest_repo']}@{m['latest_sha']}{rel_suffix}"
+    if len(left_live) > 34:
+        left_live = f"{m['latest_repo']}@{m['latest_sha']}"
+    bd.text((158 * S, 372 * S), left_live, font=f_mono_sm, fill=hex_rgba(t["ink_soft"], 255))
+    ts_w = bd.textlength(m["latest_push_ict"], font=f_mono_sm)
+    bd.text((490 * S - ts_w, 372 * S), m["latest_push_ict"], font=f_mono_sm, fill=hex_rgba(t["ink_muted"], 255))
+
+    # RIGHT SCOPE STATIC BEZEL RINGS & 72 TICKS
+    r_outer = 128 * S
+    bd.ellipse((cx - r_outer, cy - r_outer, cx + r_outer, cy + r_outer), outline=hex_rgba(t["border_hi"], 220), width=S)
+    bd.ellipse((cx - 96 * S, cy - 96 * S, cx + 96 * S, cy + 96 * S), outline=hex_rgba(t["border"], 190), width=S)
+    bd.line([(cx - 146 * S, cy), (cx + 146 * S, cy)], fill=hex_rgba(t["border_hi"], 100), width=S)
+    bd.line([(cx, cy - 142 * S), (cx, cy + 142 * S)], fill=hex_rgba(t["border_hi"], 100), width=S)
+
     for deg in range(0, 360, 5):
         rad = math.radians(deg)
         is_major = deg % 90 == 0
         is_mid = deg % 30 == 0
-        r_in = 115.0 if is_major else (119.0 if is_mid else 122.0)
-        r_out = 126.5
-        x1 = cx + r_in * math.cos(rad)
-        y1 = cy + r_in * math.sin(rad)
-        x2 = cx + r_out * math.cos(rad)
-        y2 = cy + r_out * math.sin(rad)
-        stroke = t["crimson"] if is_major else t["ink_muted"]
-        sw = "1.45" if is_major else ("0.95" if is_mid else "0.65")
-        op = "0.90" if is_major else ("0.48" if is_mid else "0.24")
-        ticks_svg.append(
-            f'      <line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
-            f'stroke="{stroke}" stroke-width="{sw}" opacity="{op}"/>'
-        )
+        r_in = (116 if is_major else (120 if is_mid else 123)) * S
+        r_out = 128 * S
+        x1, y1 = cx + r_in * math.cos(rad), cy + r_in * math.sin(rad)
+        x2, y2 = cx + r_out * math.cos(rad), cy + r_out * math.sin(rad)
+        col = (*cr_col, 230) if is_major else hex_rgba(t["ink_muted"], 140 if is_mid else 75)
+        bd.line([(x1, y1), (x2, y2)], fill=col, width=(2 * S if is_major else S))
 
-    # Armored Hexagonal Shield points centered at (cx, cy)
-    def hex_pts(radius: float) -> str:
-        pts_list = []
-        for k in range(6):
-            ang = math.radians(60 * k - 90)
-            pts_list.append(f"{cx + radius * math.cos(ang):.1f},{cy + radius * math.sin(ang):.1f}")
-        return " ".join(pts_list)
+    # Machined Corner Registration L-Brackets (framing body below header bar)
+    br_c = hex_rgba(t["bracket"], 135)
+    pad, arm, ty0 = 10 * S, 10 * S, 50 * S
+    bd.line([(pad, ty0 + arm), (pad, ty0), (pad + arm, ty0)], fill=br_c, width=S)
+    bd.line([(SW - pad - arm, ty0), (SW - pad, ty0), (SW - pad, ty0 + arm)], fill=br_c, width=S)
+    bd.line([(pad, SH - pad - arm), (pad, SH - pad), (pad + arm, SH - pad)], fill=br_c, width=S)
+    bd.line([(SW - pad - arm, SH - pad), (SW - pad, SH - pad), (SW - pad, SH - pad - arm)], fill=br_c, width=S)
 
-    # Radar sweep wedge sector (46-degree wedge starting from -90 deg)
-    r_sw = 114.0
-    ang1 = math.radians(-90)
-    ang2 = math.radians(-42)
-    wx1, wy1 = cx + r_sw * math.cos(ang1), cy + r_sw * math.sin(ang1)
-    wx2, wy2 = cx + r_sw * math.cos(ang2), cy + r_sw * math.sin(ang2)
-    sweep_path = f"M {cx:.1f} {cy:.1f} L {wx1:.1f} {wy1:.1f} A {r_sw:.1f} {r_sw:.1f} 0 0 1 {wx2:.1f} {wy2:.1f} Z"
+    # Outer precision border (composited last onto each frame after clipping)
+    mask_round = Image.new("L", (SW, SH), 0)
+    ImageDraw.Draw(mask_round).rounded_rectangle((0, 0, SW - 1, SH - 1), radius=10 * S, fill=255)
 
-    # Authentic binary magic bytes etched subtly behind the radar scope
-    # 7F 45 4C 46 = ELF | 64 65 78 0A = DEX | 50 4B 03 04 = APK/ZIP | 16 03 03 = TLS
-    hex_bg_rows = [
-        ("0x0000", "7F 45 4C 46 02 01 01 00  00 00 00 00 00 00 00 00"),
-        ("0x0010", "64 65 78 0A 30 33 39 00  A4 8F 1C 9E 4B 30 78 52"),
-        ("0x0020", "16 03 03 00 F8 01 00 00  F4 03 03 4B 34 5A 33 58"),
-        ("0x0030", "50 4B 03 04 14 00 08 08  08 00 92 4E C1 58 E2 19"),
-        ("0x0040", "48 89 E5 48 83 EC 20 65  48 8B 04 25 28 00 00 00"),
-        ("0x0050", "8D 3D 14 00 00 00 E8 C3  FF FF FF 31 C0 C9 C3 90"),
+    # Precompute scrolling authentic binary hex lines (ELF, DEX, TLS, APK, x86-64 prologue)
+    hex_lines = [
+        "0x0000  7F 45 4C 46 02 01 01 00  00 00 00 00 00 00 00 00",
+        "0x0010  64 65 78 0A 30 33 39 00  A4 8F 1C 9E 4B 30 78 52",
+        "0x0020  16 03 03 00 F8 01 00 00  F4 03 03 4B 34 5A 33 58",
+        "0x0030  50 4B 03 04 14 00 08 08  08 00 92 4E C1 58 E2 19",
+        "0x0040  48 89 E5 48 83 EC 20 65  48 8B 04 25 28 00 00 00",
+        "0x0050  8D 3D 14 00 00 00 E8 C3  FF FF FF 31 C0 C9 C3 90",
+        "0x0060  0F 05 48 89 C7 B8 3C 00  00 00 0F 05 CC 90 90 90",
+        "0x0070  CA FE BA BE 00 00 00 3D  00 1F 0A 00 04 00 11 08",
     ]
-    hex_dump_svg = []
-    for idx, (addr, payload) in enumerate(hex_bg_rows):
-        hy = 92 + idx * 46
-        hex_dump_svg.append(
-            f'      <text x="536" y="{hy}" fill="{t["hex_ghost"]}" font-family="{MONO_FONT}" '
-            f'font-size="8.8" letter-spacing="0.6" opacity="{t["hex_ghost_op"]}">{addr}  {payload}</text>'
-        )
 
-    # 2x2 Security Discipline Spec Grid (Left Half)
-    disciplines = [
-        ("0x01", "Mobile Reverse Engineering", "Android DEX · Smali · ELF64", t["crimson"]),
-        ("0x02", "Network & DNS Defense", "iOS Proxy · MITM · Adblock", t["ice"]),
-        ("0x03", "Web & Anti-Detection", "DOM Hardening · Anti-Adblock", t["amber"]),
-        ("0x04", "Supply-Chain Integrity", "SLSA · SHA-256 · SSH Ed25519", t["emerald"]),
+    # 4 Radar Target Blips (angle_deg, radius_px, accent_rgb)
+    blips = [
+        (38.0, 82.0 * S, cr_col),
+        (132.0, 90.0 * S, ic_col),
+        (225.0, 78.0 * S, em_col),
+        (312.0, 88.0 * S, am_col),
     ]
-    disc_svg: list[str] = []
-    for idx, (code, title, sub, accent) in enumerate(disciplines):
-        col = idx % 2
-        row = idx // 2
-        dx = 40 + col * 238
-        dy = 212 + row * 50
-        disc_svg.append(
-            f'      <rect x="{dx}" y="{dy}" width="226" height="42" rx="6" fill="{t["tag_bg"]}" stroke="{t["border"]}" stroke-width="1"/>\n'
-            f'      <rect x="{dx}" y="{dy + 7}" width="2.5" height="28" rx="1.2" fill="{accent}"/>\n'
-            f'      <text x="{dx + 12}" y="{dy + 17.5}" fill="{t["ink"]}" font-family="{SANS_FONT}" font-size="11.4" font-weight="600">{esc(title)}</text>\n'
-            f'      <text x="{dx + 216}" y="{dy + 16.5}" text-anchor="end" fill="{accent}" font-family="{MONO_FONT}" font-size="8.8" font-weight="700">{code}</text>\n'
-            f'      <text x="{dx + 12}" y="{dy + 33}" fill="{t["ink_muted"]}" font-family="{MONO_FONT}" font-size="9.4" font-weight="500">{esc(sub)}</text>'
-        )
 
-    # Bottom Live Telemetry Strip (4 crisp readouts)
-    stats = [
-        (f"{m['total_contributions']:,}", "Ops / 365d", t["crimson"]),
-        (f"{m['total_stars']:,}", "GitHub stars", t["ink"]),
-        (f"{m['total_forks']:,}", "Forks", t["ink"]),
-        (f"{m['followers']:,}", "Followers", t["ink"]),
-        (f"{m['best_streak']}d", "Peak streak", t["emerald"]),
+    # 4 Cardinal Domain Badges (label, box_cx, box_cy, bw, angle_deg, accent_rgb)
+    cardinals = [
+        ("ELF · DEX", cx, cy - 146 * S, 70 * S, 270.0, cr_col),
+        ("DNS · TLS", cx + 144 * S, cy, 66 * S, 0.0, ic_col),
+        ("SLSA · SHA", cx, cy + 146 * S, 78 * S, 90.0, em_col),
+        ("EVASION", cx - 140 * S, cy, 60 * S, 180.0, am_col),
     ]
-    stats_svg: list[str] = []
-    for idx, (val, lbl, color) in enumerate(stats):
-        sx = 40 + idx * 94
-        if idx > 0:
-            stats_svg.append(
-                f'      <line x1="{sx - 12}" y1="332" x2="{sx - 12}" y2="365" stroke="{t["divider"]}" stroke-width="1"/>'
+
+    # 20 Orbital 3D Packet Particles on 2 tilted rings
+    orbit_particles = []
+    for k in range(20):
+        ring = k % 2
+        phase0 = (k / 20.0) * 2.0 * math.pi
+        tilt = 0.56 if ring == 0 else -0.62
+        rad = (86.0 if ring == 0 else 102.0) * S
+        col = cr_col if ring == 0 else ic_col
+        orbit_particles.append((phase0, tilt, rad, col))
+
+    # Render all 48 seamless frames!
+    frames_rgb: list[Image.Image] = []
+    bg_canvas_rgb = hex_rgba("#0d1117" if is_dark else "#ffffff")[:3]
+    hex_pitch = 42 * S
+
+    for fi in range(N_FRAMES):
+        u = fi / N_FRAMES  # 0.0 .. <1.0 seamless periodic phase
+        theta = u * 2.0 * math.pi
+
+        frame = base.copy()
+        ov = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+        glow = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+        od = ImageDraw.Draw(ov, "RGBA")
+        gl = ImageDraw.Draw(glow, "RGBA")
+
+        # 1. Live pulsing status dot in top-left header
+        pulse = 0.5 + 0.5 * math.sin(theta * 2.0)
+        p_alpha = int(125 + 130 * pulse)
+        gl.ellipse((16 * S, 12 * S, 32 * S, 28 * S), fill=(*cr_col, int(90 + 110 * pulse)))
+        od.ellipse((20 * S, 16 * S, 28 * S, 24 * S), fill=(*cr_col, p_alpha))
+
+        # 2. Blinking cursor in `$ how is the system used?`
+        cur_on = math.sin(theta * 2.0) >= -0.15
+        if cur_on:
+            od.rectangle(
+                (bio_end_x + 6 * S, 145 * S, bio_end_x + 13 * S, 159 * S),
+                fill=(*cr_col, 240),
             )
-        stats_svg.append(
-            f'      <text x="{sx}" y="350" fill="{color}" font-family="{MONO_FONT}" font-size="17" font-weight="700">{esc(val)}</text>\n'
-            f'      <text x="{sx}" y="365" fill="{t["ink_muted"]}" font-family="{SANS_FONT}" font-size="10" font-weight="500">{esc(lbl)}</text>'
+
+        # 3. Sequential luminous discipline scan highlight (glides smoothly 0x01..0x04)
+        active_disc = int(u * 4.0) % 4
+        dx0, dy0, dx1, dy1, d_acc = disc_boxes[active_disc]
+        local_u = (u * 4.0) % 1.0
+        d_alpha = int(math.sin(local_u * math.pi) * (160 if is_dark else 130))
+        if d_alpha > 12:
+            draw_rounded_rect_aa(
+                od,
+                (dx0, dy0, dx1, dy1),
+                radius=6 * S,
+                outline=(*d_acc, d_alpha),
+                width=int(1.5 * S),
+            )
+
+        # 4. Live Scrolling Binary Hex Stream behind Right Scope
+        scroll_y = u * hex_pitch * 2.0  # scrolls exactly 2 rows -> seamless!
+        hex_c = hex_rgba(t["ink_faint"])[:3]
+        for idx in range(-2, len(hex_lines) + 2):
+            line_txt = hex_lines[idx % len(hex_lines)]
+            hy = 62 * S + idx * hex_pitch - scroll_y
+            if 48 * S < hy < SH - 18 * S:
+                dist_norm = abs(hy - cy) / (175 * S)
+                ha = int(max(0.0, (1.0 - dist_norm * 0.78)) * (68 if is_dark else 58))
+                if ha > 8:
+                    od.text((532 * S, hy), line_txt, font=f_mono_hex, fill=(*hex_c, ha))
+
+        # 5. Live 360-degree Crimson Radar Sweep Sector (smooth multi-slice cone)
+        sweep_deg = (u * 360.0 - 90.0) % 360.0
+        n_slices = 14
+        cone_deg = 52.0
+        r_sw = 116 * S
+        for sl in range(n_slices):
+            frac = sl / n_slices  # 0 = leading edge, 1 = trailing edge
+            a0 = sweep_deg - frac * cone_deg
+            a1 = sweep_deg - (frac + 1.0 / n_slices) * cone_deg
+            sl_alpha = int(((1.0 - frac) ** 1.8) * (78 if is_dark else 46))
+            if sl_alpha > 2:
+                od.pieslice(
+                    (cx - r_sw, cy - r_sw, cx + r_sw, cy + r_sw),
+                    start=a1,
+                    end=a0,
+                    fill=(*cr_col, sl_alpha),
+                )
+        # Razor-sharp leading laser sweep ray
+        lead_rad = math.radians(sweep_deg)
+        lx2, ly2 = cx + r_sw * math.cos(lead_rad), cy + r_sw * math.sin(lead_rad)
+        gl.line([(cx, cy), (lx2, ly2)], fill=(*cr_col, 175 if is_dark else 110), width=4 * S)
+        od.line([(cx, cy), (lx2, ly2)], fill=(*cr_col, 240 if is_dark else 210), width=int(1.6 * S))
+
+        # 6. Counter-Rotating Segmented Cipher Arcs
+        rot_ccw = (-u * 360.0) % 360.0
+        for start_a, span_a in ((0, 42), (76, 26), (140, 58), (235, 34), (305, 32)):
+            od.arc(
+                (cx - 108 * S, cy - 108 * S, cx + 108 * S, cy + 108 * S),
+                start=rot_ccw + start_a,
+                end=rot_ccw + start_a + span_a,
+                fill=(*ic_col, 140 if is_dark else 120),
+                width=int(1.4 * S),
+            )
+        for start_a, span_a in ((20, 36), (128, 48), (242, 42)):
+            od.arc(
+                (cx - 84 * S, cy - 84 * S, cx + 84 * S, cy + 84 * S),
+                start=-rot_ccw * 0.5 + start_a,
+                end=-rot_ccw * 0.5 + start_a + span_a,
+                fill=(*cr_col, 150 if is_dark else 115),
+                width=int(1.2 * S),
+            )
+
+        # 7. Target Blip Pings (flash bright when radar sweep passes!)
+        for b_deg, b_rad, b_col in blips:
+            ang_diff = (sweep_deg - b_deg) % 360.0
+            bx = cx + b_rad * math.cos(math.radians(b_deg))
+            by = cy + b_rad * math.sin(math.radians(b_deg))
+            decay = max(0.0, 1.0 - ang_diff / 115.0) ** 2.1
+            base_r = 2.6 * S
+            if decay > 0.05:
+                ring_r = (3.5 + (1.0 - decay) * 14.0) * S
+                od.ellipse(
+                    (bx - ring_r, by - ring_r, bx + ring_r, by + ring_r),
+                    outline=(*b_col, int(decay * 210)),
+                    width=S,
+                )
+                gl.ellipse(
+                    (bx - 7 * S, by - 7 * S, bx + 7 * S, by + 7 * S),
+                    fill=(*b_col, int(decay * 200)),
+                )
+            dot_a = int(75 + 180 * decay)
+            od.ellipse((bx - base_r, by - base_r, bx + base_r, by + base_r), fill=(*b_col, dot_a))
+
+        # 8. 3D Orbital Packet Particles (back hemisphere first, front after crystal)
+        back_pts = []
+        front_pts = []
+        for phase0, tilt, rad, pcol in orbit_particles:
+            ang = phase0 + theta
+            ox = rad * math.cos(ang)
+            oz = rad * math.sin(ang)
+            oy = oz * math.sin(tilt)
+            oz_t = oz * math.cos(tilt)
+            scale = 340.0 * S / (340.0 * S - oz_t)
+            px_2d = cx + ox * scale
+            py_2d = cy + oy * scale
+            item = (oz_t, px_2d, py_2d, scale, pcol)
+            if oz_t < 0:
+                back_pts.append(item)
+            else:
+                front_pts.append(item)
+
+        for _, px_2d, py_2d, sc, pcol in back_pts:
+            pr = max(1.2 * S, 1.8 * S * sc)
+            od.ellipse((px_2d - pr, py_2d - pr, px_2d + pr, py_2d + pr), fill=(*pcol, 85))
+
+        # 9. TRUE 3D ROTATING CRYPTOGRAPHIC ICOSAHEDRON AEGIS CORE
+        ico_scale = 54.0 * S
+        ax = 0.42 + 0.22 * math.sin(theta)
+        ay = theta  # exact 2pi revolution over 48 frames -> seamless!
+        az = 0.16 * math.cos(theta)
+        fov = 290.0 * S
+
+        rot_vs = [rot_3d(vx, vy, vz, ax, ay, az) for vx, vy, vz in ICO_VERTS]
+        proj_vs = []
+        for vx, vy, vz in rot_vs:
+            z_cam = vz * ico_scale
+            persp = fov / (fov - z_cam)
+            proj_vs.append((cx + vx * ico_scale * persp, cy + vy * ico_scale * persp, vz))
+
+        # Depth-sort crystal faces back-to-front
+        face_list = []
+        light_dir = (-0.42, -0.58, 0.70)
+        for i0, i1, i2 in ICO_FACES:
+            v0, v1, v2 = rot_vs[i0], rot_vs[i1], rot_vs[i2]
+            avg_z = (v0[2] + v1[2] + v2[2]) / 3.0
+            # Face normal
+            e1 = (v1[0] - v0[0], v1[1] - v0[1], v1[2] - v0[2])
+            e2 = (v2[0] - v0[0], v2[1] - v0[1], v2[2] - v0[2])
+            nx = e1[1] * e2[2] - e1[2] * e2[1]
+            ny = e1[2] * e2[0] - e1[0] * e2[2]
+            nz = e1[0] * e2[1] - e1[1] * e2[0]
+            nlen = math.sqrt(nx * nx + ny * ny + nz * nz) or 1.0
+            nx, ny, nz = nx / nlen, ny / nlen, nz / nlen
+            ndotl = max(0.0, nx * light_dir[0] + ny * light_dir[1] + nz * light_dir[2])
+            face_list.append((avg_z, i0, i1, i2, nz, ndotl))
+
+        face_list.sort(key=lambda item: item[0])
+
+        # Draw translucent 3D faceted crystal faces
+        for avg_z, i0, i1, i2, nz, ndotl in face_list:
+            if nz < -0.05:
+                continue  # back-face cull solid fill, keep wireframe visible!
+            p0 = proj_vs[i0][:2]
+            p1 = proj_vs[i1][:2]
+            p2 = proj_vs[i2][:2]
+            if is_dark:
+                base_fc = lerp_rgb((15, 22, 36), cr_col, 0.18 + 0.44 * ndotl)
+                base_fc = lerp_rgb(base_fc, ic_col, 0.20 * max(0.0, -avg_z + 0.5))
+                fa = int(68 + 82 * ndotl)
+            else:
+                base_fc = lerp_rgb((238, 243, 250), cr_col, 0.10 + 0.25 * ndotl)
+                base_fc = lerp_rgb(base_fc, ic_col, 0.16 * max(0.0, 0.6 - ndotl))
+                fa = int(95 + 65 * ndotl)
+            od.polygon([p0, p1, p2], fill=(*base_fc, fa))
+
+        # Draw crisp depth-cued 3D wireframe edges + volumetric glow
+        for e0, e1 in ICO_EDGES:
+            p0 = proj_vs[e0]
+            p1 = proj_vs[e1]
+            ez = (p0[2] + p1[2]) * 0.5  # -1..+1
+            front_u = max(0.0, min(1.0, (ez + 1.0) * 0.5))
+            ec = lerp_rgb(ic_col, cr_col, front_u)
+            ea = int(42 + 205 * (front_u ** 1.3))
+            ew = int((1.0 + 0.9 * front_u) * S)
+            od.line([(p0[0], p0[1]), (p1[0], p1[1])], fill=(*ec, ea), width=ew)
+            if front_u > 0.62:
+                gl.line([(p0[0], p0[1]), (p1[0], p1[1])], fill=(*ec, int(front_u * (135 if is_dark else 85))), width=int(3.2 * S))
+
+        # Luminous vertex nodes on front hemisphere
+        for px_v, py_v, vz in proj_vs:
+            if vz > 0.22:
+                vr = (1.6 + vz * 1.3) * S
+                od.ellipse((px_v - vr, py_v - vr, px_v + vr, py_v + vr), fill=(255, 255, 255, int(180 + 75 * vz)))
+
+        # Front orbital particles
+        for _, px_2d, py_2d, sc, pcol in front_pts:
+            pr = max(1.6 * S, 2.5 * S * sc)
+            gl.ellipse((px_2d - pr * 2.2, py_2d - pr * 2.2, px_2d + pr * 2.2, py_2d + pr * 2.2), fill=(*pcol, 125))
+            od.ellipse((px_2d - pr, py_2d - pr, px_2d + pr, py_2d + pr), fill=(*pcol, 235))
+
+        # Centered Armored K4 Optical Sigil hovering inside the 3D crystal
+        sig_bg = (8, 11, 18, 195) if is_dark else (255, 255, 255, 220)
+        hex_r = 25 * S
+        h_pts = [
+            (cx + hex_r * math.cos(math.radians(60 * k - 90)), cy + hex_r * math.sin(math.radians(60 * k - 90)))
+            for k in range(6)
+        ]
+        od.polygon(h_pts, fill=sig_bg, outline=(*cr_col, 220), width=int(1.4 * S))
+        # Crisp geometric K4
+        k4_c = hex_rgba(t["ink"], 250)
+        kx0, ky0 = cx - 10.5 * S, cy - 8.5 * S
+        kw = int(2.2 * S)
+        od.line([(kx0, ky0), (kx0, ky0 + 16 * S)], fill=k4_c, width=kw)
+        od.line([(kx0 + 8.5 * S, ky0), (kx0 + 1 * S, ky0 + 8 * S), (kx0 + 9.2 * S, ky0 + 16 * S)], fill=k4_c, width=kw)
+        od.line([(kx0 + 20 * S, ky0 + 16 * S), (kx0 + 20 * S, ky0), (kx0 + 12.5 * S, ky0 + 10.5 * S), (kx0 + 23.2 * S, ky0 + 10.5 * S)], fill=k4_c, width=kw)
+
+        # 10. 4 Cardinal Badges (glow when sweep passes!)
+        for label, bcx, bcy, bw, c_deg, c_acc in cardinals:
+            diff = (sweep_deg - c_deg) % 360.0
+            lit = max(0.0, 1.0 - diff / 75.0) ** 2.0
+            bh = 18 * S
+            bx0, by0 = bcx - bw / 2.0, bcy - bh / 2.0
+            stroke_a = int(120 + 135 * lit)
+            fill_c = hex_rgba(t["panel_top"], 245)
+            draw_rounded_rect_aa(
+                od,
+                (bx0, by0, bx0 + bw, by0 + bh),
+                radius=3.5 * S,
+                fill=fill_c,
+                outline=(*c_acc, stroke_a),
+                width=int((1.0 + 0.6 * lit) * S),
+            )
+            if lit > 0.15:
+                gl.rounded_rectangle((bx0, by0, bx0 + bw, by0 + bh), radius=3.5 * S, outline=(*c_acc, int(lit * 165)), width=2 * S)
+            tw = od.textlength(label, font=f_mono_sm)
+            od.text((bcx - tw / 2.0, bcy - 5.5 * S), label, font=f_mono_sm, fill=hex_rgba(t["ink"], 255))
+
+        # 11. Live Animated Dual-Harmonic Oscilloscope (Bottom-Left Live Feed Strip)
+        osc_x0, osc_x1 = 50 * S, 134 * S
+        osc_mid = 378 * S
+        osc_amp = 8.5 * S
+        pts_a = []
+        pts_b = []
+        for ox in range(int(osc_x0), int(osc_x1) + 1, 2 * S):
+            p = (ox - osc_x0) / (osc_x1 - osc_x0)
+            env = math.sin(p * math.pi)
+            ya = osc_mid + math.sin(p * 4.0 * math.pi - theta * 2.0) * osc_amp * env
+            yb = osc_mid + math.cos(p * 6.0 * math.pi + theta * 2.0) * (osc_amp * 0.62) * env
+            pts_a.append((ox, ya))
+            pts_b.append((ox, yb))
+        od.line(pts_b, fill=(*ic_col, 165), width=int(1.2 * S))
+        od.line(pts_a, fill=(*cr_col, 235), width=int(1.6 * S))
+        gl.line(pts_a, fill=(*cr_col, 120), width=int(3.0 * S))
+        # Live green heartbeat dot beside latest commit string
+        em_pulse = int(140 + 115 * (0.5 + 0.5 * math.cos(theta * 2.0)))
+        od.ellipse((145 * S, 375 * S, 151 * S, 381 * S), fill=(*em_col, em_pulse))
+
+        # Composite bloom + sharp overlay onto frame
+        glow_blur = glow.filter(ImageFilter.GaussianBlur(radius=6.5 * S))
+        frame = Image.alpha_composite(frame, glow_blur)
+        frame = Image.alpha_composite(frame, ov)
+
+        # Clip cleanly to rounded 10px card border over GitHub canvas bg
+        out_rgba = Image.new("RGBA", (SW, SH), (*bg_canvas_rgb, 255))
+        out_rgba.paste(frame, (0, 0), mask_round)
+        ImageDraw.Draw(out_rgba).rounded_rectangle(
+            (0, 0, SW - 1, SH - 1),
+            radius=10 * S,
+            outline=hex_rgba(t["border"], 255),
+            width=S,
         )
 
-    return f'''<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nguyễn Ngọc Anh Tú (k4z3x0r) — Information Security, Reverse Engineering &amp; Network Defense">
-  <title>Nguyễn Ngọc Anh Tú (k4z3x0r) — Information Security Dossier</title>
-  <defs>
-    <linearGradient id="dbg-{theme_name}" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stop-color="{t['bg_top']}"/>
-      <stop offset="55%" stop-color="{t['bg_mid']}"/>
-      <stop offset="100%" stop-color="{t['bg_bot']}"/>
-    </linearGradient>
+        # Downsample 2x -> 1x crisp LANCZOS
+        down = out_rgba.convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
+        frames_rgb.append(down)
 
-    <linearGradient id="drim-{theme_name}" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t['crimson']}" stop-opacity="0"/>
-      <stop offset="18%" stop-color="{t['crimson']}" stop-opacity="{'0.85' if is_dark else '0.70'}"/>
-      <stop offset="56%" stop-color="{t['ice']}" stop-opacity="{'0.45' if is_dark else '0.35'}"/>
-      <stop offset="100%" stop-color="{t['rim']}" stop-opacity="0"/>
-    </linearGradient>
+    return save_optimized_gif(frames_rgb, out_path, duration_ms=50, colors=256)
 
-    <radialGradient id="scope-glow-{theme_name}" cx="78%" cy="54%" r="36%">
-      <stop offset="0%" stop-color="{t['crimson']}" stop-opacity="{'0.16' if is_dark else '0.09'}"/>
-      <stop offset="55%" stop-color="{t['ice']}" stop-opacity="{'0.06' if is_dark else '0.04'}"/>
-      <stop offset="100%" stop-color="{t['crimson']}" stop-opacity="0"/>
-    </radialGradient>
 
-    <linearGradient id="sweep-grad-{theme_name}" x1="0" y1="0" x2="1" y2="0.6">
-      <stop offset="0%" stop-color="{t['crimson']}" stop-opacity="{'0.34' if is_dark else '0.22'}"/>
-      <stop offset="100%" stop-color="{t['crimson']}" stop-opacity="0"/>
-    </linearGradient>
+def render_console_gif(theme_name: str, m: dict[str, Any], out_path: Path) -> int:
+    """Render a 48-frame 16 FPS Animated Security Attestation Console & Live LED Analyzer GIF."""
+    t = THEMES[theme_name]
+    is_dark = t["is_dark"]
 
-    <linearGradient id="shield-fill-{theme_name}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{'#182030' if is_dark else '#ffffff'}"/>
-      <stop offset="100%" stop-color="{'#0a0e16' if is_dark else '#eef2f8'}"/>
-    </linearGradient>
+    W, H = 920, 256
+    S = 2
+    SW, SH = W * S, H * S
+    N_FRAMES = 48  # 3.0s seamless loop @ 16 FPS
 
-    <linearGradient id="shield-stroke-{theme_name}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{t['crimson']}"/>
-      <stop offset="55%" stop-color="{'#f8fafc' if is_dark else '#475569'}" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="{t['ice']}"/>
-    </linearGradient>
+    f_title = load_font("BeVietnamPro-Bold.ttf", 14 * S)
+    f_sans_sb = load_font("BeVietnamPro-Bold.ttf", 11 * S)
+    f_mono_b = load_font("JetBrainsMono-Bold.ttf", 11 * S)
+    f_mono_r = load_font("JetBrainsMono-Regular.ttf", 10 * S)
+    f_mono_sm = load_font("JetBrainsMono-Bold.ttf", 9 * S)
 
-    <pattern id="sec-grid-{theme_name}" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="{t['border']}" stroke-width="0.55" opacity="{'0.42' if is_dark else '0.50'}"/>
-    </pattern>
+    cr_col = hex_rgba(t["crimson"])[:3]
+    ic_col = hex_rgba(t["ice"])[:3]
+    em_col = hex_rgba(t["emerald"])[:3]
+    am_col = hex_rgba(t["amber"])[:3]
 
-    <radialGradient id="grid-fade-{theme_name}" cx="78%" cy="54%" r="48%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="sec-grid-mask-{theme_name}">
-      <rect x="0" y="0" width="{w}" height="{h}" fill="url(#grid-fade-{theme_name})"/>
-    </mask>
+    # Static Console + Right Capability Frame
+    base = Image.new("RGBA", (SW, SH), hex_rgba(t["panel_bot"], 255))
+    bd = ImageDraw.Draw(base, "RGBA")
 
-    <filter id="crimson-blur-{theme_name}" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="7"/>
-    </filter>
+    # Vertical gradient on right panel
+    pt = hex_rgba(t["panel_top"])[:3]
+    pb = hex_rgba(t["panel_bot"])[:3]
+    for y in range(0, SH, 2):
+        col = lerp_rgb(pt, pb, y / SH)
+        bd.line([(562 * S, y), (SW, y)], fill=(*col, 255), width=2)
 
-    <clipPath id="dclip-{theme_name}">
-      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
-    </clipPath>
-  </defs>
+    # Left terminal pane background + titlebar
+    bd.rectangle((0, 0, 562 * S, SH), fill=hex_rgba(t["console_bg"], 255))
+    bd.rectangle((0, 0, 562 * S, 35 * S), fill=hex_rgba(t["header_bg"], 255))
+    bd.line([(0, 35 * S), (562 * S, 35 * S)], fill=hex_rgba(t["border"], 255), width=S)
+    bd.line([(562 * S, 0), (562 * S, SH)], fill=hex_rgba(t["border"], 255), width=S)
 
-  <style>
-    .radar-sweep {{ transform-origin: {cx:.1f}px {cy:.1f}px; animation: radarSpin 11s linear infinite; }}
-    .cipher-ccw {{ transform-origin: {cx:.1f}px {cy:.1f}px; animation: spinCCW 36s linear infinite; }}
-    .pulse-live {{ animation: livePulse 2.8s ease-in-out infinite; }}
-    .blink-cur {{ animation: curBlink 1.15s steps(2, start) infinite; }}
-    @keyframes radarSpin {{
-      0% {{ transform: rotate(0deg); }}
-      100% {{ transform: rotate(360deg); }}
-    }}
-    @keyframes spinCCW {{
-      0% {{ transform: rotate(360deg); }}
-      100% {{ transform: rotate(0deg); }}
-    }}
-    @keyframes livePulse {{
-      0%, 100% {{ opacity: 0.42; }}
-      50% {{ opacity: 1; }}
-    }}
-    @keyframes curBlink {{
-      0%, 49% {{ opacity: 1; }}
-      50%, 100% {{ opacity: 0; }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .radar-sweep, .cipher-ccw, .pulse-live, .blink-cur {{ animation: none; }}
-    }}
-  </style>
+    # Specular top rim
+    for x in range(0, SW, 4):
+        u = x / SW
+        c = lerp_rgb(ic_col, em_col, u)
+        a = int(math.sin(u * math.pi) * (155 if is_dark else 120))
+        bd.line([(x, S), (x + 4, S)], fill=(*c, a), width=2 * S)
 
-  <g clip-path="url(#dclip-{theme_name})">
-    <!-- Base Matte Carbon / Archival Paper Canvas -->
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#dbg-{theme_name})"/>
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#sec-grid-{theme_name})" mask="url(#sec-grid-mask-{theme_name})"/>
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#scope-glow-{theme_name})"/>
+    # Minimal hardware dots & terminal title
+    bd.ellipse((17 * S, 14 * S, 24 * S, 21 * S), fill=(*cr_col, 255))
+    bd.ellipse((30 * S, 14 * S, 37 * S, 21 * S), fill=(*am_col, 255))
+    bd.ellipse((43 * S, 14 * S, 50 * S, 21 * S), fill=(*em_col, 255))
+    bd.text((64 * S, 11.5 * S), "k4z3x0r@sec-lab:~ — real-time attestation", font=f_mono_sm, fill=hex_rgba(t["ink_muted"], 255))
 
-    <!-- Top Specular Tactical Rim -->
-    <line x1="0" y1="1.2" x2="{w}" y2="1.2" stroke="url(#drim-{theme_name})" stroke-width="1.8"/>
+    # Static crisp terminal output lines (always readable from frame 0!)
+    bd.text((20 * S, 48 * S), "$", font=f_mono_b, fill=(*cr_col, 255))
+    bd.text((34 * S, 48 * S), "ssh-keygen -Y verify -n git k4z3x0r.sig", font=f_mono_b, fill=hex_rgba(t["ink"], 255))
 
-    <!-- TOP MACHINED CLASSIFICATION BAR -->
-    <rect x="0" y="1" width="{w}" height="40" fill="{t['header_bg']}" fill-opacity="0.88"/>
-    <line x1="0" y1="41" x2="{w}" y2="41" stroke="{t['border']}" stroke-width="1"/>
+    bd.text((20 * S, 68 * S), "[PASS]", font=f_mono_b, fill=(*em_col, 255))
+    bd.text((70 * S, 68 * S), 'Good "git" signature · Ed25519 hardware-bound key', font=f_mono_r, fill=hex_rgba(t["ink_soft"], 255))
 
-    <circle cx="24" cy="21" r="3.6" fill="{t['crimson']}" class="pulse-live"/>
-    <circle cx="24" cy="21" r="7.5" fill="{t['crimson']}" opacity="0.18" class="pulse-live"/>
-    <text x="38" y="24.5" fill="{t['ink']}" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="1.6">INFOSEC // SECURITY RESEARCH</text>
+    rel_display = m["latest_rel_tag"] or "SLSA-v1"
+    bd.text((20 * S, 86 * S), "[PASS]", font=f_mono_b, fill=(*em_col, 255))
+    bd.text((70 * S, 86 * S), f"SLSA Build Provenance · latest release {rel_display}", font=f_mono_r, fill=hex_rgba(t["ink_soft"], 255))
 
-    <!-- Verified Ed25519 Cryptographic Pill -->
-    <rect x="304" y="10.5" width="134" height="21" rx="4" fill="{t['emerald']}" fill-opacity="{'0.11' if is_dark else '0.09'}" stroke="{t['emerald']}" stroke-opacity="0.38" stroke-width="0.9"/>
-    <circle cx="316" cy="21" r="2.6" fill="{t['emerald']}"/>
-    <text x="325" y="24.3" fill="{t['emerald']}" font-family="{MONO_FONT}" font-size="9.2" font-weight="700" letter-spacing="0.8">ED25519 VERIFIED</text>
+    bd.text((20 * S, 113 * S), "$", font=f_mono_b, fill=(*cr_col, 255))
+    bd.text((34 * S, 113 * S), "readelf -h --live /usr/bin/k4z3x0r", font=f_mono_b, fill=hex_rgba(t["ink"], 255))
 
-    <text x="896" y="24.5" text-anchor="end" fill="{t['ink_muted']}" font-family="{MONO_FONT}" font-size="10" font-weight="600" letter-spacing="1.2">@{esc(m['login']).upper()} · {esc(m['location']).upper()}</text>
+    latest_str = f"{m['latest_repo']} @ {m['latest_sha']} · {m['latest_push_ict']}"
+    rows = [
+        ("LATEST", latest_str, hex_rgba(t["ink"], 255)),
+        ("DOMAINS", "Android DEX/ELF64 · iOS DNS/Proxy · Anti-Adblock", hex_rgba(t["ink_soft"], 255)),
+        ("ACTIVITY", f"{m['total_commits']:,} commits · {m['total_prs']:,} PRs · {m['active_days']}/365 days", hex_rgba(t["ink"], 255)),
+        ("IMPACT", f"{m['total_stars']:,} stars · {m['total_forks']:,} forks · {m['followers']:,} followers · {m['best_streak']}d", hex_rgba(t["ink_soft"], 255)),
+    ]
+    for idx, (k, v, vcol) in enumerate(rows):
+        ry = (134 + idx * 19) * S
+        bd.text((28 * S, ry), k, font=f_mono_b, fill=(*ic_col, 255))
+        bd.text((100 * S, ry), ":", font=f_mono_r, fill=hex_rgba(t["ink_muted"], 255))
+        bd.text((112 * S, ry), v, font=f_mono_r, fill=vcol)
 
-    <!-- RIGHT ZONE: Authentic Binary Magic-Byte Watermark + CRYPTANALYTIC AEGIS RADAR CORE -->
-    <g>
-      <!-- Subtle ELF / DEX / TLS / APK Hex Watermark -->
-{chr(10).join(hex_dump_svg)}
+    # Right panel headers & labels
+    rx0, rw = 588.0 * S, 296.0 * S
+    bd.text((rx0, 16 * S), "Security capability matrix", font=f_title, fill=hex_rgba(t["ink"], 255))
+    bd.line([(rx0, 42 * S), (rx0 + rw, 42 * S)], fill=hex_rgba(t["divider"], 255), width=S)
 
-      <!-- Subtle Crosshair Axis Lines -->
-      <line x1="{cx - 146:.1f}" y1="{cy:.1f}" x2="{cx + 146:.1f}" y2="{cy:.1f}" stroke="{t['border_hi']}" stroke-width="0.7" stroke-dasharray="3 5" opacity="0.65"/>
-      <line x1="{cx:.1f}" y1="{cy - 142:.1f}" x2="{cx:.1f}" y2="{cy + 142:.1f}" stroke="{t['border_hi']}" stroke-width="0.7" stroke-dasharray="3 5" opacity="0.65"/>
+    posture_rows = [
+        ("Binary & Bytecode RE", "ELF64 · DEX", 14, cr_col),
+        ("Network & DNS Defense", "MITM · Proxy", 14, ic_col),
+        ("Client & Web Evasion", "DOM · Streams", 13, am_col),
+        ("Supply-Chain Security", "SLSA · Ed25519", 15, em_col),
+    ]
+    for idx, (label, spec_txt, _, _) in enumerate(posture_rows):
+        py = (54 + idx * 33) * S
+        bd.text((rx0, py), label, font=f_sans_sb, fill=hex_rgba(t["ink_soft"], 255))
+        sw = bd.textlength(spec_txt, font=f_mono_sm)
+        bd.text((rx0 + rw - sw, py + 1 * S), spec_txt, font=f_mono_sm, fill=hex_rgba(t["ink_muted"], 255))
 
-      <!-- Outer Precision Telemetry Bezel -->
-      <circle cx="{cx:.1f}" cy="{cy:.1f}" r="127" fill="none" stroke="{t['border_hi']}" stroke-width="1"/>
-      <circle cx="{cx:.1f}" cy="{cy:.1f}" r="96" fill="none" stroke="{t['border']}" stroke-width="0.9"/>
-      <circle cx="{cx:.1f}" cy="{cy:.1f}" r="66" fill="none" stroke="{t['border']}" stroke-width="0.8" stroke-dasharray="2 4"/>
-{chr(10).join(ticks_svg)}
+    # Bottom right live language capsule + legend
+    bd.line([(rx0, 192 * S), (rx0 + rw, 192 * S)], fill=hex_rgba(t["divider"], 255), width=S)
+    langs = m["languages"]
+    cur_x = rx0
+    lg_gap = 3.0 * S
+    usable_w = rw - lg_gap * max(0, len(langs) - 1)
+    raw_ws = [max(12.0 * S, usable_w * (lg["pct"] / 100.0)) for lg in langs]
+    scale_f = usable_w / max(1.0, sum(raw_ws))
+    seg_ws = [sw * scale_f for sw in raw_ws]
+    inline_xs = [588.0 * S, 661.0 * S, 748.0 * S, 813.0 * S]
+    for idx, lg in enumerate(langs):
+        lname = lg["name"]
+        lpct = lg["pct"]
+        sw = seg_ws[idx] if idx < len(langs) - 1 else max(6.0 * S, (rx0 + rw) - cur_x)
+        lcol = hex_rgba(t["lang_palette"].get(lname, t["ink_muted"]), 255)
+        bd.rounded_rectangle((cur_x, 204 * S, cur_x + sw, 210.5 * S), radius=3 * S, fill=lcol)
+        cur_x += sw + lg_gap
 
-      <!-- Counter-Rotating Cryptographic Cipher Ring -->
-      <g class="cipher-ccw">
-        <circle cx="{cx:.1f}" cy="{cy:.1f}" r="106" fill="none" stroke="{t['ice']}" stroke-width="1.35" stroke-dasharray="26 16 8 22 44 18" opacity="{'0.55' if is_dark else '0.48'}"/>
-        <circle cx="{cx:.1f}" cy="{cy:.1f}" r="82" fill="none" stroke="{t['crimson']}" stroke-width="1.15" stroke-dasharray="14 28 32 18" opacity="{'0.62' if is_dark else '0.50'}"/>
-      </g>
+        short_n = "JS" if lname == "JavaScript" else lname
+        ix = inline_xs[idx] if idx < len(inline_xs) else rx0 + idx * 74 * S
+        bd.ellipse((ix, 224 * S, ix + 6 * S, 230 * S), fill=lcol)
+        bd.text((ix + 10 * S, 221.5 * S), f"{short_n} {lpct:.0f}%", font=f_mono_sm, fill=hex_rgba(t["ink_muted"], 255))
 
-      <!-- Live Tactical Threat-Scope Sweep Sector -->
-      <g class="radar-sweep">
-        <path d="{sweep_path}" fill="url(#sweep-grad-{theme_name})"/>
-        <line x1="{cx:.1f}" y1="{cy:.1f}" x2="{wx1:.1f}" y2="{wy1:.1f}" stroke="{t['crimson']}" stroke-width="1.6" stroke-linecap="round" opacity="0.92"/>
-      </g>
+    mask_round = Image.new("L", (SW, SH), 0)
+    ImageDraw.Draw(mask_round).rounded_rectangle((0, 0, SW - 1, SH - 1), radius=10 * S, fill=255)
 
-      <!-- Armored Hexagonal Aegis Shield Core -->
-      <polygon points="{hex_pts(48)}" fill="{t['crimson']}" opacity="{'0.18' if is_dark else '0.10'}" filter="url(#crimson-blur-{theme_name})"/>
-      <polygon points="{hex_pts(48)}" fill="url(#shield-fill-{theme_name})" stroke="url(#shield-stroke-{theme_name})" stroke-width="1.75" stroke-linejoin="miter"/>
-      <polygon points="{hex_pts(39)}" fill="none" stroke="{t['border_hi']}" stroke-width="0.85"/>
+    # Animated live command string typed cleanly across frames
+    live_cmd = f"watch -n 900 ./kaze-audit --target {m['latest_repo']} --verify"
+    spinner = ["|", "/", "-", "\\"]
+    n_segs = 16
+    seg_gap = 3.0 * S
+    seg_w = (rw - seg_gap * (n_segs - 1)) / n_segs
+    track_rgba = hex_rgba(t["bar_track"], 255)
+    bg_canvas_rgb = hex_rgba("#0d1117" if is_dark else "#ffffff")[:3]
 
-      <!-- Precision Geometric K4 Emblem Inside Aegis Shield -->
-      <g transform="translate({cx - 14.5:.1f}, {cy - 12.5:.1f})" fill="none" stroke="{t['ink']}" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter">
-        <path d="M 0 0 L 0 20 M 10 0 L 1 10 L 11 20"/>
-        <path d="M 25 20 L 25 0 L 16 13 L 29 13"/>
-      </g>
-      <text x="{cx:.1f}" y="{cy + 24:.1f}" text-anchor="middle" fill="{t['crimson']}" font-family="{MONO_FONT}" font-size="8.2" font-weight="700" letter-spacing="2.2">AEGIS</text>
+    frames_rgb: list[Image.Image] = []
+    for fi in range(N_FRAMES):
+        u = fi / N_FRAMES
+        theta = u * 2.0 * math.pi
+        frame = base.copy()
+        od = ImageDraw.Draw(frame, "RGBA")
 
-      <!-- 4 Cardinal Infosec Domain Markers Around Bezel -->
-      <!-- North: ELF / DEX -->
-      <rect x="{cx - 35:.1f}" y="{cy - 146:.1f}" width="70" height="17" rx="3" fill="{t['panel_top']}" stroke="{t['crimson']}" stroke-opacity="0.55" stroke-width="0.9"/>
-      <text x="{cx:.1f}" y="{cy - 134.5:.1f}" text-anchor="middle" fill="{t['ink']}" font-family="{MONO_FONT}" font-size="8.6" font-weight="700" letter-spacing="0.8">ELF · DEX</text>
+        # Animated top-right LIVE SYNC badge in terminal header
+        spin_ch = spinner[(fi // 3) % len(spinner)]
+        sync_lbl = f"[{spin_ch}] LIVE 15M"
+        sl_w = od.textlength(sync_lbl, font=f_mono_sm)
+        od.text((546 * S - sl_w, 12 * S), sync_lbl, font=f_mono_sm, fill=(*em_col, 255))
 
-      <!-- South: SLSA / SHA -->
-      <rect x="{cx - 39:.1f}" y="{cy + 130:.1f}" width="78" height="17" rx="3" fill="{t['panel_top']}" stroke="{t['emerald']}" stroke-opacity="0.55" stroke-width="0.9"/>
-      <text x="{cx:.1f}" y="{cy + 141.5:.1f}" text-anchor="middle" fill="{t['ink']}" font-family="{MONO_FONT}" font-size="8.6" font-weight="700" letter-spacing="0.8">SLSA · SHA</text>
+        # Animated top-right ACTIVE pulse on capability matrix
+        act_a = int(155 + 100 * (0.5 + 0.5 * math.sin(theta * 2.0)))
+        aw = od.textlength("LIVE TELEMETRY", font=f_mono_sm)
+        od.text((rx0 + rw - aw, 20 * S), "LIVE TELEMETRY", font=f_mono_sm, fill=(*cr_col, act_a))
 
-      <!-- West: EVASION -->
-      <rect x="{cx - 168:.1f}" y="{cy - 8.5:.1f}" width="58" height="17" rx="3" fill="{t['panel_top']}" stroke="{t['amber']}" stroke-opacity="0.55" stroke-width="0.9"/>
-      <text x="{cx - 139:.1f}" y="{cy + 3:.1f}" text-anchor="middle" fill="{t['ink']}" font-family="{MONO_FONT}" font-size="8.4" font-weight="700" letter-spacing="0.7">EVASION</text>
+        # Animated live-typing command on bottom prompt (types fast, holds readable, loops smoothly)
+        if fi < 28:
+            n_chars = int(((fi + 1) / 28.0) * len(live_cmd))
+        elif fi < 44:
+            n_chars = len(live_cmd)
+        else:
+            # Smooth clear fade before loop restart
+            n_chars = max(0, int(((48 - fi) / 4.0) * len(live_cmd)))
+        typed = live_cmd[:n_chars]
+        od.text((20 * S, 222 * S), "$", font=f_mono_b, fill=(*cr_col, 255))
+        od.text((34 * S, 222 * S), typed, font=f_mono_r, fill=hex_rgba(t["ink_soft"], 255))
+        cur_x_t = 34 * S + od.textlength(typed, font=f_mono_r) + 4 * S
+        if math.sin(theta * 3.0) >= -0.2 or fi < 28:
+            od.rectangle((cur_x_t, 223 * S, cur_x_t + 6.5 * S, 236 * S), fill=(*cr_col, 240))
 
-      <!-- East: DNS · TLS -->
-      <rect x="{cx + 110:.1f}" y="{cy - 8.5:.1f}" width="66" height="17" rx="3" fill="{t['panel_top']}" stroke="{t['ice']}" stroke-opacity="0.55" stroke-width="0.9"/>
-      <text x="{cx + 143:.1f}" y="{cy + 3:.1f}" text-anchor="middle" fill="{t['ink']}" font-family="{MONO_FONT}" font-size="8.4" font-weight="700" letter-spacing="0.7">DNS · TLS</text>
-    </g>
+        # Animated 16-segment Hardware LED Spectrum Bars (live subtle modulation on top segments)
+        for idx, (_, _, base_filled, col) in enumerate(posture_rows):
+            py = (54 + idx * 33) * S
+            wave = math.sin(theta * 2.0 + idx * 1.45)
+            mod = 1 if wave > 0.35 else (-1 if wave < -0.55 else 0)
+            filled = max(11, min(n_segs, base_filled + mod))
+            for s in range(n_segs):
+                sx = rx0 + s * (seg_w + seg_gap)
+                if s < filled:
+                    alpha = 245 if s >= filled - 2 else 185
+                    od.rounded_rectangle((sx, py + 17 * S, sx + seg_w, py + 23 * S), radius=1.5 * S, fill=(*col, alpha))
+                else:
+                    od.rounded_rectangle((sx, py + 17 * S, sx + seg_w, py + 23 * S), radius=1.5 * S, fill=track_rgba)
 
-    <!-- LEFT ZONE: SECURITY RESEARCHER CREDENTIAL -->
-    <g>
-      <!-- Hero Name -->
-      <text x="40" y="96" fill="{t['ink']}" font-family="{DISPLAY_FONT}" font-size="36" font-weight="700" letter-spacing="-1.0">{esc(m['name'])}</text>
+        out_rgba = Image.new("RGBA", (SW, SH), (*bg_canvas_rgb, 255))
+        out_rgba.paste(frame, (0, 0), mask_round)
+        ImageDraw.Draw(out_rgba).rounded_rectangle(
+            (0, 0, SW - 1, SH - 1),
+            radius=10 * S,
+            outline=hex_rgba(t["border"], 255),
+            width=S,
+        )
+        down = out_rgba.convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
+        frames_rgb.append(down)
 
-      <!-- Unmistakable Infosec Specialization Subtitle -->
-      <text x="40" y="124" fill="{t['crimson']}" font-family="{SANS_FONT}" font-size="14" font-weight="600" letter-spacing="0.1">Information Security · Reverse Engineering · Network Defense</text>
+    return save_optimized_gif(frames_rgb, out_path, duration_ms=62, colors=128)
 
-      <!-- Signature Terminal Prompt Bio -->
-      <rect x="40" y="142" width="464" height="32" rx="6" fill="{t['console_bg']}" stroke="{t['border']}" stroke-width="1"/>
-      <text x="54" y="162.5" fill="{t['crimson']}" font-family="{MONO_FONT}" font-size="12.5" font-weight="700">$</text>
-      <text x="69" y="162.5" fill="{t['ink_soft']}" font-family="{MONO_FONT}" font-size="12.5" font-weight="500">{esc(m['bio'])}</text>
-      <rect x="245" y="152" width="7" height="13" fill="{t['crimson']}" class="blink-cur"/>
-      <text x="492" y="162" text-anchor="end" fill="{t['ink_faint']}" font-family="{MONO_FONT}" font-size="9.5" font-weight="600">UID:0xK4</text>
 
-      <!-- Section Micro-Label -->
-      <text x="40" y="201" fill="{t['ink_muted']}" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" letter-spacing="1.4">CORE SECURITY DISCIPLINES</text>
-
-      <!-- 2x2 Core Security Discipline Plates -->
-{chr(10).join(disc_svg)}
-
-      <!-- Bottom Divider + Live Telemetry -->
-      <line x1="40" y1="322" x2="504" y2="322" stroke="{t['divider']}" stroke-width="1"/>
-{chr(10).join(stats_svg)}
-    </g>
-
-    <!-- Precision Machined Corner Registration Brackets (framing main body below header bar) -->
-{corner_brackets(w, h, t['bracket'], pad=11.0, arm=9.0, op=0.42, top_y=52.0)}
-  </g>
-
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="{t['border']}" stroke-width="1"/>
-</svg>
-'''
-
+# ══════════════════════════════════════════════════════════════════════════════
+# CLICKABLE DUAL-THEME SVG ARSENAL CASE-FILES & CONNECT DOCK
+# ══════════════════════════════════════════════════════════════════════════════
 
 def arsenal_icon_svg(icon: str, color: str) -> str:
     if icon == "shield_net":
@@ -681,13 +1316,13 @@ def arsenal_icon_svg(icon: str, color: str) -> str:
 
 
 def build_arsenal_card_svg(theme_name: str, spec: dict[str, Any], m: dict[str, Any]) -> str:
-    """Machined tactical case-file repository plate (clickable in README)."""
     t = THEMES[theme_name]
     is_dark = t["is_dark"]
     accent = t[spec["accent_key"]]
-    repo_info = m["repo_map"].get(spec["repo"], {})
-    stars = int(repo_info.get("stargazerCount", 0))
-    forks = int(repo_info.get("forkCount", 0))
+    info = m["repo_summary"].get(spec["repo"], {})
+    stars = int(info.get("stars", 0))
+    forks = int(info.get("forks", 0))
+    rel_tag = str(info.get("release") or "")
 
     is_large = spec["size"] == "large"
     w, h = (452, 162) if is_large else (298, 144)
@@ -695,18 +1330,22 @@ def build_arsenal_card_svg(theme_name: str, spec: dict[str, Any], m: dict[str, A
     slug = spec["slug"]
     pad = 20 if is_large else 16
 
-    # Micro security tags in bottom-left
     tags_svg: list[str] = []
     tx = float(pad)
-    for tag in spec["tags"]:
-        tw = max(32.0, len(tag) * 6.4 + 14.0)
+    display_tags = list(spec["tags"])
+    if rel_tag and is_large:
+        display_tags = [rel_tag] + display_tags[:2]
+    for i_t, tag in enumerate(display_tags):
+        tw = max(32.0, len(tag) * 6.3 + 14.0)
+        is_rel = (i_t == 0 and rel_tag and is_large)
+        stroke_c = accent if is_rel else t["tag_stroke"]
+        ink_c = accent if is_rel else t["ink_soft"]
         tags_svg.append(
-            f'    <rect x="{tx:.1f}" y="{h - 36}" width="{tw:.1f}" height="20" rx="4" fill="{t["tag_bg"]}" stroke="{t["tag_stroke"]}" stroke-width="0.9"/>\n'
-            f'    <text x="{tx + tw / 2.0:.1f}" y="{h - 22.8}" text-anchor="middle" fill="{t["ink_soft"]}" font-family="{MONO_FONT}" font-size="9.2" font-weight="600">{esc(tag)}</text>'
+            f'    <rect x="{tx:.1f}" y="{h - 36}" width="{tw:.1f}" height="20" rx="4" fill="{t["tag_bg"]}" stroke="{stroke_c}" stroke-opacity="{"0.60" if is_rel else "1"}" stroke-width="0.9"/>\n'
+            f'    <text x="{tx + tw / 2.0:.1f}" y="{h - 22.8}" text-anchor="middle" fill="{ink_c}" font-family="{MONO_FONT_SVG}" font-size="9.2" font-weight="600">{esc(tag)}</text>'
         )
         tx += tw + 6.0
 
-    # Subtle schematic blueprint overlay on right side of large cards
     blueprint_svg = ""
     if is_large:
         if spec["icon"] == "shield_net":
@@ -735,7 +1374,7 @@ def build_arsenal_card_svg(theme_name: str, spec: dict[str, Any], m: dict[str, A
             f'      <circle cx="3" cy="3" r="1.7"/><circle cx="9.5" cy="3" r="1.7"/><circle cx="6.25" cy="10.5" r="1.7"/>\n'
             f'      <path d="M 3 4.8 C 3 7.2 6.25 7.2 6.25 8.8 M 9.5 4.8 C 9.5 7.2 6.25 7.2 6.25 8.8"/>\n'
             f'    </g>\n'
-            f'    <text x="{w - 31}" y="{h - 21.5}" fill="{t["ink_sub"]}" font-family="{MONO_FONT}" font-size="10.8" font-weight="600">{forks}</text>'
+            f'    <text x="{w - 31}" y="{h - 21.5}" fill="{t["ink_sub"]}" font-family="{MONO_FONT_SVG}" font-size="10.8" font-weight="600">{forks}</text>'
         )
 
     title_fs = 16.2 if is_large else 13.8
@@ -763,210 +1402,45 @@ def build_arsenal_card_svg(theme_name: str, spec: dict[str, Any], m: dict[str, A
     </clipPath>
   </defs>
 
+  <style>
+    .led-live {{ animation: ledPulse 3s ease-in-out infinite; }}
+    @keyframes ledPulse {{ 0%, 100% {{ opacity: 0.45; }} 50% {{ opacity: 1; }} }}
+    @media (prefers-reduced-motion: reduce) {{ .led-live {{ animation: none; }} }}
+  </style>
+
   <g clip-path="url(#aclip-{slug}-{theme_name})">
     <rect x="0" y="0" width="{w}" height="{h}" fill="url(#abg-{slug}-{theme_name})"/>
     <rect x="0" y="0" width="{w}" height="{h}" fill="url(#aglow-{slug}-{theme_name})"/>
-
-    <!-- Machined Left Accent Rail -->
     <rect x="0" y="0" width="3.2" height="{h}" fill="{accent}"/>
 {blueprint_svg}
 
-    <!-- Tactical Icon Box -->
     <rect x="{pad}" y="{19 if is_large else 16}" width="34" height="34" rx="6" fill="{accent}" fill-opacity="{'0.11' if is_dark else '0.09'}" stroke="{accent}" stroke-opacity="0.34" stroke-width="1"/>
     <g transform="translate({pad + 5}, {24 if is_large else 21})">
       {arsenal_icon_svg(spec['icon'], accent)}
     </g>
 
-    <!-- Case Code + Repo Title + Domain -->
-    <text x="{text_x}" y="{title_y}" fill="{t['ink']}" font-family="{DISPLAY_FONT}" font-size="{title_fs}" font-weight="700" letter-spacing="-0.25">{esc(spec['display_name'])}</text>
-    <text x="{text_x}" y="{domain_y}" fill="{accent}" font-family="{MONO_FONT}" font-size="9.4" font-weight="700" letter-spacing="0.9">{esc(spec['code'])} // {esc(spec['domain'])}</text>
+    <text x="{text_x}" y="{title_y}" fill="{t['ink']}" font-family="{DISPLAY_FONT_SVG}" font-size="{title_fs}" font-weight="700" letter-spacing="-0.25">{esc(spec['display_name'])}</text>
+    <circle cx="{text_x + 3}" cy="{domain_y - 3.2}" r="2.3" fill="{accent}" class="led-live"/>
+    <text x="{text_x + 10}" y="{domain_y}" fill="{accent}" font-family="{MONO_FONT_SVG}" font-size="9.4" font-weight="700" letter-spacing="0.85">{esc(spec['code'])} // {esc(spec['domain'])}</text>
 
-    <!-- Open-Link Tactical Chevron -->
-    <g transform="translate({w - 26}, {20 if is_large else 17})" fill="none" stroke="{t['ink_muted']}" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter">
+    <g transform="translate({w - 26}, {20 if is_large else 17})" fill="none" stroke="{t['ink_muted']}" stroke-width="1.4" stroke-linecap="square">
       <path d="M 2 9 L 9 2 M 3.5 2 L 9 2 L 9 7.5"/>
     </g>
 
-    <!-- Description -->
-    <text x="{pad}" y="{d1_y}" fill="{t['ink_sub']}" font-family="{SANS_FONT}" font-size="{desc_fs}" font-weight="400">{esc(spec['line1'])}</text>
-    <text x="{pad}" y="{d2_y}" fill="{t['ink_sub']}" font-family="{SANS_FONT}" font-size="{desc_fs}" font-weight="400">{esc(spec['line2'])}</text>
+    <text x="{pad}" y="{d1_y}" fill="{t['ink_sub']}" font-family="{SANS_FONT_SVG}" font-size="{desc_fs}">{esc(spec['line1'])}</text>
+    <text x="{pad}" y="{d2_y}" fill="{t['ink_sub']}" font-family="{SANS_FONT_SVG}" font-size="{desc_fs}">{esc(spec['line2'])}</text>
 
-    <!-- Footer Divider + Tags + Live Stars/Forks -->
     <line x1="{pad}" y1="{h - 44}" x2="{w - pad}" y2="{h - 44}" stroke="{t['divider']}" stroke-width="1"/>
 {chr(10).join(tags_svg)}
 
     <g transform="translate({star_x - 15}, {h - 32.5})">
       <polygon points="6,0.8 7.6,4.2 11.4,4.7 8.6,7.3 9.3,11.0 6,9.2 2.7,11.0 3.4,7.3 0.6,4.7 4.4,4.2" fill="{t['amber']}"/>
     </g>
-    <text x="{star_x}" y="{h - 21.5}" fill="{t['ink']}" font-family="{MONO_FONT}" font-size="10.8" font-weight="700">{stars}</text>
+    <text x="{star_x}" y="{h - 21.5}" fill="{t['ink']}" font-family="{MONO_FONT_SVG}" font-size="10.8" font-weight="700">{stars}</text>
 {fork_svg}
   </g>
 
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="{rx}" fill="none" stroke="{t['border']}" stroke-width="1"/>
-</svg>
-'''
-
-
-def build_secops_console_svg(theme_name: str, m: dict[str, Any]) -> str:
-    """Piece 3: Authentic Infosec Verification Terminal & Posture Matrix (ZERO generic charts!)."""
-    t = THEMES[theme_name]
-    is_dark = t["is_dark"]
-    w, h = 920, 248
-
-    # Right panel: Segmented LED-style Security Posture Bars (16 discrete tactical segments per row)
-    rx0 = 588.0
-    rw = 296.0
-    posture_rows = [
-        ("Binary & Bytecode RE", "ELF64 · DEX", 15, t["crimson"]),
-        ("Network & DNS Defense", "MITM · Proxy", 15, t["ice"]),
-        ("Client & Web Evasion", "DOM · Streams", 14, t["amber"]),
-        ("Supply-Chain Security", "SLSA · Ed25519", 16, t["emerald"]),
-    ]
-    posture_svg: list[str] = []
-    n_segs = 16
-    seg_gap = 3.0
-    seg_w = (rw - seg_gap * (n_segs - 1)) / n_segs
-    for idx, (label, spec_txt, filled, color) in enumerate(posture_rows):
-        py = 68.0 + idx * 32.0
-        posture_svg.append(
-            f'      <text x="{rx0:.1f}" y="{py:.1f}" fill="{t["ink_soft"]}" font-family="{SANS_FONT}" font-size="11" font-weight="600">{esc(label)}</text>\n'
-            f'      <text x="{rx0 + rw:.1f}" y="{py:.1f}" text-anchor="end" fill="{t["ink_muted"]}" font-family="{MONO_FONT}" font-size="9.5" font-weight="600">{esc(spec_txt)}</text>'
-        )
-        for s in range(n_segs):
-            sx = rx0 + s * (seg_w + seg_gap)
-            is_lit = s < filled
-            fill_c = color if is_lit else t["bar_track"]
-            fill_op = ("0.90" if s >= filled - 2 else "0.72") if is_lit else "1.0"
-            posture_svg.append(
-                f'      <rect x="{sx:.1f}" y="{py + 6.5:.1f}" width="{seg_w:.1f}" height="5.5" rx="1.2" fill="{fill_c}" fill-opacity="{fill_op}"/>'
-            )
-
-    # Compact live language spectrum strip at bottom of right panel
-    langs = m["languages"]
-    lang_segs: list[str] = []
-    lang_inline: list[str] = []
-    cur_x = rx0
-    lg_gap = 2.5
-    usable_w = rw - lg_gap * max(0, len(langs) - 1)
-    raw_ws = [max(10.0, usable_w * (lg["pct"] / 100.0)) for lg in langs]
-    scale_f = usable_w / max(1.0, sum(raw_ws))
-    seg_ws = [sw * scale_f for sw in raw_ws]
-    for idx, lg in enumerate(langs):
-        lname = lg["name"]
-        lpct = lg["pct"]
-        sw = seg_ws[idx] if idx < len(langs) - 1 else max(6.0, (rx0 + rw) - cur_x)
-        lcolor = t["lang_palette"].get(lname, t["ink_muted"])
-        lang_segs.append(
-            f'      <rect x="{cur_x:.1f}" y="206" width="{sw:.1f}" height="5.5" rx="2.5" fill="{lcolor}"/>'
-        )
-        cur_x += sw + lg_gap
-
-        short_name = "JS" if lname == "JavaScript" else lname
-        inline_xs = [588.0, 661.0, 748.0, 813.0]
-        ix = inline_xs[idx] if idx < len(inline_xs) else rx0 + idx * 74.0
-        lang_inline.append(
-            f'      <circle cx="{ix + 3.5:.1f}" cy="224" r="3" fill="{lcolor}"/>\n'
-            f'      <text x="{ix + 11:.1f}" y="227.5" fill="{t["ink_muted"]}" font-family="{MONO_FONT}" font-size="9.4" font-weight="600">{esc(short_name)} {lpct:.0f}%</text>'
-        )
-
-    return f'''<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="K4Z3X0R Security Attestation Console &amp; Defensive Capability Matrix">
-  <title>K4Z3X0R — Cryptographic Attestation Console &amp; Capability Matrix</title>
-  <defs>
-    <linearGradient id="sbg-{theme_name}" x1="0" y1="0" x2="0.6" y2="1">
-      <stop offset="0%" stop-color="{t['panel_top']}"/>
-      <stop offset="100%" stop-color="{t['panel_bot']}"/>
-    </linearGradient>
-    <linearGradient id="srim-{theme_name}" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t['crimson']}" stop-opacity="0"/>
-      <stop offset="30%" stop-color="{t['ice']}" stop-opacity="{'0.55' if is_dark else '0.45'}"/>
-      <stop offset="72%" stop-color="{t['emerald']}" stop-opacity="{'0.50' if is_dark else '0.38'}"/>
-      <stop offset="100%" stop-color="{t['rim']}" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="sclip-{theme_name}">
-      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
-    </clipPath>
-  </defs>
-
-  <style>
-    .term-cur {{ animation: curFade 1.15s steps(2, start) infinite; }}
-    @keyframes curFade {{
-      0%, 49% {{ opacity: 1; }}
-      50%, 100% {{ opacity: 0; }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .term-cur {{ animation: none; }}
-    }}
-  </style>
-
-  <g clip-path="url(#sclip-{theme_name})">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#sbg-{theme_name})"/>
-    <line x1="0" y1="1.2" x2="{w}" y2="1.2" stroke="url(#srim-{theme_name})" stroke-width="1.5"/>
-
-    <!-- LEFT PANEL: LIVE SECURITY VERIFICATION CONSOLE -->
-    <rect x="0" y="1" width="562" height="{h - 2}" fill="{t['console_bg']}"/>
-    <rect x="0" y="1" width="562" height="34" fill="{t['header_bg']}"/>
-    <line x1="0" y1="35" x2="562" y2="35" stroke="{t['border']}" stroke-width="1"/>
-
-    <!-- Minimal Hardware Window Status Indicators -->
-    <circle cx="20" cy="18" r="3.2" fill="{t['crimson']}"/>
-    <circle cx="33" cy="18" r="3.2" fill="{t['amber']}"/>
-    <circle cx="46" cy="18" r="3.2" fill="{t['emerald']}"/>
-    <text x="64" y="21.5" fill="{t['ink_muted']}" font-family="{MONO_FONT}" font-size="10" font-weight="600">k4z3x0r@sec-lab:~ — attestation &amp; telemetry</text>
-    <text x="544" y="21.5" text-anchor="end" fill="{t['emerald']}" font-family="{MONO_FONT}" font-size="9.2" font-weight="700">VERIFIED</text>
-
-    <!-- Terminal Command 1: Cryptographic Attestation -->
-    <text x="20" y="59" fill="{t['crimson']}" font-family="{MONO_FONT}" font-size="11" font-weight="700">$</text>
-    <text x="33" y="59" fill="{t['ink']}" font-family="{MONO_FONT}" font-size="11" font-weight="600">ssh-keygen -Y verify -n git k4z3x0r.sig</text>
-
-    <text x="20" y="79" fill="{t['emerald']}" font-family="{MONO_FONT}" font-size="10.6" font-weight="700">[PASS]</text>
-    <text x="68" y="79" fill="{t['ink_soft']}" font-family="{MONO_FONT}" font-size="10.6">Good "git" signature · Ed25519 hardware-bound key</text>
-
-    <text x="20" y="97" fill="{t['emerald']}" font-family="{MONO_FONT}" font-size="10.6" font-weight="700">[PASS]</text>
-    <text x="68" y="97" fill="{t['ink_soft']}" font-family="{MONO_FONT}" font-size="10.6">SLSA Build Provenance &amp; SHA-256 checksum artifacts</text>
-
-    <!-- Terminal Command 2: Live Profile Inspection -->
-    <text x="20" y="124" fill="{t['crimson']}" font-family="{MONO_FONT}" font-size="11" font-weight="700">$</text>
-    <text x="33" y="124" fill="{t['ink']}" font-family="{MONO_FONT}" font-size="11" font-weight="600">readelf -h --profile /usr/bin/k4z3x0r</text>
-
-    <text x="28" y="145" fill="{t['ice']}" font-family="{MONO_FONT}" font-size="10.5" font-weight="600">FOCUS</text>
-    <text x="98" y="145" fill="{t['ink_muted']}" font-family="{MONO_FONT}" font-size="10.5">:</text>
-    <text x="110" y="145" fill="{t['ink_soft']}" font-family="{MONO_FONT}" font-size="10.5">InfoSec · Android DEX/ELF64 · iOS DNS/Proxy</text>
-
-    <text x="28" y="163" fill="{t['ice']}" font-family="{MONO_FONT}" font-size="10.5" font-weight="600">HARDENING</text>
-    <text x="98" y="163" fill="{t['ink_muted']}" font-family="{MONO_FONT}" font-size="10.5">:</text>
-    <text x="110" y="163" fill="{t['ink_soft']}" font-family="{MONO_FONT}" font-size="10.5">Non-root Patching · Zero-PII · Anti-Adblock</text>
-
-    <text x="28" y="181" fill="{t['ice']}" font-family="{MONO_FONT}" font-size="10.5" font-weight="600">ACTIVITY</text>
-    <text x="98" y="181" fill="{t['ink_muted']}" font-family="{MONO_FONT}" font-size="10.5">:</text>
-    <text x="110" y="181" fill="{t['ink']}" font-family="{MONO_FONT}" font-size="10.5" font-weight="600">{m['total_commits']:,} commits · {m['total_prs']:,} PRs · {m['active_days']}/365 active days</text>
-
-    <text x="28" y="199" fill="{t['ice']}" font-family="{MONO_FONT}" font-size="10.5" font-weight="600">IMPACT</text>
-    <text x="98" y="199" fill="{t['ink_muted']}" font-family="{MONO_FONT}" font-size="10.5">:</text>
-    <text x="110" y="199" fill="{t['ink_soft']}" font-family="{MONO_FONT}" font-size="10.5">{m['total_stars']:,} stars · {m['total_forks']:,} forks · {m['followers']:,} followers · streak {m['best_streak']}d</text>
-
-    <!-- Active Prompt Cursor -->
-    <text x="20" y="227" fill="{t['crimson']}" font-family="{MONO_FONT}" font-size="11" font-weight="700">$</text>
-    <text x="33" y="227" fill="{t['ink_muted']}" font-family="{MONO_FONT}" font-size="10.6">awaiting next target...</text>
-    <rect x="176" y="217" width="6.5" height="12.5" fill="{t['crimson']}" class="term-cur"/>
-
-    <!-- Vertical Hardware Seam -->
-    <line x1="562" y1="0" x2="562" y2="{h}" stroke="{t['border']}" stroke-width="1"/>
-
-    <!-- RIGHT PANEL: CAPABILITY MATRIX & LIVE CODEBASE -->
-    <g>
-      <text x="{rx0:.1f}" y="31" fill="{t['ink']}" font-family="{DISPLAY_FONT}" font-size="14.2" font-weight="700" letter-spacing="-0.2">Security capability matrix</text>
-      <text x="{rx0 + rw:.1f}" y="31" text-anchor="end" fill="{t['crimson']}" font-family="{MONO_FONT}" font-size="9.4" font-weight="700">ACTIVE</text>
-      <line x1="{rx0:.1f}" y1="43" x2="{rx0 + rw:.1f}" y2="43" stroke="{t['divider']}" stroke-width="1"/>
-
-{chr(10).join(posture_svg)}
-
-      <!-- Live Codebase Language Spectrum -->
-      <line x1="{rx0:.1f}" y1="192" x2="{rx0 + rw:.1f}" y2="192" stroke="{t['divider']}" stroke-width="1"/>
-{chr(10).join(lang_segs)}
-{chr(10).join(lang_inline)}
-    </g>
-  </g>
-
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="{t['border']}" stroke-width="1"/>
 </svg>
 '''
 
@@ -1024,8 +1498,8 @@ def build_link_pill(theme_name: str, spec: dict[str, str]) -> str:
       {link_icon_svg(spec['icon'], accent)}
     </g>
 
-    <text x="54" y="24.5" fill="{t['ink']}" font-family="{DISPLAY_FONT}" font-size="12.6" font-weight="700">{esc(spec['label'])}</text>
-    <text x="54" y="38.5" fill="{t['ink_muted']}" font-family="{MONO_FONT}" font-size="8.9" font-weight="500">{esc(spec['sub'])}</text>
+    <text x="54" y="24.5" fill="{t['ink']}" font-family="{DISPLAY_FONT_SVG}" font-size="12.6" font-weight="700">{esc(spec['label'])}</text>
+    <text x="54" y="38.5" fill="{t['ink_muted']}" font-family="{MONO_FONT_SVG}" font-size="8.9" font-weight="500">{esc(spec['sub'])}</text>
 
     <g transform="translate({w - 21}, 21)" fill="none" stroke="{t['ink_muted']}" stroke-width="1.35" stroke-linecap="square">
       <path d="M 1.5 7.5 L 7.5 1.5 M 3.5 1.5 L 7.5 1.5 L 7.5 5.5"/>
@@ -1038,41 +1512,74 @@ def build_link_pill(theme_name: str, spec: dict[str, str]) -> str:
 
 
 def main() -> None:
-    root = Path(__file__).resolve().parents[2]
-    assets = root / "assets"
+    parser = argparse.ArgumentParser(description="Render K4Z3X0R real-time cinema GIFs & SVGs.")
+    parser.add_argument("--force", action="store_true", help="Always rebuild even if telemetry hash is unchanged.")
+    args = parser.parse_args()
+
+    assets = REPO_ROOT / "assets"
     assets.mkdir(exist_ok=True)
 
     data = fetch_github_data()
     metrics = compute_metrics(data)
 
-    written = 0
+    # Smart zero-spam real-time diff check
+    prev_hash = ""
+    if STATE_FILE.is_file():
+        try:
+            prev_hash = json.loads(STATE_FILE.read_text(encoding="utf-8")).get("state_hash", "")
+        except Exception:
+            prev_hash = ""
+
+    required_gifs = [
+        assets / "cinema-dark.gif",
+        assets / "cinema-light.gif",
+        assets / "console-dark.gif",
+        assets / "console-light.gif",
+    ]
+    all_exist = all(p.is_file() for p in required_gifs)
+
+    if not args.force and prev_hash == metrics["state_hash"] and all_exist:
+        print(f"UNCHANGED: Live telemetry hash {metrics['state_hash']} matches; skipping rebuild.")
+        return
+
+    sizes: dict[str, int] = {}
+    svg_count = 0
     for theme_name in ("dark", "light"):
-        (assets / f"dossier-{theme_name}.svg").write_text(
-            build_dossier_svg(theme_name, metrics), encoding="utf-8"
-        )
-        written += 1
+        c_path = assets / f"cinema-{theme_name}.gif"
+        sizes[c_path.name] = render_cinema_gif(theme_name, metrics, c_path)
+
+        t_path = assets / f"console-{theme_name}.gif"
+        sizes[t_path.name] = render_console_gif(theme_name, metrics, t_path)
 
         for repo_spec in ARSENAL_REPOS:
             (assets / f"card-{repo_spec['slug']}-{theme_name}.svg").write_text(
                 build_arsenal_card_svg(theme_name, repo_spec, metrics), encoding="utf-8"
             )
-            written += 1
-
-        (assets / f"secops-{theme_name}.svg").write_text(
-            build_secops_console_svg(theme_name, metrics), encoding="utf-8"
-        )
-        written += 1
+            svg_count += 1
 
         for link in LINKS:
             (assets / f"link-{link['slug']}-{theme_name}.svg").write_text(
                 build_link_pill(theme_name, link), encoding="utf-8"
             )
-            written += 1
+            svg_count += 1
 
+    STATE_FILE.write_text(
+        json.dumps(
+            {
+                "state_hash": metrics["state_hash"],
+                "metrics": metrics["fingerprint_obj"],
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    gif_report = ", ".join(f"{k}={v / 1024:.0f}KB" for k, v in sizes.items())
     print(
-        f"OK: Generated {written} Tactical Infosec Dossier SVGs for {OWNER} "
-        f"({metrics['total_contributions']:,} ops, {metrics['total_stars']} stars, "
-        f"{metrics['total_forks']} forks, {metrics['followers']} followers)."
+        f"OK: Generated 4 animated GIFs ({gif_report}) & {svg_count} SVGs for {OWNER} "
+        f"[hash={metrics['state_hash']} · latest={metrics['latest_repo']}@{metrics['latest_sha']}]."
     )
 
 

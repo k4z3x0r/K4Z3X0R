@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/dossier-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/dossier-light.svg" />
-    <img src="assets/dossier-dark.svg" width="100%" alt="Nguyễn Ngọc Anh Tú (k4z3x0r) — Information Security, Reverse Engineering & Network Defense" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cinema-dark.gif" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/cinema-light.gif" />
+    <img src="assets/cinema-dark.gif" width="100%" alt="Nguyễn Ngọc Anh Tú (k4z3x0r) — Real-Time 3D Infosec Aegis Command Dossier" />
   </picture>
 </div>
 
@@ -16,9 +16,9 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/secops-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/secops-light.svg" />
-    <img src="assets/secops-dark.svg" width="100%" alt="k4z3x0r — Cryptographic Attestation Console & Security Capability Matrix" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/console-dark.gif" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/console-light.gif" />
+    <img src="assets/console-dark.gif" width="100%" alt="k4z3x0r — Live Animated Security Attestation Console & LED Capability Matrix" />
   </picture>
 </div>
 

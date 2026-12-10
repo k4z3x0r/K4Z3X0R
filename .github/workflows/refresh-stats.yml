@@ -1,18 +1,24 @@
-name: Refresh Profile Telemetry
+name: Real-Time Profile Telemetry
 
 on:
   schedule:
-    # Once daily at 00:15 UTC — commits only when live activity, stars, or languages change
-    - cron: "15 0 * * *"
+    # Real-time sync every 15 minutes — commits ONLY when live stars, forks, followers, releases, or commits change
+    - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Force rebuild of all animated GIFs & SVGs even if metrics are unchanged"
+        type: boolean
+        default: false
   push:
     branches: ["main"]
     paths:
       - ".github/scripts/render_profile.py"
+      - ".github/fonts/**"
 
 concurrency:
-  group: refresh-profile-telemetry
-  cancel-in-progress: false
+  group: realtime-profile-telemetry
+  cancel-in-progress: true
 
 jobs:
   refresh:
@@ -27,20 +33,28 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Render Tactical Infosec Dossier SVGs from live GitHub GraphQL
+      - name: Install Pillow renderer dependency
+        run: python -m pip install --disable-pip-version-check --quiet pillow
+
+      - name: Render real-time 3D Infosec GIFs & dual-theme SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python .github/scripts/render_profile.py
+        run: |
+          if [ "${{ inputs.force }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; then
+            python .github/scripts/render_profile.py --force
+          else
+            python .github/scripts/render_profile.py
+          fi
 
-      - name: Commit only on real telemetry or asset changes
+      - name: Commit & push only on real live telemetry changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/
+          git add assets/ .github/telemetry_state.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore(profile): refresh live Infosec Dossier telemetry [skip ci]"
+            git commit -m "chore(telemetry): sync live Infosec cinema & stats [skip ci]"
             git pull --rebase origin main
             git push origin main
           else
-            echo "No telemetry changes detected; skipping commit."
+            echo "No real-time telemetry delta; skipping commit."
           fi

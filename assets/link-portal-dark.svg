@@ -2,8 +2,8 @@
   <title>Portal</title>
   <defs>
     <linearGradient id="lbg-portal-dark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0d1119"/>
-      <stop offset="100%" stop-color="#090c12"/>
+      <stop offset="0%" stop-color="#0d111a"/>
+      <stop offset="100%" stop-color="#090c13"/>
     </linearGradient>
     <clipPath id="lclip-portal-dark">
       <rect x="0.5" y="0.5" width="217" height="51" rx="8"/>
@@ -27,5 +27,5 @@
     </g>
   </g>
 
-  <rect x="0.5" y="0.5" width="217" height="51" rx="8" fill="none" stroke="#1d2534" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="217" height="51" rx="8" fill="none" stroke="#1d2636" stroke-width="1"/>
 </svg>

@@ -1,0 +1,67 @@
+{
+  "state_hash": "03f6559127ffc869",
+  "metrics": {
+    "total_contributions": 1996,
+    "total_commits": 1634,
+    "total_prs": 274,
+    "total_stars": 167,
+    "total_forks": 46,
+    "followers": 78,
+    "active_days": 196,
+    "best_streak": 143,
+    "latest_repo": "kazexor-patches",
+    "latest_sha": "ecdb470",
+    "latest_push_iso": "2026-12-10T21:06:31Z",
+    "latest_rel_tag": "v1.100.0",
+    "repos": {
+      "NguyenNgocAnhTu": {
+        "stars": 74,
+        "forks": 20,
+        "release": "v3.2.6-apex",
+        "sha": "5729353"
+      },
+      "kazexor-patches": {
+        "stars": 38,
+        "forks": 7,
+        "release": "v1.100.0",
+        "sha": "ecdb470"
+      },
+      "bypass-webfilm": {
+        "stars": 18,
+        "forks": 8,
+        "release": "v5.0.0",
+        "sha": "1cb5047"
+      },
+      "GDrive_Turbo_Copy": {
+        "stars": 24,
+        "forks": 11,
+        "release": "v2.5.0",
+        "sha": "19ce077"
+      },
+      "VMware-Workstation-Pro-For-broadcom": {
+        "stars": 10,
+        "forks": 0,
+        "release": "v1.0.0",
+        "sha": "8ad2154"
+      }
+    },
+    "languages": [
+      [
+        "Java",
+        57.4
+      ],
+      [
+        "Kotlin",
+        21.5
+      ],
+      [
+        "JavaScript",
+        16.5
+      ],
+      [
+        "Python",
+        4.6
+      ]
+    ]
+  }
+}

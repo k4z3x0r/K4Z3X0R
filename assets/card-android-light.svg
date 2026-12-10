@@ -15,11 +15,15 @@
     </clipPath>
   </defs>
 
+  <style>
+    .led-live { animation: ledPulse 3s ease-in-out infinite; }
+    @keyframes ledPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .led-live { animation: none; } }
+  </style>
+
   <g clip-path="url(#aclip-android-light)">
     <rect x="0" y="0" width="452" height="162" fill="url(#abg-android-light)"/>
     <rect x="0" y="0" width="452" height="162" fill="url(#aglow-android-light)"/>
-
-    <!-- Machined Left Accent Rail -->
     <rect x="0" y="0" width="3.2" height="162" fill="#0284c7"/>
     <g opacity="0.14" fill="none" stroke="#0284c7">
       <polygon points="407,22 433,37 433,67 407,82 381,67 381,37" stroke-width="1"/>
@@ -27,33 +31,29 @@
       <circle cx="407" cy="52" r="3" fill="#0284c7" stroke="none"/>
     </g>
 
-    <!-- Tactical Icon Box -->
     <rect x="20" y="19" width="34" height="34" rx="6" fill="#0284c7" fill-opacity="0.09" stroke="#0284c7" stroke-opacity="0.34" stroke-width="1"/>
     <g transform="translate(25, 24)">
       <polygon points="12,2.8 19.8,7.3 19.8,16.7 12,21.2 4.2,16.7 4.2,7.3" fill="none" stroke="#0284c7" stroke-width="1.55" stroke-linejoin="miter"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#0284c7" stroke-width="1.5"/><path d="M 12 2.8 L 12 8.8 M 12 15.2 L 12 21.2" stroke="#0284c7" stroke-width="1.2" opacity="0.7"/>
     </g>
 
-    <!-- Case Code + Repo Title + Domain -->
     <text x="64" y="40" fill="#0b1220" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI Variable Display','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="16.2" font-weight="700" letter-spacing="-0.25">kazexor-patches</text>
-    <text x="64" y="55" fill="#0284c7" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.4" font-weight="700" letter-spacing="0.9">OPS-02 // BINARY &amp; BYTECODE RE</text>
+    <circle cx="67" cy="51.8" r="2.3" fill="#0284c7" class="led-live"/>
+    <text x="74" y="55" fill="#0284c7" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.4" font-weight="700" letter-spacing="0.85">OPS-02 // BINARY &amp; BYTECODE RE</text>
 
-    <!-- Open-Link Tactical Chevron -->
-    <g transform="translate(426, 20)" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter">
+    <g transform="translate(426, 20)" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linecap="square">
       <path d="M 2 9 L 9 2 M 3.5 2 L 9 2 L 9 7.5"/>
     </g>
 
-    <!-- Description -->
-    <text x="20" y="89" fill="#475569" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.2" font-weight="400">408 non-root Android patches (Zalo, Locket, Netflix, Photos)</text>
-    <text x="20" y="107" fill="#475569" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.2" font-weight="400">with ELF64 scanner, Aurora X0R UI &amp; SLSA-attested builds.</text>
+    <text x="20" y="89" fill="#475569" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.2">408 non-root Android patches (Zalo, Locket, Netflix, Photos)</text>
+    <text x="20" y="107" fill="#475569" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.2">with ELF64 scanner, Aurora X0R UI &amp; SLSA-attested builds.</text>
 
-    <!-- Footer Divider + Tags + Live Stars/Forks -->
     <line x1="20" y1="118" x2="432" y2="118" stroke="#e2e8f0" stroke-width="1"/>
-    <rect x="20.0" y="126" width="33.2" height="20" rx="4" fill="#f1f5f9" stroke="#cfd8e5" stroke-width="0.9"/>
-    <text x="36.6" y="139.2" text-anchor="middle" fill="#334155" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.2" font-weight="600">DEX</text>
-    <rect x="59.2" y="126" width="46.0" height="20" rx="4" fill="#f1f5f9" stroke="#cfd8e5" stroke-width="0.9"/>
-    <text x="82.2" y="139.2" text-anchor="middle" fill="#334155" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.2" font-weight="600">ELF64</text>
-    <rect x="111.2" y="126" width="39.6" height="20" rx="4" fill="#f1f5f9" stroke="#cfd8e5" stroke-width="0.9"/>
-    <text x="131.0" y="139.2" text-anchor="middle" fill="#334155" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.2" font-weight="600">SLSA</text>
+    <rect x="20.0" y="126" width="64.4" height="20" rx="4" fill="#f1f5f9" stroke="#0284c7" stroke-opacity="0.60" stroke-width="0.9"/>
+    <text x="52.2" y="139.2" text-anchor="middle" fill="#0284c7" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.2" font-weight="600">v1.100.0</text>
+    <rect x="90.4" y="126" width="32.9" height="20" rx="4" fill="#f1f5f9" stroke="#ced8e6" stroke-opacity="1" stroke-width="0.9"/>
+    <text x="106.9" y="139.2" text-anchor="middle" fill="#334155" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.2" font-weight="600">DEX</text>
+    <rect x="129.3" y="126" width="45.5" height="20" rx="4" fill="#f1f5f9" stroke="#ced8e6" stroke-opacity="1" stroke-width="0.9"/>
+    <text x="152.1" y="139.2" text-anchor="middle" fill="#334155" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.2" font-weight="600">ELF64</text>
 
     <g transform="translate(361, 129.5)">
       <polygon points="6,0.8 7.6,4.2 11.4,4.7 8.6,7.3 9.3,11.0 6,9.2 2.7,11.0 3.4,7.3 0.6,4.7 4.4,4.2" fill="#d97706"/>
@@ -66,5 +66,5 @@
     <text x="421" y="140.5" fill="#475569" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.8" font-weight="600">7</text>
   </g>
 
-  <rect x="0.5" y="0.5" width="451" height="161" rx="8" fill="none" stroke="#d6dee9" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="451" height="161" rx="8" fill="none" stroke="#d5dde9" stroke-width="1"/>
 </svg>
