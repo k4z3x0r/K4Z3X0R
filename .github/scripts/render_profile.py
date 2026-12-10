@@ -226,7 +226,9 @@ LINKS = [
     {"slug": "portal", "label": "Portal", "sub": "duckdns.org", "icon": "globe", "accent_key": "crimson"},
     {"slug": "telegram", "label": "Telegram", "sub": "@NguyenNgocAnhTu", "icon": "telegram", "accent_key": "cyan"},
     {"slug": "facebook", "label": "Facebook", "sub": "NguyenNgocAnhTu.VN", "icon": "facebook", "accent_key": "violet"},
-    {"slug": "instagram", "label": "Instagram", "sub": "@anhtu_lazy", "icon": "instagram", "accent_key": "emerald"},
+    {"slug": "instagram", "label": "Instagram", "sub": "@k4z3x0r", "icon": "instagram", "accent_key": "crimson"},
+    {"slug": "tiktok", "label": "TikTok", "sub": "@k4z3or", "icon": "tiktok", "accent_key": "cyan"},
+    {"slug": "spotify", "label": "Spotify", "sub": "Playlist", "icon": "spotify", "accent_key": "emerald"},
 ]
 
 
@@ -636,6 +638,18 @@ def link_icon_svg(icon: str, stroke: str) -> str:
             f'<path d="M 10 15.5 L 10 9.2 L 12.2 9.2 M 10 9.2 L 8 9.2 M 10 9.2 L 10 7.1 C 10 6.1 10.6 5.5 11.8 5.5 L 12.6 5.5" '
             f'fill="none" stroke="{stroke}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>'
         )
+    if icon == "tiktok":
+        return (
+            f'<path d="M 11.4 2.4 L 11.4 11.6 A 3.2 3.2 0 1 1 8.8 8.5 M 11.4 2.4 C 12.1 4.4 13.7 5.7 15.6 5.9" '
+            f'fill="none" stroke="{stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+    if icon == "spotify":
+        return (
+            f'<circle cx="9" cy="9" r="7.2" fill="none" stroke="{stroke}" stroke-width="1.4"/>'
+            f'<path d="M 5.4 7.3 C 7.9 6.5 10.6 6.7 12.8 7.8" fill="none" stroke="{stroke}" stroke-width="1.35" stroke-linecap="round"/>'
+            f'<path d="M 5.9 9.7 C 8.0 9.1 10.2 9.3 12.1 10.2" fill="none" stroke="{stroke}" stroke-width="1.25" stroke-linecap="round"/>'
+            f'<path d="M 6.5 11.9 C 8.2 11.5 9.9 11.7 11.3 12.4" fill="none" stroke="{stroke}" stroke-width="1.15" stroke-linecap="round"/>'
+        )
     return (
         f'<rect x="2" y="2" width="14" height="14" rx="3.8" fill="none" stroke="{stroke}" stroke-width="1.45"/>'
         f'<circle cx="9" cy="9" r="3.1" fill="none" stroke="{stroke}" stroke-width="1.45"/>'
@@ -647,7 +661,7 @@ def build_link_pill(theme_name: str, spec: dict[str, str]) -> str:
     t = SVG_THEMES[theme_name]
     is_dark = t["is_dark"]
     accent = t[spec["accent_key"]]
-    w, h = 228, 54
+    w, h = 312, 54
     slug = spec["slug"]
 
     return f'''<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(spec['label'])} — {esc(spec['sub'])}">
@@ -692,6 +706,7 @@ def build_link_pill(theme_name: str, spec: dict[str, str]) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Render K4Z3X0R Chromium 3D Threat Globe Cinema GIFs & Glass SVGs.")
     parser.add_argument("--force", action="store_true", help="Force rebuild even if telemetry hash is unchanged.")
+    parser.add_argument("--svg-only", action="store_true", help="Regenerate SVG cards & link pills without re-capturing GIFs.")
     args = parser.parse_args()
 
     assets = REPO_ROOT / "assets"
@@ -707,46 +722,55 @@ def main() -> None:
         except Exception:
             prev_hash = ""
 
-    required = [
+    required_gifs = [
         assets / "hero-dark.gif",
         assets / "hero-light.gif",
         assets / "secops-dark.gif",
         assets / "secops-light.gif",
     ]
-    if not args.force and prev_hash == metrics["state_hash"] and all(p.is_file() for p in required):
+    required_links = [
+        assets / f"link-{link['slug']}-{th}.svg"
+        for link in LINKS
+        for th in ("dark", "light")
+    ]
+    gifs_ready = all(p.is_file() for p in required_gifs)
+    links_ready = all(p.is_file() for p in required_links)
+
+    if not args.force and not args.svg_only and prev_hash == metrics["state_hash"] and gifs_ready and links_ready:
         print(f"UNCHANGED: Live telemetry hash {metrics['state_hash']} matches; skipping rebuild.")
         return
 
     sizes: dict[str, int] = {}
     svg_count = 0
     for theme_name in ("dark", "light"):
-        h_path = assets / f"hero-{theme_name}.gif"
-        sizes[h_path.name] = capture_scene_gif(
-            scene_file="hero.html",
-            theme_name=theme_name,
-            metrics=metrics,
-            width=960,
-            height=456,
-            n_frames=52,
-            duration_ms=52,
-            out_path=h_path,
-            colors=256,
-            dither=Image.Dither.NONE,
-        )
+        if not args.svg_only:
+            h_path = assets / f"hero-{theme_name}.gif"
+            sizes[h_path.name] = capture_scene_gif(
+                scene_file="hero.html",
+                theme_name=theme_name,
+                metrics=metrics,
+                width=960,
+                height=456,
+                n_frames=52,
+                duration_ms=52,
+                out_path=h_path,
+                colors=256,
+                dither=Image.Dither.NONE,
+            )
 
-        s_path = assets / f"secops-{theme_name}.gif"
-        sizes[s_path.name] = capture_scene_gif(
-            scene_file="secops.html",
-            theme_name=theme_name,
-            metrics=metrics,
-            width=960,
-            height=278,
-            n_frames=44,
-            duration_ms=56,
-            out_path=s_path,
-            colors=160,
-            dither=Image.Dither.NONE,
-        )
+            s_path = assets / f"secops-{theme_name}.gif"
+            sizes[s_path.name] = capture_scene_gif(
+                scene_file="secops.html",
+                theme_name=theme_name,
+                metrics=metrics,
+                width=960,
+                height=278,
+                n_frames=44,
+                duration_ms=56,
+                out_path=s_path,
+                colors=160,
+                dither=Image.Dither.NONE,
+            )
 
         for repo_spec in ARSENAL_REPOS:
             (assets / f"card-{repo_spec['slug']}-{theme_name}.svg").write_text(
