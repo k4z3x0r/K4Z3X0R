@@ -262,7 +262,7 @@
       <line x1="44" y1="212" x2="486" y2="212" stroke="#e6ecf4" stroke-width="1"/>
 
       <!-- 4 Live Telemetry Readouts -->
-      <text x="44" y="247" fill="#0284c7" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI Variable Display','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="-0.5">1,994</text>
+      <text x="44" y="247" fill="#0284c7" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI Variable Display','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="-0.5">1,979</text>
       <text x="44" y="264" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="500">Contributions</text>
       <line x1="140" y1="226" x2="140" y2="262" stroke="#e6ecf4" stroke-width="1"/>
       <text x="158" y="247" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI Variable Display','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="-0.5">167</text>
