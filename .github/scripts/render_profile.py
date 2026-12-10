@@ -1,28 +1,45 @@
 #!/usr/bin/env python3
-"""Generate K4Z3X0R Real-Time Photorealistic 3D Infosec Cinema GIFs, Live Terminal GIFs & README."""
+"""Generate K4Z3X0R Real-Time 3D Threat Globe Cinema GIFs, Live SecOps GIFs & Animated Glass SVGs."""
 
 from __future__ import annotations
 
 import argparse
 import datetime
 import hashlib
+import html
 import json
-import math
 import os
+import shutil
+import subprocess
+import tempfile
 import urllib.request
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from PIL import Image
 
 OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER", "k4z3x0r")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 REPO_ROOT = Path(__file__).resolve().parents[2]
-FONTS_DIR = REPO_ROOT / ".github" / "fonts"
-STUDIO_DIR = REPO_ROOT / ".github" / "studio"
+SCRIPTS_DIR = REPO_ROOT / ".github" / "scripts"
+SCENES_DIR = SCRIPTS_DIR / "scenes"
+CAPTURE_SCRIPT = SCRIPTS_DIR / "capture_cinema.mjs"
 STATE_FILE = REPO_ROOT / ".github" / "telemetry_state.json"
 
 ICT_TZ = datetime.timezone(datetime.timedelta(hours=7))
+
+DISPLAY_FONT_SVG = (
+    "-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI Variable Display',"
+    "'Inter','Segoe UI',Helvetica,Arial,sans-serif"
+)
+SANS_FONT_SVG = (
+    "-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text',"
+    "'Inter','Segoe UI',Helvetica,Arial,sans-serif"
+)
+MONO_FONT_SVG = (
+    "'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',"
+    "Menlo,Consolas,monospace"
+)
 
 GRAPHQL_QUERY = """
 query($login: String!) {
@@ -89,100 +106,132 @@ query($login: String!) {
 }
 """
 
-THEMES: dict[str, dict[str, Any]] = {
+SVG_THEMES: dict[str, dict[str, Any]] = {
     "dark": {
-        "canvas_hex": "#0d1117",
-        "bg_deep": "#05070b",
-        "glass_fill": (8, 11, 18, 208),
-        "term_bg": "#080b11",
-        "term_hdr": "#0d121c",
-        "border": "#1e2738",
-        "border_soft": (255, 255, 255, 28),
-        "divider": "#1a2232",
+        "panel_top": "#0f1523",
+        "panel_bot": "#090d16",
+        "border": "#1e293b",
+        "divider": "#182234",
         "ink": "#f8fafc",
         "ink_soft": "#cbd5e1",
         "ink_sub": "#94a3b8",
         "ink_muted": "#64748b",
-        "crimson": "#ff3358",
-        "crimson_hi": "#ff6b86",
-        "ice": "#38bdf8",
+        "crimson": "#ff2e58",
+        "cyan": "#00e5ff",
         "emerald": "#10b981",
         "amber": "#f59e0b",
+        "violet": "#a78bfa",
+        "tag_bg": "#11192a",
+        "tag_stroke": "#243248",
+        "sheen": "#ffffff",
+        "sheen_op": "0.065",
         "is_dark": True,
     },
     "light": {
-        "canvas_hex": "#ffffff",
-        "bg_deep": "#f4f6fa",
-        "glass_fill": (255, 255, 255, 214),
-        "term_bg": "#f8fafd",
-        "term_hdr": "#eef2f8",
-        "border": "#d5dde9",
-        "border_soft": (15, 23, 42, 26),
-        "divider": "#dfe6f0",
-        "ink": "#0b1220",
+        "panel_top": "#ffffff",
+        "panel_bot": "#f6f9fd",
+        "border": "#d6dfec",
+        "divider": "#e3eaf3",
+        "ink": "#09111f",
         "ink_soft": "#334155",
         "ink_sub": "#475569",
         "ink_muted": "#64748b",
-        "crimson": "#dc2626",
-        "crimson_hi": "#ef4444",
-        "ice": "#0284c7",
+        "crimson": "#e11d48",
+        "cyan": "#0284c7",
         "emerald": "#059669",
         "amber": "#d97706",
+        "violet": "#6d28d9",
+        "tag_bg": "#f1f5f9",
+        "tag_stroke": "#cfd9e6",
+        "sheen": "#0284c7",
+        "sheen_op": "0.045",
         "is_dark": False,
     },
 }
 
-ARSENAL_SPECS = [
+ARSENAL_REPOS = [
     {
+        "slug": "ios",
+        "code": "OPS-01",
         "repo": "NguyenNgocAnhTu",
-        "domain": "Network & DNS Defense",
-        "summary": "iOS traffic inspection, DNS filtering & adblock suite for Shadowrocket, Loon, Quantumult X, Surge & Egern.",
-        "stack": "`JS` `DNS` `MITM`",
+        "display_name": "NguyenNgocAnhTu",
+        "domain": "NETWORK & DNS DEFENSE",
+        "line1": "iOS traffic inspection, DNS filtering & adblock suite",
+        "line2": "for Shadowrocket, Loon, Quantumult X, Surge & Egern.",
+        "accent_key": "crimson",
+        "icon": "shield_net",
+        "tags": ["DNS", "MITM"],
+        "size": "large",
+        "delay": "0s",
     },
     {
+        "slug": "android",
+        "code": "OPS-02",
         "repo": "kazexor-patches",
-        "domain": "Binary & Bytecode RE",
-        "summary": "408 non-root Android patches (Zalo, Locket, Netflix, Photos) with ELF64 scanner, Aurora X0R UI & SLSA builds.",
-        "stack": "`Java` `Kotlin` `ELF64`",
+        "display_name": "kazexor-patches",
+        "domain": "BINARY & BYTECODE RE",
+        "line1": "408 non-root Android patches (Zalo, Locket, Netflix, Photos)",
+        "line2": "with ELF64 scanner, Aurora X0R UI & SLSA-attested builds.",
+        "accent_key": "cyan",
+        "icon": "hex_core",
+        "tags": ["DEX", "ELF64"],
+        "size": "large",
+        "delay": "1.6s",
     },
     {
+        "slug": "webfilm",
+        "code": "OPS-03",
         "repo": "bypass-webfilm",
-        "domain": "Web Anti-Detection",
-        "summary": "Cinema Pro v5 — ad removal, anti-adblock bypass & M3U8 handoff across 68+ Vietnamese streaming platforms.",
-        "stack": "`JS` `DOM` `M3U8`",
+        "display_name": "bypass-webfilm",
+        "domain": "WEB ANTI-DETECTION",
+        "line1": "Anti-adblock bypass & M3U8",
+        "line2": "handoff on 68+ VN platforms.",
+        "accent_key": "crimson",
+        "icon": "bypass",
+        "tags": ["DOM", "JS"],
+        "size": "compact",
+        "delay": "0.8s",
     },
     {
+        "slug": "gdrive",
+        "code": "OPS-04",
         "repo": "GDrive_Turbo_Copy",
-        "domain": "Resilient Cloud Ops",
-        "summary": "Multi-threaded server-side Google Drive transfer engine with resumable checkpoints, CLI, Web UI & Colab.",
-        "stack": "`Python` `Drive API`",
+        "display_name": "GDrive_Turbo_Copy",
+        "domain": "RESILIENT CLOUD OPS",
+        "line1": "Multi-threaded Drive transfer",
+        "line2": "with checkpoints & Colab.",
+        "accent_key": "emerald",
+        "icon": "streams",
+        "tags": ["API", "Python"],
+        "size": "compact",
+        "delay": "2.4s",
     },
     {
+        "slug": "vmware",
+        "code": "OPS-05",
         "repo": "VMware-Workstation-Pro-For-broadcom",
-        "domain": "Hypervisor Lab",
-        "summary": "Curated Broadcom Workstation & Fusion Pro installer archive (Windows, Linux, macOS) with SHA-256 checksums.",
-        "stack": "`Shell` `SHA-256`",
+        "display_name": "VMware Archive",
+        "domain": "HYPERVISOR LAB",
+        "line1": "Broadcom workstation builds",
+        "line2": "with verified SHA-256 sums.",
+        "accent_key": "amber",
+        "icon": "vault",
+        "tags": ["SHA-256", "Shell"],
+        "size": "compact",
+        "delay": "4.0s",
     },
 ]
 
+LINKS = [
+    {"slug": "portal", "label": "Portal", "sub": "duckdns.org", "icon": "globe", "accent_key": "crimson"},
+    {"slug": "telegram", "label": "Telegram", "sub": "@NguyenNgocAnhTu", "icon": "telegram", "accent_key": "cyan"},
+    {"slug": "facebook", "label": "Facebook", "sub": "NguyenNgocAnhTu.VN", "icon": "facebook", "accent_key": "violet"},
+    {"slug": "instagram", "label": "Instagram", "sub": "@anhtu_lazy", "icon": "instagram", "accent_key": "emerald"},
+]
 
-def hex_rgba(hex_str: str, alpha: int = 255) -> tuple[int, int, int, int]:
-    h = hex_str.lstrip("#")
-    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha)
 
-
-def load_font(filename: str, size: int) -> ImageFont.FreeTypeFont:
-    path = FONTS_DIR / filename
-    if path.is_file():
-        return ImageFont.truetype(str(path), size)
-    for fallback in (
-        "C:/Windows/Fonts/segoeuib.ttf",
-        "C:/Windows/Fonts/consolab.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-    ):
-        if Path(fallback).is_file():
-            return ImageFont.truetype(fallback, size)
-    return ImageFont.load_default()
+def esc(text: str) -> str:
+    return html.escape(text, quote=True)
 
 
 def format_ict(iso_ts: str | None) -> str:
@@ -202,7 +251,7 @@ def fetch_github_data() -> dict[str, Any]:
         headers={
             "Authorization": f"Bearer {TOKEN}",
             "Content-Type": "application/json",
-            "User-Agent": "k4z3x0r-cinema-engine",
+            "User-Agent": "k4z3x0r-chromium-cinema",
         },
         method="POST",
     )
@@ -285,7 +334,7 @@ def compute_metrics(data: dict[str, Any]) -> dict[str, Any]:
                 cur_streak = 0
 
     repo_summary = {}
-    for spec in ARSENAL_SPECS:
+    for spec in ARSENAL_REPOS:
         rn = spec["repo"]
         info = repo_map.get(rn, {})
         repo_summary[rn] = {
@@ -293,7 +342,6 @@ def compute_metrics(data: dict[str, Any]) -> dict[str, Any]:
             "forks": int(info.get("forkCount", 0)),
             "release": (info.get("latestRelease") or {}).get("tagName") or "",
             "sha": ((info.get("defaultBranchRef") or {}).get("target") or {}).get("abbreviatedOid") or "",
-            "url": info.get("url") or f"https://github.com/{OWNER}/{rn}",
         }
 
     fingerprint_obj = {
@@ -340,23 +388,27 @@ def compute_metrics(data: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def save_cinema_gif(
-    frames_rgb: list[Image.Image],
+def encode_frames_to_gif(
+    frames_dir: Path,
     out_path: Path,
     duration_ms: int,
     colors: int = 256,
     dither: Image.Dither = Image.Dither.NONE,
-    disposal: int = 1,
 ) -> int:
-    """Build a flicker-free global shared palette across keyframes & save delta-optimized GIF89a."""
-    n = len(frames_rgb)
+    pngs = sorted(frames_dir.glob("frame_*.png"))
+    if not pngs:
+        raise RuntimeError(f"No frames found in {frames_dir}")
+
+    imgs = [Image.open(p).convert("RGB") for p in pngs]
+    n = len(imgs)
     sample_idx = sorted({0, n // 4, n // 2, (3 * n) // 4})
-    w, h = frames_rgb[0].size
+    w, h = imgs[0].size
     strip = Image.new("RGB", (w, h * len(sample_idx)))
     for i, idx in enumerate(sample_idx):
-        strip.paste(frames_rgb[idx], (0, i * h))
+        strip.paste(imgs[idx], (0, i * h))
+
     palette_img = strip.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-    quantized = [f.quantize(palette=palette_img, dither=dither) for f in frames_rgb]
+    quantized = [im.quantize(palette=palette_img, dither=dither) for im in imgs]
     quantized[0].save(
         out_path,
         save_all=True,
@@ -364,479 +416,282 @@ def save_cinema_gif(
         duration=duration_ms,
         loop=0,
         optimize=True,
-        disposal=disposal,
+        disposal=1,
     )
     return out_path.stat().st_size
 
 
-def render_cinema_hero_gif(theme_name: str, m: dict[str, Any], out_path: Path) -> int:
-    """Composite photorealistic 3D studio key visual with volumetric core breathing,
-    laser scan plane, traveling optical beam pulses, bokeh particles & crisp typography."""
-    t = THEMES[theme_name]
+def capture_scene_gif(
+    scene_file: str,
+    theme_name: str,
+    metrics: dict[str, Any],
+    width: int,
+    height: int,
+    n_frames: int,
+    duration_ms: int,
+    out_path: Path,
+    colors: int = 256,
+    dither: Image.Dither = Image.Dither.NONE,
+) -> int:
+    tmp_dir = Path(tempfile.mkdtemp(prefix=f"k4-{scene_file}-{theme_name}-"))
+    try:
+        metrics_json = tmp_dir / "metrics.json"
+        metrics_json.write_text(json.dumps(metrics, ensure_ascii=False), encoding="utf-8")
+        frames_dir = tmp_dir / "frames"
+        cmd = [
+            "node",
+            str(CAPTURE_SCRIPT),
+            "--html", str(SCENES_DIR / scene_file),
+            "--out", str(frames_dir),
+            "--width", str(width),
+            "--height", str(height),
+            "--frames", str(n_frames),
+            "--theme", theme_name,
+            "--metrics", str(metrics_json),
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        if res.returncode != 0:
+            raise RuntimeError(f"Chromium capture failed ({scene_file} {theme_name}): {res.stderr or res.stdout}")
+        return encode_frames_to_gif(frames_dir, out_path, duration_ms=duration_ms, colors=colors, dither=dither)
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# ANIMATED GLASS BENTO ARSENAL CARDS & CONNECT DOCK (SVG WITH LIVE CSS SHIMMER)
+# ══════════════════════════════════════════════════════════════════════════════
+
+def arsenal_icon_svg(icon: str, color: str) -> str:
+    if icon == "shield_net":
+        return (
+            f'<path d="M 12 2.8 L 19.5 6 L 19.5 11.8 C 19.5 16.4 16.2 19.8 12 21.2 C 7.8 19.8 4.5 16.4 4.5 11.8 L 4.5 6 Z" '
+            f'fill="none" stroke="{color}" stroke-width="1.6" stroke-linejoin="round"/>'
+            f'<path d="M 8.5 11.8 L 11 14.3 L 15.8 9.2" fill="none" stroke="{color}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+    if icon == "hex_core":
+        return (
+            f'<polygon points="12,2.8 19.8,7.3 19.8,16.7 12,21.2 4.2,16.7 4.2,7.3" fill="none" stroke="{color}" stroke-width="1.6" stroke-linejoin="miter"/>'
+            f'<circle cx="12" cy="12" r="3.2" fill="none" stroke="{color}" stroke-width="1.5"/>'
+            f'<path d="M 12 2.8 L 12 8.8 M 12 15.2 L 12 21.2" stroke="{color}" stroke-width="1.2" opacity="0.7"/>'
+        )
+    if icon == "bypass":
+        return (
+            f'<path d="M 4 7 L 14 7 L 20 12 L 14 17 L 4 17 Z" fill="none" stroke="{color}" stroke-width="1.6" stroke-linejoin="round"/>'
+            f'<path d="M 9 10 L 13 12 L 9 14" fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+    if icon == "streams":
+        return (
+            f'<path d="M 4.5 7.5 L 10 12 L 4.5 16.5 M 11 7.5 L 16.5 12 L 11 16.5" fill="none" stroke="{color}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<line x1="19.5" y1="6.5" x2="19.5" y2="17.5" stroke="{color}" stroke-width="1.65" stroke-linecap="round"/>'
+        )
+    return (
+        f'<rect x="4" y="5" width="16" height="14" rx="2.5" fill="none" stroke="{color}" stroke-width="1.6"/>'
+        f'<circle cx="12" cy="12" r="3" fill="none" stroke="{color}" stroke-width="1.45"/>'
+        f'<line x1="12" y1="5" x2="12" y2="9" stroke="{color}" stroke-width="1.3"/>'
+    )
+
+
+def build_arsenal_card_svg(theme_name: str, spec: dict[str, Any], m: dict[str, Any]) -> str:
+    t = SVG_THEMES[theme_name]
     is_dark = t["is_dark"]
+    accent = t[spec["accent_key"]]
+    info = m["repo_summary"].get(spec["repo"], {})
+    stars = int(info.get("stars", 0))
+    forks = int(info.get("forks", 0))
+    rel_tag = str(info.get("release") or "")
 
-    W, H = 900, 456
-    N_FRAMES = 32  # Smooth 16 FPS · 2.0s seamless loop (delta-compressed < 3.4MB for instant Camo load!)
+    is_large = spec["size"] == "large"
+    w, h = (474, 166) if is_large else (312, 148)
+    rx = 13
+    slug = spec["slug"]
+    pad = 22 if is_large else 18
 
-    studio_path = STUDIO_DIR / f"studio-{theme_name}.jpg"
-    if not studio_path.is_file():
-        raise FileNotFoundError(f"Missing 3D studio render: {studio_path}")
-
-    # Load & aspect-fill 3D studio render cleanly at exact 1x resolution (preserves brushed titanium micro-grain!)
-    raw_studio = Image.open(studio_path).convert("RGB")
-    src_ar = raw_studio.width / raw_studio.height
-    dst_ar = W / H
-    if src_ar > dst_ar:
-        new_h = H
-        new_w = int(round(H * src_ar))
-    else:
-        new_w = W
-        new_h = int(round(W / src_ar))
-    studio_hi = raw_studio.resize((new_w, new_h), Image.Resampling.LANCZOS)
-    crop_x = max(0, (new_w - W) // 2)
-    crop_y = max(0, (new_h - H) // 2)
-    studio_base = studio_hi.crop((crop_x, crop_y, crop_x + W, crop_y + H)).convert("RGBA")
-
-    # Pre-render 2x supersampled crisp foreground typography layer (ZERO clutter, ZERO boxes!)
-    S = 2
-    SW, SH = W * S, H * S
-    fg = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
-    fd = ImageDraw.Draw(fg, "RGBA")
-
-    f_name = load_font("BeVietnamPro-Bold.ttf", 41 * S)
-    f_sub = load_font("BeVietnamPro-Medium.ttf", 14 * S)
-    f_item_t = load_font("BeVietnamPro-Bold.ttf", 12 * S)
-    f_item_s = load_font("JetBrainsMono-Regular.ttf", 10 * S)
-    f_mono_b = load_font("JetBrainsMono-Bold.ttf", 11 * S)
-    f_mono_prompt = load_font("JetBrainsMono-Bold.ttf", 14 * S)
-    f_mono_sm = load_font("JetBrainsMono-Bold.ttf", 10 * S)
-    f_mono_xs = load_font("JetBrainsMono-Bold.ttf", 9 * S)
-
-    cr = hex_rgba(t["crimson"])[:3]
-    ic = hex_rgba(t["ice"])[:3]
-    em = hex_rgba(t["emerald"])[:3]
-    ink = hex_rgba(t["ink"])[:3]
-    ink_soft = hex_rgba(t["ink_soft"])[:3]
-    ink_sub = hex_rgba(t["ink_sub"])[:3]
-    ink_muted = hex_rgba(t["ink_muted"])[:3]
-
-    # Subtle left atmospheric gradient veil so typography contrast is WCAG AAA razor-sharp
-    veil = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
-    vd = ImageDraw.Draw(veil, "RGBA")
-    veil_rgb = hex_rgba(t["bg_deep"])[:3]
-    for x in range(0, int(SW * 0.56), 4):
-        frac = x / (SW * 0.56)
-        a = int(((1.0 - frac) ** 1.45) * (175 if is_dark else 160))
-        vd.line([(x, 0), (x, SH)], fill=(*veil_rgb, a), width=4)
-    fg = Image.alpha_composite(fg, veil)
-    fd = ImageDraw.Draw(fg, "RGBA")
-
-    # Top-left clean whisper-sharp classification tag
-    fd.text((58 * S, 31 * S), "INFORMATION SECURITY", font=f_mono_sm, fill=(*ink_soft, 235))
-    fd.ellipse((202 * S, 36 * S, 206 * S, 40 * S), fill=(*ink_muted, 180))
-    fd.ellipse((216 * S, 35 * S, 222 * S, 41 * S), fill=(*em, 255))
-    fd.text((228 * S, 31 * S), "ED25519 VERIFIED", font=f_mono_sm, fill=(*em, 255))
-
-    # Giant confident display name
-    fd.text((44 * S, 76 * S), m["name"], font=f_name, fill=(*ink, 255))
-
-    # Unmistakable Infosec specialization line
-    fd.text(
-        (44 * S, 134 * S),
-        "Reverse Engineering · Network Defense · Security Research",
-        font=f_sub,
-        fill=(*cr, 255),
+    tags_svg: list[str] = []
+    tx = float(pad)
+    display_tags = ([rel_tag] + list(spec["tags"])) if (rel_tag and is_large) else (
+        ([rel_tag] + spec["tags"][:1]) if rel_tag else list(spec["tags"])
     )
-
-    # Bare minimalist terminal prompt
-    fd.text((44 * S, 174 * S), ">", font=f_mono_prompt, fill=(*cr, 255))
-    fd.text((62 * S, 174 * S), m["bio"], font=f_mono_prompt, fill=(*ink_soft, 245))
-    bio_end_x = 62 * S + fd.textlength(m["bio"], font=f_mono_prompt)
-
-    # 4 Breathable Hairline Spec Lines (ZERO boxy rectangles!)
-    specs = [
-        ("01", "Mobile Bytecode & Binary RE", "Android DEX · Smali · ELF64", cr),
-        ("02", "Network & DNS Defense", "iOS Proxy · MITM · Adblock", ic),
-        ("03", "Web & Stream Hardening", "Anti-Adblock · DOM · M3U8", cr),
-        ("04", "Cryptographic Integrity", "SLSA · SHA-256 · SSH Ed25519", em),
-    ]
-    fd.line([(44 * S, 214 * S), (44 * S, 360 * S)], fill=(*ink_muted, 75), width=S)
-    for idx, (num, title, desc, acc) in enumerate(specs):
-        sy = (220 + idx * 36) * S
-        fd.line([(44 * S, sy + 2 * S), (44 * S, sy + 24 * S)], fill=(*acc, 230), width=int(2.4 * S))
-        fd.text((56 * S, sy), num, font=f_mono_xs, fill=(*acc, 235))
-        fd.text((80 * S, sy - 1 * S), title, font=f_item_t, fill=(*ink, 248))
-        fd.text((80 * S, sy + 15 * S), desc, font=f_item_s, fill=(*ink_sub, 225))
-
-    # Bottom frosted glass telemetry bar
-    bar_y0, bar_y1 = 398 * S, 444 * S
-    fd.rounded_rectangle(
-        (24 * S, bar_y0, SW - 24 * S, bar_y1),
-        radius=8 * S,
-        fill=t["glass_fill"],
-        outline=t["border_soft"],
-        width=S,
-    )
-
-    rel_suffix = f" · {m['latest_rel_tag']}" if m["latest_rel_tag"] else ""
-    live_repo_str = f"{m['latest_repo']}@{m['latest_sha']}{rel_suffix}"
-    if len(live_repo_str) > 34:
-        live_repo_str = f"{m['latest_repo']}@{m['latest_sha']}"
-    fd.text((134 * S, 411 * S), live_repo_str, font=f_mono_sm, fill=(*ink, 245))
-    fd.text((134 * S, 427 * S), f"LIVE SYNC · {m['latest_push_ict']} · UTC+7", font=f_mono_xs, fill=(*ink_muted, 230))
-
-    # Right-side centered tabular columns inside glass ribbon (optically balanced!)
-    stat_items = [
-        (f"{m['total_contributions']:,}", "ops"),
-        (f"{m['total_stars']:,}", "stars"),
-        (f"{m['total_forks']:,}", "forks"),
-        (f"{m['followers']:,}", "followers"),
-        (f"{m['best_streak']}d", "streak"),
-    ]
-    col_widths = [54 * S, 44 * S, 44 * S, 62 * S, 46 * S]
-    col_gap = 14 * S
-    total_sw = sum(col_widths) + col_gap * (len(col_widths) - 1)
-    sx_col = SW - 36 * S - total_sw
-    for idx, ((val, lbl), cw) in enumerate(zip(stat_items, col_widths)):
-        if idx > 0:
-            fd.line([(sx_col - col_gap / 2.0, 409 * S), (sx_col - col_gap / 2.0, 434 * S)], fill=(*ink_muted, 65), width=S)
-        vw = fd.textlength(val, font=f_mono_b)
-        lw = fd.textlength(lbl, font=f_mono_xs)
-        v_col = (*cr, 255) if lbl == "ops" else ((*em, 255) if lbl == "streak" else (*ink, 250))
-        fd.text((sx_col + (cw - vw) / 2.0, 408 * S), val, font=f_mono_b, fill=v_col)
-        fd.text((sx_col + (cw - lw) / 2.0, 426 * S), lbl, font=f_mono_xs, fill=(*ink_muted, 230))
-        sx_col += cw + col_gap
-
-    fg_1x = fg.resize((W, H), Image.Resampling.LANCZOS)
-
-    # Rounded card clip mask at 1x resolution
-    mask_1x = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(mask_1x).rounded_rectangle((0, 0, W - 1, H - 1), radius=14, fill=255)
-    canvas_rgb = hex_rgba(t["canvas_hex"])[:3]
-
-    # Pre-build crisp static base (left half + typography stays bit-exact static -> massive GIF compression win!)
-    core_x, core_y = 635.0, 222.0
-
-    # Deterministic cinematic depth-of-field bokeh particles around monolith volume
-    particles = []
-    for k in range(24):
-        ang = (k * 137.508) % 360.0
-        px0 = 510.0 + ((k * 73) % 345)
-        py0 = 38.0 + ((k * 59) % 335)
-        speed_y = 26.0 + (k % 4) * 14.0
-        drift_x = math.sin(math.radians(ang)) * 9.0
-        radius = 1.1 + (k % 4) * 0.65
-        is_bokeh = (k % 4 == 0)
-        pcol = cr if (k % 2 == 0) else ic
-        particles.append((px0, py0, speed_y, drift_x, radius, is_bokeh, pcol, k * 0.41))
-
-    # Exact optical trajectories matching the 4 ray-traced laser beams in studio-dark/light.jpg
-    beams = [
-        ((576.0, 188.0), (446.0, 114.0), cr, 0.00),
-        ((576.0, 250.0), (446.0, 330.0), ic, 0.25),
-        ((718.0, 186.0), (858.0, 108.0), ic, 0.50),
-        ((718.0, 258.0), (858.0, 338.0), cr, 0.75),
-    ]
-    black_bg = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-
-    frames_rgb: list[Image.Image] = []
-    for fi in range(N_FRAMES):
-        u = fi / N_FRAMES
-        theta = u * 2.0 * math.pi
-
-        vfx = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        vd_f = ImageDraw.Draw(vfx, "RGBA")
-        gd_f = ImageDraw.Draw(glow, "RGBA")
-
-        core_pulse = 0.5 + 0.5 * math.sin(theta * 2.0)
-
-        # True premultiplied optical breathing inside the silicon die (keeps micro-circuitry razor sharp!)
-        g_r = 34 + 12 * core_pulse
-        gd_f.ellipse(
-            (core_x - g_r, core_y - g_r * 1.4, core_x + g_r, core_y + g_r * 1.4),
-            fill=(*cr, int((28 + 38 * core_pulse) if is_dark else (14 + 18 * core_pulse))),
+    for idx, tag in enumerate(display_tags):
+        tw = max(34.0, len(tag) * 6.3 + 14.0)
+        is_rel = (idx == 0 and bool(rel_tag))
+        stroke_c = accent if is_rel else t["tag_stroke"]
+        ink_c = accent if is_rel else t["ink_soft"]
+        tags_svg.append(
+            f'    <rect x="{tx:.1f}" y="{h - 37}" width="{tw:.1f}" height="21" rx="5" fill="{t["tag_bg"]}" stroke="{stroke_c}" stroke-opacity="{"0.65" if is_rel else "1"}" stroke-width="0.9"/>\n'
+            f'    <text x="{tx + tw / 2.0:.1f}" y="{h - 23.3}" text-anchor="middle" fill="{ink_c}" font-family="{MONO_FONT_SVG}" font-size="9.3" font-weight="600">{esc(tag)}</text>'
         )
-        gd_f.ellipse(
-            (core_x - g_r * 0.55, core_y - g_r * 0.85, core_x + g_r * 0.65, core_y + g_r * 0.85),
-            fill=(*ic, int((22 + 30 * (1.0 - core_pulse)) if is_dark else (12 + 16 * (1.0 - core_pulse)))),
+        tx += tw + 6.0
+
+    star_x = w - 80 if forks > 0 else w - 36
+    fork_svg = ""
+    if forks > 0:
+        fork_svg = (
+            f'    <g transform="translate({w - 48}, {h - 33})" fill="none" stroke="{t["ink_muted"]}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">\n'
+            f'      <circle cx="3" cy="3" r="1.7"/><circle cx="9.5" cy="3" r="1.7"/><circle cx="6.25" cy="10.5" r="1.7"/>\n'
+            f'      <path d="M 3 4.8 C 3 7.2 6.25 7.2 6.25 8.8 M 9.5 4.8 C 9.5 7.2 6.25 7.2 6.25 8.8"/>\n'
+            f'    </g>\n'
+            f'    <text x="{w - 33}" y="{h - 22}" fill="{t["ink_sub"]}" font-family="{MONO_FONT_SVG}" font-size="11" font-weight="600">{forks}</text>'
         )
 
-        # Horizontal volumetric laser scan plane sweeping smoothly down the crystal vault
-        scan_phase = u
-        scan_y = 56.0 + scan_phase * 316.0
-        scan_env = math.sin(scan_phase * math.pi)
-        scan_a = int(scan_env * (155 if is_dark else 110))
-        if scan_a > 6:
-            gd_f.rectangle((560, scan_y - 7, 742, scan_y + 7), fill=(*cr, int(scan_a * 0.55)))
-            vd_f.line([(564, scan_y), (738, scan_y)], fill=(*cr, scan_a), width=2)
-            vd_f.line([(594, scan_y), (684, scan_y)], fill=(255, 255, 255, int(scan_a * 0.85)), width=1)
+    title_fs = 17.0 if is_large else 14.4
+    desc_fs = 12.6 if is_large else 11.6
+    text_x = pad + 46
+    title_y = 42 if is_large else 38
+    domain_y = 57 if is_large else 53
+    d1_y = 92 if is_large else 82
+    d2_y = 111 if is_large else 99
 
-        # Traveling optical photon pulses locked onto the exact 4 rendered laser beam vectors
-        for (bx0, by0), (bx1, by1), bcol, phase_off in beams:
-            t_p = (u + phase_off) % 1.0
-            px_h = bx0 + (bx1 - bx0) * t_p
-            py_h = by0 + (by1 - by0) * t_p
-            t_tail = max(0.0, t_p - 0.24)
-            px_t = bx0 + (bx1 - bx0) * t_tail
-            py_t = by0 + (by1 - by0) * t_tail
-            env = math.sin(t_p * math.pi)
-            pa = int(env * (220 if is_dark else 155))
-            if pa > 8:
-                gd_f.line([(px_t, py_t), (px_h, py_h)], fill=(*bcol, int(pa * 0.85)), width=4)
-                vd_f.line([(px_t, py_t), (px_h, py_h)], fill=(255, 255, 255, int(pa * 0.90)), width=2)
-                gd_f.ellipse((px_h - 5, py_h - 5, px_h + 5, py_h + 5), fill=(*bcol, pa))
+    return f'''<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(spec['code'])} {esc(spec['display_name'])} — {esc(spec['domain'])}">
+  <title>{esc(spec['code'])} · {esc(spec['display_name'])} — {esc(spec['domain'])}</title>
+  <defs>
+    <linearGradient id="cbg-{slug}-{theme_name}" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="{t['panel_top']}"/>
+      <stop offset="100%" stop-color="{t['panel_bot']}"/>
+    </linearGradient>
+    <radialGradient id="cglow-{slug}-{theme_name}" cx="92%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="{'0.18' if is_dark else '0.11'}"/>
+      <stop offset="60%" stop-color="{accent}" stop-opacity="0.025"/>
+      <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crim-{slug}-{theme_name}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0"/>
+      <stop offset="32%" stop-color="{accent}" stop-opacity="{'0.78' if is_dark else '0.62'}"/>
+      <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="csheen-{slug}-{theme_name}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t['sheen']}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t['sheen']}" stop-opacity="{t['sheen_op']}"/>
+      <stop offset="100%" stop-color="{t['sheen']}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cclip-{slug}-{theme_name}">
+      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="{rx}"/>
+    </clipPath>
+  </defs>
 
-        # Cinematic Depth-of-Field Floating Bokeh Motes
-        for px0, py0, sp_y, dr_x, rad, is_bk, pcol, ph in particles:
-            span = 345.0
-            py = 34.0 + ((py0 - 34.0 - u * span * (1.0 if sp_y < 42 else 2.0)) % span)
-            px = px0 + dr_x * math.sin(theta + ph)
-            twinkle = 0.45 + 0.55 * math.sin(theta * 2.0 + ph)
-            edge_fade = min(1.0, (py - 34.0) / 36.0, (379.0 - py) / 36.0)
-            pa = int(twinkle * edge_fade * ((135 if not is_bk else 95) if is_dark else (85 if not is_bk else 60)))
-            if pa > 6:
-                if is_bk:
-                    gd_f.ellipse((px - rad * 2.2, py - rad * 2.2, px + rad * 2.2, py + rad * 2.2), fill=(*pcol, pa))
-                else:
-                    vd_f.ellipse((px - rad, py - rad, px + rad, py + rad), fill=(*pcol, pa))
+  <style>
+    .led {{ animation: ledBlink 2.8s ease-in-out infinite; }}
+    .sheen {{ animation: sheenSlide 8.5s ease-in-out infinite; animation-delay: {spec['delay']}; }}
+    @keyframes ledBlink {{ 0%, 100% {{ opacity: 0.4; }} 50% {{ opacity: 1; }} }}
+    @keyframes sheenSlide {{
+      0%, 58% {{ transform: translateX(-180px) skewX(-22deg); }}
+      88%, 100% {{ transform: translateX({w + 180}px) skewX(-22deg); }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{ .led, .sheen {{ animation: none; }} }}
+  </style>
 
-        # Premultiply glow onto pure black BEFORE optical Screen blend (eliminates flat alpha-drop blobs!)
-        glow_blurred = glow.filter(ImageFilter.GaussianBlur(radius=9.0))
-        if is_dark:
-            glow_premul = Image.alpha_composite(black_bg, glow_blurred).convert("RGB")
-            scene_rgb = ImageChops.screen(studio_base.convert("RGB"), glow_premul).convert("RGBA")
-        else:
-            scene_rgb = Image.alpha_composite(studio_base, glow_blurred)
-        scene_rgb = Image.alpha_composite(scene_rgb, vfx)
+  <g clip-path="url(#cclip-{slug}-{theme_name})">
+    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#cbg-{slug}-{theme_name})"/>
+    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#cglow-{slug}-{theme_name})"/>
+    <line x1="18" y1="1.2" x2="{w - 18}" y2="1.2" stroke="url(#crim-{slug}-{theme_name})" stroke-width="1.5"/>
 
-        # Composite razor-sharp static editorial foreground
-        frame = Image.alpha_composite(scene_rgb, fg_1x)
-        fd_live = ImageDraw.Draw(frame, "RGBA")
+    <!-- Animated glass specular sheen -->
+    <rect x="0" y="-20" width="120" height="{h + 40}" fill="url(#csheen-{slug}-{theme_name})" class="sheen"/>
 
-        # Refined top-left crimson live beacon
-        p_a = int(135 + 120 * core_pulse)
-        fd_live.ellipse((42, 32, 52, 42), fill=(*cr, int(42 + 52 * core_pulse)))
-        fd_live.ellipse((44.5, 34.5, 49.5, 39.5), fill=(*cr, p_a))
+    <rect x="{pad}" y="{20 if is_large else 17}" width="36" height="36" rx="9" fill="{accent}" fill-opacity="{'0.13' if is_dark else '0.10'}" stroke="{accent}" stroke-opacity="0.38" stroke-width="1"/>
+    <g transform="translate({pad + 6}, {26 if is_large else 23})">
+      {arsenal_icon_svg(spec['icon'], accent)}
+    </g>
 
-        # Blinking crimson cursor on `> how is the system used?`
-        if math.sin(theta * 2.0) >= -0.15:
-            cx_cur = bio_end_x / S + 5
-            fd_live.rectangle((cx_cur, 175, cx_cur + 7, 190), fill=(*cr, 240))
+    <text x="{text_x}" y="{title_y}" fill="{t['ink']}" font-family="{DISPLAY_FONT_SVG}" font-size="{title_fs}" font-weight="700" letter-spacing="-0.3">{esc(spec['display_name'])}</text>
+    <circle cx="{text_x + 3.5}" cy="{domain_y - 3.2}" r="2.4" fill="{accent}" class="led"/>
+    <text x="{text_x + 11}" y="{domain_y}" fill="{accent}" font-family="{MONO_FONT_SVG}" font-size="9.5" font-weight="700" letter-spacing="0.85">{esc(spec['code'])} // {esc(spec['domain'])}</text>
 
-        # Animated Live Dual-Harmonic Oscilloscope inside bottom glass strip
-        ox0, ox1 = 38, 108
-        omid = 421
-        pts_a, pts_b = [], []
-        for ox in range(ox0, ox1 + 1, 2):
-            p = (ox - ox0) / (ox1 - ox0)
-            env = math.sin(p * math.pi)
-            ya = omid + math.sin(p * 4.0 * math.pi - theta * 2.0) * 8.0 * env
-            yb = omid + math.cos(p * 6.0 * math.pi + theta * 2.0) * 5.0 * env
-            pts_a.append((ox, ya))
-            pts_b.append((ox, yb))
-        fd_live.line(pts_b, fill=(*ic, 175), width=1)
-        fd_live.line(pts_a, fill=(*cr, 245), width=2)
-        em_p = int(135 + 120 * (0.5 + 0.5 * math.cos(theta * 2.0)))
-        fd_live.ellipse((118, 418, 124, 424), fill=(*em, em_p))
+    <g transform="translate({w - 28}, {21 if is_large else 18})" fill="none" stroke="{t['ink_muted']}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 2 9 L 9 2 M 3.5 2 L 9 2 L 9 7.5"/>
+    </g>
 
-        # Rounded clip over GitHub background
-        final = Image.new("RGBA", (W, H), (*canvas_rgb, 255))
-        final.paste(frame, (0, 0), mask_1x)
-        ImageDraw.Draw(final, "RGBA").rounded_rectangle(
-            (0, 0, W - 1, H - 1),
-            radius=14,
-            outline=hex_rgba(t["border"], 255),
-            width=1,
+    <text x="{pad}" y="{d1_y}" fill="{t['ink_sub']}" font-family="{SANS_FONT_SVG}" font-size="{desc_fs}">{esc(spec['line1'])}</text>
+    <text x="{pad}" y="{d2_y}" fill="{t['ink_sub']}" font-family="{SANS_FONT_SVG}" font-size="{desc_fs}">{esc(spec['line2'])}</text>
+
+    <line x1="{pad}" y1="{h - 46}" x2="{w - pad}" y2="{h - 46}" stroke="{t['divider']}" stroke-width="1"/>
+{chr(10).join(tags_svg)}
+
+    <g transform="translate({star_x - 16}, {h - 33})">
+      <polygon points="6,0.8 7.6,4.2 11.4,4.7 8.6,7.3 9.3,11.0 6,9.2 2.7,11.0 3.4,7.3 0.6,4.7 4.4,4.2" fill="{t['amber']}"/>
+    </g>
+    <text x="{star_x}" y="{h - 22}" fill="{t['ink']}" font-family="{MONO_FONT_SVG}" font-size="11" font-weight="700">{stars}</text>
+{fork_svg}
+  </g>
+
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="{rx}" fill="none" stroke="{t['border']}" stroke-width="1"/>
+</svg>
+'''
+
+
+def link_icon_svg(icon: str, stroke: str) -> str:
+    if icon == "globe":
+        return (
+            f'<circle cx="9" cy="9" r="6.8" fill="none" stroke="{stroke}" stroke-width="1.45"/>'
+            f'<ellipse cx="9" cy="9" rx="3.1" ry="6.8" fill="none" stroke="{stroke}" stroke-width="1.2"/>'
+            f'<line x1="2.4" y1="9" x2="15.6" y2="9" stroke="{stroke}" stroke-width="1.2"/>'
         )
-        frames_rgb.append(final.convert("RGB"))
-
-    return save_cinema_gif(
-        frames_rgb,
-        out_path,
-        duration_ms=62,
-        colors=256,
-        dither=Image.Dither.FLOYDSTEINBERG,
-        disposal=1,
+    if icon == "telegram":
+        return (
+            f'<path d="M 15.8 2.6 L 2.2 8.2 L 7.4 10.2 L 13.8 5.2 L 9.4 11.6 L 9.4 15.2 L 12 12.6 L 14.8 14.6 Z" '
+            f'fill="none" stroke="{stroke}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>'
+        )
+    if icon == "facebook":
+        return (
+            f'<rect x="2" y="2" width="14" height="14" rx="3.2" fill="none" stroke="{stroke}" stroke-width="1.45"/>'
+            f'<path d="M 10 15.5 L 10 9.2 L 12.2 9.2 M 10 9.2 L 8 9.2 M 10 9.2 L 10 7.1 C 10 6.1 10.6 5.5 11.8 5.5 L 12.6 5.5" '
+            f'fill="none" stroke="{stroke}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+    return (
+        f'<rect x="2" y="2" width="14" height="14" rx="3.8" fill="none" stroke="{stroke}" stroke-width="1.45"/>'
+        f'<circle cx="9" cy="9" r="3.1" fill="none" stroke="{stroke}" stroke-width="1.45"/>'
+        f'<circle cx="13" cy="5" r="0.95" fill="{stroke}"/>'
     )
 
 
-def render_terminal_gif(theme_name: str, m: dict[str, Any], out_path: Path) -> int:
-    """Render an ultra-clean full-width Ghostty/Black-Ops live animated attestation terminal GIF."""
-    t = THEMES[theme_name]
+def build_link_pill(theme_name: str, spec: dict[str, str]) -> str:
+    t = SVG_THEMES[theme_name]
     is_dark = t["is_dark"]
+    accent = t[spec["accent_key"]]
+    w, h = 228, 54
+    slug = spec["slug"]
 
-    W, H = 900, 224
-    S = 2
-    SW, SH = W * S, H * S
-    N_FRAMES = 40  # 2.5s seamless loop @ 16 FPS
+    return f'''<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(spec['label'])} — {esc(spec['sub'])}">
+  <title>{esc(spec['label'])}</title>
+  <defs>
+    <linearGradient id="lbg-{slug}-{theme_name}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{t['panel_top']}"/>
+      <stop offset="100%" stop-color="{t['panel_bot']}"/>
+    </linearGradient>
+    <linearGradient id="lrim-{slug}-{theme_name}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0"/>
+      <stop offset="45%" stop-color="{accent}" stop-opacity="{'0.65' if is_dark else '0.50'}"/>
+      <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="lclip-{slug}-{theme_name}">
+      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="11"/>
+    </clipPath>
+  </defs>
 
-    f_mono_b = load_font("JetBrainsMono-Bold.ttf", 12 * S)
-    f_mono_r = load_font("JetBrainsMono-Regular.ttf", 11 * S)
-    f_mono_sm = load_font("JetBrainsMono-Bold.ttf", 10 * S)
+  <g clip-path="url(#lclip-{slug}-{theme_name})">
+    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#lbg-{slug}-{theme_name})"/>
+    <line x1="16" y1="1.1" x2="{w - 16}" y2="1.1" stroke="url(#lrim-{slug}-{theme_name})" stroke-width="1.2"/>
 
-    cr = hex_rgba(t["crimson"])[:3]
-    ic = hex_rgba(t["ice"])[:3]
-    em = hex_rgba(t["emerald"])[:3]
-    am = hex_rgba(t["amber"])[:3]
-    ink = hex_rgba(t["ink"])[:3]
-    ink_soft = hex_rgba(t["ink_soft"])[:3]
-    ink_muted = hex_rgba(t["ink_muted"])[:3]
+    <rect x="12" y="11" width="32" height="32" rx="8" fill="{accent}" fill-opacity="{'0.13' if is_dark else '0.10'}" stroke="{accent}" stroke-opacity="0.34" stroke-width="0.9"/>
+    <g transform="translate(19, 18)">
+      {link_icon_svg(spec['icon'], accent)}
+    </g>
 
-    base = Image.new("RGBA", (SW, SH), hex_rgba(t["term_bg"], 255))
-    bd = ImageDraw.Draw(base, "RGBA")
+    <text x="54" y="25.5" fill="{t['ink']}" font-family="{DISPLAY_FONT_SVG}" font-size="12.8" font-weight="700">{esc(spec['label'])}</text>
+    <text x="54" y="39.5" fill="{t['ink_muted']}" font-family="{MONO_FONT_SVG}" font-size="9.0" font-weight="500">{esc(spec['sub'])}</text>
 
-    # Sleek minimalist window chrome
-    bd.rectangle((0, 0, SW, 36 * S), fill=hex_rgba(t["term_hdr"], 255))
-    bd.line([(0, 36 * S), (SW, 36 * S)], fill=hex_rgba(t["border"], 255), width=S)
-    bd.ellipse((20 * S, 14 * S, 28 * S, 22 * S), fill=(*cr, 255))
-    bd.ellipse((35 * S, 14 * S, 43 * S, 22 * S), fill=(*am, 255))
-    bd.ellipse((50 * S, 14 * S, 58 * S, 22 * S), fill=(*em, 255))
-    bd.text(
-        (76 * S, 11.5 * S),
-        "k4z3x0r@sec-lab ~ — cryptographic attestation & real-time telemetry",
-        font=f_mono_sm,
-        fill=(*ink_muted, 240),
-    )
+    <g transform="translate({w - 22}, 22)" fill="none" stroke="{t['ink_muted']}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 1.5 7.5 L 7.5 1.5 M 3.5 1.5 L 7.5 1.5 L 7.5 5.5"/>
+    </g>
+  </g>
 
-    # Crisp full-width real-time terminal readout
-    bd.text((26 * S, 50 * S), "k4z3x0r@sec-lab", font=f_mono_b, fill=(*cr, 255))
-    bd.text((146 * S, 50 * S), "~ $ ./kaze-verify --live --all", font=f_mono_b, fill=(*ink, 255))
-
-    lang_str = " · ".join(f"{lg['name']} {lg['pct']:.0f}%" for lg in m["languages"])
-    rel_part = f" ({m['latest_rel_tag']})" if m["latest_rel_tag"] else ""
-    lines = [
-        ("identity", f"SSH-ED25519 verified · {m['location']} · SLSA build provenance"),
-        ("latest_ship", f"{m['latest_repo']} @ {m['latest_sha']}{rel_part} · {m['latest_push_ict']}"),
-        ("security", "Android DEX/ELF64 · iOS DNS/MITM · Anti-Adblock · SHA-256"),
-        ("telemetry", f"{m['total_contributions']:,} ops/yr · {m['total_commits']:,} commits · {m['total_prs']:,} PRs · {m['active_days']}/365 days · {m['best_streak']}d streak"),
-        ("codebase", f"{lang_str} · {m['total_stars']:,} stars · {m['total_forks']:,} forks · {m['followers']:,} followers"),
-    ]
-    for idx, (key, val) in enumerate(lines):
-        ly = (76 + idx * 22) * S
-        bd.text((26 * S, ly), "[OK]", font=f_mono_b, fill=(*em, 255))
-        bd.text((66 * S, ly), key, font=f_mono_b, fill=(*ic, 255))
-        bd.text((148 * S, ly), ":", font=f_mono_r, fill=(*ink_muted, 230))
-        bd.text((160 * S, ly), val, font=f_mono_r, fill=(*ink_soft, 245))
-
-    mask_round = Image.new("L", (SW, SH), 0)
-    ImageDraw.Draw(mask_round).rounded_rectangle((0, 0, SW - 1, SH - 1), radius=12 * S, fill=255)
-    canvas_rgb = hex_rgba(t["canvas_hex"])[:3]
-
-    cmd = f"watch -n 900 ./kaze-audit --target {m['latest_repo']} --verify-signatures"
-    spinner = ["|", "/", "-", "\\"]
-
-    frames_rgb: list[Image.Image] = []
-    for fi in range(N_FRAMES):
-        u = fi / N_FRAMES
-        theta = u * 2.0 * math.pi
-        frame = base.copy()
-        od = ImageDraw.Draw(frame, "RGBA")
-
-        # Top-right animated real-time sync heartbeat
-        sp = spinner[(fi // 2) % len(spinner)]
-        sync_txt = f"[{sp}] AUTO-SYNC 15M"
-        sw = od.textlength(sync_txt, font=f_mono_sm)
-        od.text((SW - 22 * S - sw, 11.5 * S), sync_txt, font=f_mono_sm, fill=(*em, 255))
-
-        # Bottom live typing command
-        if fi < 24:
-            nc = int(((fi + 1) / 24.0) * len(cmd))
-        elif fi < 36:
-            nc = len(cmd)
-        else:
-            nc = max(0, int(((40 - fi) / 4.0) * len(cmd)))
-        typed = cmd[:nc]
-        od.text((26 * S, 192 * S), "k4z3x0r@sec-lab", font=f_mono_b, fill=(*cr, 255))
-        od.text((146 * S, 192 * S), f"~ $ {typed}", font=f_mono_r, fill=(*ink, 245))
-        cur_x = 146 * S + od.textlength(f"~ $ {typed}", font=f_mono_r) + 4 * S
-        if math.sin(theta * 3.0) >= -0.2 or fi < 24:
-            od.rectangle((cur_x, 193 * S, cur_x + 7 * S, 206 * S), fill=(*cr, 240))
-
-        out = Image.new("RGBA", (SW, SH), (*canvas_rgb, 255))
-        out.paste(frame, (0, 0), mask_round)
-        ImageDraw.Draw(out, "RGBA").rounded_rectangle(
-            (0, 0, SW - 1, SH - 1),
-            radius=12 * S,
-            outline=hex_rgba(t["border"], 255),
-            width=S,
-        )
-        frames_rgb.append(out.convert("RGB").resize((W, H), Image.Resampling.LANCZOS))
-
-    return save_cinema_gif(
-        frames_rgb,
-        out_path,
-        duration_ms=65,
-        colors=96,
-        dither=Image.Dither.NONE,
-    )
-
-
-def build_readme_markdown(m: dict[str, Any]) -> str:
-    """Generate clean, breathable, auto-updated GitHub README wrapping the 3D Cinema & Terminal GIFs."""
-    rows: list[str] = []
-    for spec in ARSENAL_SPECS:
-        rn = spec["repo"]
-        info = m["repo_summary"].get(rn, {})
-        stars = info.get("stars", 0)
-        forks = info.get("forks", 0)
-        rel = info.get("release") or ""
-        url = info.get("url") or f"https://github.com/{OWNER}/{rn}"
-        rel_badge = f" `{rel}`" if rel else ""
-        metrics_txt = f"**★ {stars}** · ⑂ {forks}" if forks > 0 else f"**★ {stars}**"
-        rows.append(
-            f"| [**{rn}**]({url}){rel_badge}<br><sub>{spec['domain']}</sub> "
-            f"| {spec['summary']} "
-            f"| {spec['stack']} "
-            f"| {metrics_txt} |"
-        )
-
-    table_block = "\n".join(rows)
-    return f"""<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/cinema-dark.gif" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/cinema-light.gif" />
-    <img src="assets/cinema-dark.gif" width="100%" alt="Nguyễn Ngọc Anh Tú (k4z3x0r) — Information Security, Reverse Engineering & Network Defense" />
-  </picture>
-</div>
-
-<br/>
-
-### Selected Security Work
-
-| Project | Scope | Stack | Live |
-| :--- | :--- | :--- | :---: |
-{table_block}
-
-<br/>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.gif" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/terminal-light.gif" />
-    <img src="assets/terminal-dark.gif" width="100%" alt="k4z3x0r — Real-Time Cryptographic Attestation & Security Telemetry Terminal" />
-  </picture>
-</div>
-
-<br/>
-
-<p align="center">
-  <a href="https://nguyenngocanhtu.duckdns.org/"><strong>Portal</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://t.me/NguyenNgocAnhTu"><strong>Telegram</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://www.facebook.com/NguyenNgocAnhTu.VN"><strong>Facebook</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://www.instagram.com/anhtu_lazy"><strong>Instagram</strong></a>
-  <br/>
-  <sub>Auto-synced every 15 minutes from live GitHub telemetry · Latest: <code>{m['latest_repo']}@{m['latest_sha']}</code> ({m['latest_push_ict']})</sub>
-</p>
-"""
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="11" fill="none" stroke="{t['border']}" stroke-width="1"/>
+</svg>
+'''
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render K4Z3X0R photorealistic 3D Cinema GIFs & live README.")
-    parser.add_argument("--force", action="store_true", help="Always rebuild even if telemetry hash is unchanged.")
+    parser = argparse.ArgumentParser(description="Render K4Z3X0R Chromium 3D Threat Globe Cinema GIFs & Glass SVGs.")
+    parser.add_argument("--force", action="store_true", help="Force rebuild even if telemetry hash is unchanged.")
     args = parser.parse_args()
 
     assets = REPO_ROOT / "assets"
@@ -853,24 +708,57 @@ def main() -> None:
             prev_hash = ""
 
     required = [
-        assets / "cinema-dark.gif",
-        assets / "cinema-light.gif",
-        assets / "terminal-dark.gif",
-        assets / "terminal-light.gif",
+        assets / "hero-dark.gif",
+        assets / "hero-light.gif",
+        assets / "secops-dark.gif",
+        assets / "secops-light.gif",
     ]
     if not args.force and prev_hash == metrics["state_hash"] and all(p.is_file() for p in required):
         print(f"UNCHANGED: Live telemetry hash {metrics['state_hash']} matches; skipping rebuild.")
         return
 
     sizes: dict[str, int] = {}
+    svg_count = 0
     for theme_name in ("dark", "light"):
-        c_path = assets / f"cinema-{theme_name}.gif"
-        sizes[c_path.name] = render_cinema_hero_gif(theme_name, metrics, c_path)
+        h_path = assets / f"hero-{theme_name}.gif"
+        sizes[h_path.name] = capture_scene_gif(
+            scene_file="hero.html",
+            theme_name=theme_name,
+            metrics=metrics,
+            width=960,
+            height=456,
+            n_frames=52,
+            duration_ms=52,
+            out_path=h_path,
+            colors=256,
+            dither=Image.Dither.NONE,
+        )
 
-        t_path = assets / f"terminal-{theme_name}.gif"
-        sizes[t_path.name] = render_terminal_gif(theme_name, metrics, t_path)
+        s_path = assets / f"secops-{theme_name}.gif"
+        sizes[s_path.name] = capture_scene_gif(
+            scene_file="secops.html",
+            theme_name=theme_name,
+            metrics=metrics,
+            width=960,
+            height=278,
+            n_frames=44,
+            duration_ms=56,
+            out_path=s_path,
+            colors=160,
+            dither=Image.Dither.NONE,
+        )
 
-    (REPO_ROOT / "README.md").write_text(build_readme_markdown(metrics), encoding="utf-8")
+        for repo_spec in ARSENAL_REPOS:
+            (assets / f"card-{repo_spec['slug']}-{theme_name}.svg").write_text(
+                build_arsenal_card_svg(theme_name, repo_spec, metrics), encoding="utf-8"
+            )
+            svg_count += 1
+
+        for link in LINKS:
+            (assets / f"link-{link['slug']}-{theme_name}.svg").write_text(
+                build_link_pill(theme_name, link), encoding="utf-8"
+            )
+            svg_count += 1
 
     STATE_FILE.write_text(
         json.dumps(
@@ -887,7 +775,7 @@ def main() -> None:
 
     gif_report = ", ".join(f"{k}={v / 1024:.0f}KB" for k, v in sizes.items())
     print(
-        f"OK: Generated 4 photorealistic Cinema/Terminal GIFs ({gif_report}) & live README for {OWNER} "
+        f"OK: Generated 4 Chromium Cinema GIFs ({gif_report}) & {svg_count} animated glass SVGs for {OWNER} "
         f"[hash={metrics['state_hash']} · latest={metrics['latest_repo']}@{metrics['latest_sha']}]."
     )
 

@@ -1,53 +1,48 @@
 {
-  "state_hash": "454bdf125201751a",
+  "state_hash": "802e1dd01f170264",
   "metrics": {
-    "total_contributions": 1979,
-    "total_commits": 1234,
-    "total_prs": 27,
+    "total_contributions": 2003,
+    "total_commits": 1640,
+    "total_prs": 274,
     "total_stars": 167,
     "total_forks": 46,
     "followers": 78,
-    "active_days": 195,
+    "active_days": 196,
     "best_streak": 143,
-    "latest_repo": "kazexor-patches",
-    "latest_sha": "ecdb470",
-    "latest_push_iso": "2026-12-10T21:06:31Z",
-    "latest_rel_tag": "v1.100.0",
+    "latest_repo": "NguyenNgocAnhTu",
+    "latest_sha": "f3c4a97",
+    "latest_push_iso": "2026-12-10T23:19:13Z",
+    "latest_rel_tag": "v3.2.6-apex",
     "repos": {
       "NguyenNgocAnhTu": {
         "stars": 74,
         "forks": 20,
         "release": "v3.2.6-apex",
-        "sha": "5729353",
-        "url": "https://github.com/k4z3x0r/NguyenNgocAnhTu"
+        "sha": "f3c4a97"
       },
       "kazexor-patches": {
         "stars": 38,
         "forks": 7,
         "release": "v1.100.0",
-        "sha": "ecdb470",
-        "url": "https://github.com/k4z3x0r/kazexor-patches"
+        "sha": "ecdb470"
       },
       "bypass-webfilm": {
         "stars": 18,
         "forks": 8,
         "release": "v5.0.0",
-        "sha": "1cb5047",
-        "url": "https://github.com/k4z3x0r/bypass-webfilm"
+        "sha": "1cb5047"
       },
       "GDrive_Turbo_Copy": {
         "stars": 24,
         "forks": 11,
         "release": "v2.5.0",
-        "sha": "19ce077",
-        "url": "https://github.com/k4z3x0r/GDrive_Turbo_Copy"
+        "sha": "19ce077"
       },
       "VMware-Workstation-Pro-For-broadcom": {
         "stars": 10,
         "forks": 0,
         "release": "v1.0.0",
-        "sha": "8ad2154",
-        "url": "https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom"
+        "sha": "8ad2154"
       }
     },
     "languages": [

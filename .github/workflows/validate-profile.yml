@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate README & Animated Cinema GIFs
+    name: Validate README, Cinema GIFs & Animated Glass SVGs
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -25,11 +25,12 @@ jobs:
       - name: Install Pillow validator dependency
         run: python -m pip install --disable-pip-version-check --quiet pillow
 
-      - name: Verify README and animated GIF asset integrity
+      - name: Verify README, animated GIFs, and dual-theme SVG integrity
         shell: python
         run: |
           import re
           import sys
+          import xml.etree.ElementTree as ET
           from pathlib import Path
           from PIL import Image
 
@@ -54,6 +55,18 @@ jobs:
               print("ERROR: Missing local asset references: " + ", ".join(missing), file=sys.stderr)
               sys.exit(1)
 
+          svgs = sorted((root / "assets").glob("*.svg"))
+          ns = "{http://www.w3.org/2000/svg}"
+          for asset in svgs:
+              svg = ET.parse(asset).getroot()
+              if svg.tag != f"{ns}svg" or not svg.get("viewBox") or svg.get("role") != "img":
+                  print(f"ERROR: Invalid SVG metadata in {asset}", file=sys.stderr)
+                  sys.exit(1)
+              title = svg.find(f"{ns}title")
+              if title is None or not (title.text or "").strip():
+                  print(f"ERROR: Missing <title> in {asset}", file=sys.stderr)
+                  sys.exit(1)
+
           gifs = sorted((root / "assets").glob("*.gif"))
           if len(gifs) < 4:
               print(f"ERROR: Expected 4 animated GIFs in assets/, found {len(gifs)}", file=sys.stderr)
@@ -62,7 +75,7 @@ jobs:
           for gif in gifs:
               sz = gif.stat().st_size
               if sz > 4_800_000:
-                  print(f"ERROR: {gif.name} exceeds 4.8MB Camo safe limit ({sz} bytes)", file=sys.stderr)
+                  print(f"ERROR: {gif.name} exceeds 4.8MB Camo limit ({sz} bytes)", file=sys.stderr)
                   sys.exit(1)
               with Image.open(gif) as im:
                   if im.format != "GIF" or getattr(im, "n_frames", 1) < 2:
@@ -75,4 +88,4 @@ jobs:
               print("ERROR: Orphan assets not referenced in README: " + ", ".join(orphans), file=sys.stderr)
               sys.exit(1)
 
-          print(f"OK: Validated {len(gifs)} animated GIFs, {len(local_refs)} local refs, 0 orphans.")
+          print(f"OK: Validated {len(gifs)} animated GIFs, {len(svgs)} SVGs, {len(local_refs)} refs, 0 orphans.")
