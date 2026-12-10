@@ -7,13 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: "Force rebuild of all animated GIFs & SVGs even if metrics are unchanged"
+        description: "Force rebuild of all animated Cinema GIFs & README even if metrics are unchanged"
         type: boolean
         default: false
   push:
     branches: ["main"]
     paths:
       - ".github/scripts/render_profile.py"
+      - ".github/studio/**"
       - ".github/fonts/**"
 
 concurrency:
@@ -36,7 +37,7 @@ jobs:
       - name: Install Pillow renderer dependency
         run: python -m pip install --disable-pip-version-check --quiet pillow
 
-      - name: Render real-time 3D Infosec GIFs & dual-theme SVGs
+      - name: Render real-time 3D Cinema GIFs, Live Terminal & README
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -50,9 +51,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/ .github/telemetry_state.json
+          git add README.md assets/ .github/telemetry_state.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore(telemetry): sync live Infosec cinema & stats [skip ci]"
+            git commit -m "chore(telemetry): sync real-time 3D Infosec cinema & stats [skip ci]"
             git pull --rebase origin main
             git push origin main
           else

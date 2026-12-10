@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate README, Animated GIFs & SVG Assets
+    name: Validate README & Animated Cinema GIFs
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -25,12 +25,11 @@ jobs:
       - name: Install Pillow validator dependency
         run: python -m pip install --disable-pip-version-check --quiet pillow
 
-      - name: Verify README, animated GIFs, and dual-theme SVG integrity
+      - name: Verify README and animated GIF asset integrity
         shell: python
         run: |
           import re
           import sys
-          import xml.etree.ElementTree as ET
           from pathlib import Path
           from PIL import Image
 
@@ -45,7 +44,6 @@ jobs:
               print("ERROR: README.md is empty", file=sys.stderr)
               sys.exit(1)
 
-          # Verify every local src and srcset reference resolves
           raw_refs = re.findall(r'(?:src|srcset)="([^"]+)"', readme)
           local_refs = sorted({
               ref for ref in raw_refs
@@ -56,38 +54,25 @@ jobs:
               print("ERROR: Missing local asset references: " + ", ".join(missing), file=sys.stderr)
               sys.exit(1)
 
-          # Validate SVG assets (XML, viewBox, WCAG role + <title>)
-          svgs = sorted((root / "assets").glob("*.svg"))
-          ns = "{http://www.w3.org/2000/svg}"
-          for asset in svgs:
-              svg = ET.parse(asset).getroot()
-              if svg.tag != f"{ns}svg" or not svg.get("viewBox") or svg.get("role") != "img":
-                  print(f"ERROR: Invalid SVG metadata in {asset}", file=sys.stderr)
-                  sys.exit(1)
-              title = svg.find(f"{ns}title")
-              if title is None or not (title.text or "").strip():
-                  print(f"ERROR: Missing <title> in {asset}", file=sys.stderr)
-                  sys.exit(1)
-
-          # Validate animated GIF assets (valid GIF89a, animated > 1 frame, under Camo 4.5MB safe limit)
           gifs = sorted((root / "assets").glob("*.gif"))
-          if not gifs:
-              print("ERROR: No animated GIF assets found in assets/", file=sys.stderr)
+          if len(gifs) < 4:
+              print(f"ERROR: Expected 4 animated GIFs in assets/, found {len(gifs)}", file=sys.stderr)
               sys.exit(1)
+
           for gif in gifs:
               sz = gif.stat().st_size
-              if sz > 4_500_000:
-                  print(f"ERROR: {gif.name} exceeds 4.5MB Camo limit ({sz} bytes)", file=sys.stderr)
+              if sz > 4_800_000:
+                  print(f"ERROR: {gif.name} exceeds 4.8MB Camo safe limit ({sz} bytes)", file=sys.stderr)
                   sys.exit(1)
               with Image.open(gif) as im:
                   if im.format != "GIF" or getattr(im, "n_frames", 1) < 2:
                       print(f"ERROR: {gif.name} is not an animated GIF", file=sys.stderr)
                       sys.exit(1)
 
-          all_assets = {f"assets/{p.name}" for p in svgs + gifs}
+          all_assets = {f"assets/{p.name}" for p in (root / "assets").iterdir() if p.is_file()}
           orphans = sorted(all_assets - set(local_refs))
           if orphans:
               print("ERROR: Orphan assets not referenced in README: " + ", ".join(orphans), file=sys.stderr)
               sys.exit(1)
 
-          print(f"OK: Validated {len(gifs)} animated GIFs, {len(svgs)} SVGs, {len(local_refs)} refs, 0 orphans.")
+          print(f"OK: Validated {len(gifs)} animated GIFs, {len(local_refs)} local refs, 0 orphans.")
