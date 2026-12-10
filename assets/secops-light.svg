@@ -67,7 +67,7 @@
 
     <text x="28" y="181" fill="#0284c7" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600">ACTIVITY</text>
     <text x="98" y="181" fill="#64748b" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5">:</text>
-    <text x="110" y="181" fill="#0b1220" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600">1,633 commits · 274 PRs · 196/365 active days</text>
+    <text x="110" y="181" fill="#0b1220" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600">1,234 commits · 27 PRs · 195/365 active days</text>
 
     <text x="28" y="199" fill="#0284c7" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600">IMPACT</text>
     <text x="98" y="199" fill="#64748b" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5">:</text>
