@@ -1,18 +1,18 @@
 {
-  "state_hash": "6a3b7c989410d2a4",
+  "state_hash": "852d598459799f3f",
   "metrics": {
-    "total_contributions": 1981,
-    "total_commits": 1234,
+    "total_contributions": 2020,
+    "total_commits": 1267,
     "total_prs": 27,
-    "total_stars": 167,
+    "total_stars": 171,
     "total_forks": 46,
-    "followers": 78,
-    "active_days": 195,
+    "followers": 81,
+    "active_days": 196,
     "best_streak": 143,
-    "latest_repo": "NguyenNgocAnhTu",
-    "latest_sha": "f3c4a97",
-    "latest_push_iso": "2026-12-10T23:19:13Z",
-    "latest_rel_tag": "v3.2.6-apex",
+    "latest_repo": "kazexor-patches",
+    "latest_sha": "74add8a",
+    "latest_push_iso": "2026-12-11T06:10:01Z",
+    "latest_rel_tag": "v1.104.0",
     "repos": {
       "NguyenNgocAnhTu": {
         "stars": 74,
@@ -21,10 +21,10 @@
         "sha": "f3c4a97"
       },
       "kazexor-patches": {
-        "stars": 38,
+        "stars": 41,
         "forks": 7,
-        "release": "v1.100.0",
-        "sha": "ecdb470"
+        "release": "v1.104.0",
+        "sha": "74add8a"
       },
       "bypass-webfilm": {
         "stars": 18,
@@ -33,7 +33,7 @@
         "sha": "1cb5047"
       },
       "GDrive_Turbo_Copy": {
-        "stars": 24,
+        "stars": 25,
         "forks": 11,
         "release": "v2.5.0",
         "sha": "19ce077"
@@ -48,19 +48,19 @@
     "languages": [
       [
         "Java",
-        57.4
+        62.9
       ],
       [
         "Kotlin",
-        21.5
+        18.8
       ],
       [
         "JavaScript",
-        16.5
+        14.3
       ],
       [
         "Python",
-        4.6
+        4.0
       ]
     ]
   }

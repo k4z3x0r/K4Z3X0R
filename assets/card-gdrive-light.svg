@@ -92,7 +92,7 @@
     <g transform="translate(216, 115)">
       <polygon points="6,0.8 7.6,4.2 11.4,4.7 8.6,7.3 9.3,11.0 6,9.2 2.7,11.0 3.4,7.3 0.6,4.7 4.4,4.2" fill="#d97706"/>
     </g>
-    <text x="232" y="126" fill="#09111f" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="11" font-weight="700">24</text>
+    <text x="232" y="126" fill="#09111f" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="11" font-weight="700">25</text>
     <g transform="translate(264, 115)" fill="none" stroke="#64748b" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="3" cy="3" r="1.7"/><circle cx="9.5" cy="3" r="1.7"/><circle cx="6.25" cy="10.5" r="1.7"/>
       <path d="M 3 4.8 C 3 7.2 6.25 7.2 6.25 8.8 M 9.5 4.8 C 9.5 7.2 6.25 7.2 6.25 8.8"/>
