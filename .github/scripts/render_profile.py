@@ -394,8 +394,9 @@ def encode_frames_to_gif(
     frames_dir: Path,
     out_path: Path,
     duration_ms: int,
-    colors: int = 256,
+    colors: int = 255,
     dither: Image.Dither = Image.Dither.NONE,
+    corner_radius: int = 16,
 ) -> int:
     pngs = sorted(frames_dir.glob("frame_*.png"))
     if not pngs:
@@ -409,8 +410,22 @@ def encode_frames_to_gif(
     for i, idx in enumerate(sample_idx):
         strip.paste(imgs[idx], (0, i * h))
 
-    palette_img = strip.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-    quantized = [im.quantize(palette=palette_img, dither=dither) for im in imgs]
+    # Reserve palette index 255 for transparent rounded corners (blends cleanly on ANY GitHub theme!)
+    n_colors = min(255, colors)
+    palette_img = strip.quantize(colors=n_colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+
+    # Rounded rectangle mask (255 inside card, 0 outside corners)
+    from PIL import ImageDraw
+    corner_mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(corner_mask).rounded_rectangle((0, 0, w - 1, h - 1), radius=corner_radius, fill=255)
+    inv_mask = corner_mask.point(lambda v: 255 if v == 0 else 0)
+
+    quantized = []
+    for im in imgs:
+        q = im.quantize(palette=palette_img, dither=dither)
+        q.paste(255, mask=inv_mask)
+        quantized.append(q)
+
     quantized[0].save(
         out_path,
         save_all=True,
@@ -419,6 +434,7 @@ def encode_frames_to_gif(
         loop=0,
         optimize=True,
         disposal=1,
+        transparency=255,
     )
     return out_path.stat().st_size
 
@@ -796,14 +812,11 @@ def main() -> None:
 
     required_gifs = [
         assets / "hero-dark.gif",
-        assets / "hero-light.gif",
         assets / "secops-dark.gif",
-        assets / "secops-light.gif",
     ]
     required_links = [
-        assets / f"link-{link['slug']}-{th}.svg"
+        assets / f"link-{link['slug']}-dark.svg"
         for link in LINKS
-        for th in ("dark", "light")
     ]
     gifs_ready = all(p.is_file() for p in required_gifs)
     links_ready = all(p.is_file() for p in required_links)
@@ -814,7 +827,7 @@ def main() -> None:
 
     sizes: dict[str, int] = {}
     svg_count = 0
-    for theme_name in ("dark", "light"):
+    for theme_name in ("dark",):
         if not args.svg_only:
             h_path = assets / f"hero-{theme_name}.gif"
             sizes[h_path.name] = capture_scene_gif(
@@ -826,7 +839,7 @@ def main() -> None:
                 n_frames=64,
                 duration_ms=42,
                 out_path=h_path,
-                colors=256,
+                colors=255,
                 dither=Image.Dither.NONE,
             )
 

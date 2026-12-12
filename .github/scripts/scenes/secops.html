@@ -416,7 +416,7 @@ window.initScene = function(themeName, metrics) {
     const col = T.langColors[lg.name] || T.inkMuted;
     const seg = document.createElement('div');
     seg.className = 'lang-seg';
-    seg.style.width = `${Math.max(4, lg.pct)}%`;
+    seg.style.flex = `${Math.max(4, lg.pct)} 1 0%`;
     seg.style.background = col;
     bar.appendChild(seg);
 

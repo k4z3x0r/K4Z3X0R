@@ -68,8 +68,8 @@ jobs:
                   sys.exit(1)
 
           gifs = sorted((root / "assets").glob("*.gif"))
-          if len(gifs) < 4:
-              print(f"ERROR: Expected 4 animated GIFs in assets/, found {len(gifs)}", file=sys.stderr)
+          if len(gifs) < 2:
+              print(f"ERROR: Expected 2 animated GIFs in assets/, found {len(gifs)}", file=sys.stderr)
               sys.exit(1)
 
           for gif in gifs:
