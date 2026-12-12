@@ -32,9 +32,9 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 960px;
-    height: 468px;
+    height: 440px;
     overflow: hidden;
-    background: var(--outer-bg, #0d1117);
+    background: #0d1117;
     font-family: 'BeVietnamPro', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
@@ -42,73 +42,61 @@
   .stage {
     position: relative;
     width: 960px;
-    height: 468px;
+    height: 440px;
     border-radius: 16px;
     overflow: hidden;
-    background: var(--stage-bg);
-    border: 1px solid var(--border);
+    background: radial-gradient(ellipse 85% 90% at 76% 42%, #111827 0%, #07090E 55%, #040508 100%);
+    border: 1px solid rgba(255, 255, 255, 0.085);
+  }
+
+  /* Subtle luxury top specular edge */
+  .top-specular {
+    position: absolute;
+    top: 0; left: 40px; right: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 46, 76, 0.55) 28%, rgba(255, 255, 255, 0.32) 52%, rgba(56, 189, 248, 0.45) 76%, transparent 100%);
+    z-index: 8;
+  }
+  .top-beam {
+    position: absolute;
+    top: 0;
+    width: 140px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+    z-index: 9;
   }
 
   canvas#bgCanvas {
     position: absolute;
     inset: 0;
     width: 960px;
-    height: 468px;
+    height: 440px;
     display: block;
+    z-index: 1;
   }
 
-  /* Animated top laser bezel runner */
-  .top-rim {
+  /* Editorial Left Column */
+  .editorial {
     position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent 0%, var(--crimson) 24%, var(--cyan) 64%, transparent 100%);
-    opacity: 0.80;
-    z-index: 6;
-  }
-  .top-runner {
-    position: absolute;
-    top: 0;
-    width: 190px;
-    height: 2.2px;
-    background: linear-gradient(90deg, transparent, #ffffff 50%, var(--cyan) 72%, transparent);
-    z-index: 7;
-  }
-
-  .hero-left {
-    position: absolute;
-    top: 26px;
-    left: 40px;
-    width: 472px;
+    top: 38px;
+    left: 46px;
+    width: 470px;
     z-index: 5;
   }
 
-  .status-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-
-  .live-pill {
-    position: relative;
-    overflow: hidden;
+  .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--pill-bg);
-    border: 1px solid var(--pill-border);
+    gap: 9px;
+    margin-bottom: 18px;
     font-family: 'JetBrainsMono', monospace;
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--ink-soft);
-    backdrop-filter: blur(14px);
+    letter-spacing: 0.18em;
+    color: #94A3B8;
+    text-transform: uppercase;
   }
-
-  .live-dot-wrap {
+  .eyebrow-dot-wrap {
     position: relative;
     width: 8px;
     height: 8px;
@@ -116,1033 +104,637 @@
     align-items: center;
     justify-content: center;
   }
-  .live-dot {
+  .eyebrow-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--crimson);
+    background: #FF2E4C;
   }
-  .live-ring {
+  .eyebrow-ring {
     position: absolute;
     inset: -3px;
     border-radius: 50%;
-    border: 1.5px solid var(--crimson);
+    border: 1.5px solid #FF2E4C;
   }
-
-  .ver-pill {
-    position: relative;
-    overflow: hidden;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--em-pill-bg);
-    border: 1px solid var(--em-pill-border);
-    font-family: 'JetBrainsMono', monospace;
+  .eyebrow-sep {
+    color: rgba(148, 163, 184, 0.35);
+  }
+  .eyebrow-handle {
+    color: #E2E8F0;
+  }
+  .eyebrow-sig {
+    color: #10B981;
     font-size: 9.8px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--emerald);
-  }
-  .ver-dot {
-    width: 5.5px;
-    height: 5.5px;
-    border-radius: 50%;
-    background: var(--emerald);
-  }
-  .pill-sheen {
-    position: absolute;
-    top: -10px;
-    width: 30px;
-    height: 46px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
-    transform: skewX(-24deg);
-    pointer-events: none;
+    letter-spacing: 0.12em;
   }
 
   .hero-name {
-    font-size: 43px;
+    font-size: 46px;
     font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.032em;
-    margin-bottom: 9px;
-    background-image: var(--name-grad);
+    line-height: 1.06;
+    letter-spacing: -0.036em;
+    margin-bottom: 13px;
+    background-image: linear-gradient(108deg, #FFFFFF 0%, #F1F5F9 34%, #CBD5E1 48%, #FFFFFF 54%, #94A3B8 100%);
     background-size: 260% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* Laser underline sweeping beneath name */
-  .name-rail {
-    position: relative;
-    width: 340px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--rail-line);
-    overflow: hidden;
-    margin-bottom: 11px;
+  .hero-manifesto {
+    font-size: 13.4px;
+    font-weight: 400;
+    color: #94A3B8;
+    letter-spacing: 0.005em;
+    line-height: 1.45;
+    margin-bottom: 28px;
+    white-space: nowrap;
   }
-  .name-laser {
-    position: absolute;
-    top: 0;
-    width: 120px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--crimson) 45%, var(--cyan) 78%, transparent);
+  .hero-manifesto strong {
+    color: #F1F5F9;
+    font-weight: 600;
   }
-
-  .hero-role {
-    font-size: 14.2px;
-    font-weight: 500;
-    color: var(--crimson);
-    letter-spacing: 0.01em;
-    margin-bottom: 14px;
-  }
-
-  .prompt-line {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'JetBrainsMono', monospace;
-    font-size: 13.5px;
+  .accent-slash {
+    color: #FF2E4C;
+    margin: 0 5px;
     font-weight: 700;
-    color: var(--ink-soft);
-    margin-bottom: 16px;
-    height: 22px;
-  }
-  .prompt-chev { color: var(--crimson); }
-  .prompt-cur {
-    display: inline-block;
-    width: 7.5px;
-    height: 15px;
-    background: var(--crimson);
-    margin-left: 2px;
-    border-radius: 1px;
   }
 
-  /* 4 Interactive Scanning Discipline Rows */
-  .specs {
+  /* Architectural 2x2 Discipline Grid (Clean, airy, zero boxy clutter) */
+  .discipline-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 26px;
+    width: 446px;
+  }
+  .disc-item {
+    position: relative;
+    padding-left: 13px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    position: relative;
+    gap: 3px;
   }
-  .spec-item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 5px 12px 5px 13px;
-    border-radius: 7px;
-    border: 1px solid transparent;
-    width: 418px;
-  }
-  .spec-bar {
+  .disc-tick {
     position: absolute;
     left: 0;
-    top: 5px;
-    bottom: 5px;
-    width: 2.8px;
+    top: 3px;
+    bottom: 3px;
+    width: 2px;
     border-radius: 2px;
+    background: rgba(148, 163, 184, 0.25);
   }
-  .spec-num {
-    font-family: 'JetBrainsMono', monospace;
-    font-size: 9.6px;
-    font-weight: 700;
-    width: 18px;
-    flex-shrink: 0;
+  .disc-title {
+    font-size: 12.6px;
+    font-weight: 600;
+    color: #E2E8F0;
+    letter-spacing: -0.01em;
   }
-  .spec-title {
-    font-size: 12.2px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .spec-sub {
+  .disc-meta {
     font-family: 'JetBrainsMono', monospace;
     font-size: 9.8px;
-    color: var(--ink-muted);
-    margin-left: auto;
+    color: #64748B;
+    letter-spacing: 0.04em;
   }
 
-  /* Bottom Floating Frosted Glass HUD */
-  .hud-bar {
+  /* Bottom Full-Bleed Architectural Telemetry Strip */
+  .telemetry-strip {
     position: absolute;
-    left: 22px;
-    right: 22px;
-    bottom: 15px;
-    height: 56px;
-    border-radius: 12px;
-    background: var(--hud-bg);
-    border: 1px solid var(--hud-border);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 64px;
+    background: linear-gradient(180deg, rgba(8, 11, 17, 0.72) 0%, rgba(5, 7, 11, 0.94) 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.075);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 18px;
+    padding: 0 46px;
     z-index: 7;
-    overflow: hidden;
-  }
-  .hud-sheen {
-    position: absolute;
-    top: -10px;
-    width: 90px;
-    height: 80px;
-    background: linear-gradient(90deg, transparent, var(--hud-sheen), transparent);
-    transform: skewX(-24deg);
-    pointer-events: none;
   }
 
-  .hud-left {
+  .strip-left {
     display: flex;
     align-items: center;
     gap: 14px;
-    z-index: 2;
   }
-  canvas#eqCanvas {
-    width: 84px;
-    height: 28px;
+  canvas#waveCanvas {
+    width: 72px;
+    height: 26px;
     display: block;
   }
-  .hud-live-meta {
+  .live-meta {
     display: flex;
     flex-direction: column;
     gap: 2px;
   }
-  .hud-ship {
+  .live-commit {
     display: flex;
     align-items: center;
     gap: 7px;
     font-family: 'JetBrainsMono', monospace;
     font-size: 11px;
     font-weight: 700;
-    color: var(--ink);
+    color: #F1F5F9;
   }
-  .hud-ship-dot {
-    width: 6.5px;
-    height: 6.5px;
+  .live-commit-dot {
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: var(--emerald);
+    background: #10B981;
   }
-  .hud-time {
+  .live-sub {
     font-family: 'JetBrainsMono', monospace;
-    font-size: 9.3px;
-    color: var(--ink-muted);
-    letter-spacing: 0.04em;
+    font-size: 9.2px;
+    color: #64748B;
+    letter-spacing: 0.05em;
   }
 
-  .hud-stats {
+  .strip-stats {
     display: flex;
     align-items: center;
-    gap: 15px;
-    z-index: 2;
+    gap: 20px;
   }
-  .hud-stat {
+  .stat-col {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    min-width: 50px;
+    align-items: flex-end;
+    gap: 1px;
   }
-  .hud-stat-val {
+  .stat-val {
     font-family: 'JetBrainsMono', monospace;
-    font-size: 13.8px;
+    font-size: 14.5px;
     font-weight: 700;
-    color: var(--ink);
-    line-height: 1.15;
+    color: #F8FAFC;
+    letter-spacing: -0.02em;
   }
-  .hud-stat-val.crimson { color: var(--crimson); }
-  .hud-stat-val.emerald { color: var(--emerald); }
-  .hud-stat-lbl {
+  .stat-val.crimson { color: #FF2E4C; }
+  .stat-val.cyan { color: #38BDF8; }
+  .stat-lbl {
     font-family: 'JetBrainsMono', monospace;
-    font-size: 8.6px;
-    color: var(--ink-muted);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 8.2px;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 0.12em;
   }
-  .hud-sep {
+  .stat-div {
     width: 1px;
     height: 24px;
-    background: var(--hud-sep);
-  }
-
-  .top-right-tag {
-    position: absolute;
-    top: 17px;
-    right: 26px;
-    font-family: 'JetBrainsMono', monospace;
-    font-size: 9.6px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--ink-muted);
-    z-index: 6;
+    background: rgba(255, 255, 255, 0.08);
   }
 </style>
 </head>
 <body>
-  <div class="stage" id="stage">
-    <canvas id="bgCanvas" width="1920" height="936"></canvas>
-    <div class="top-rim"></div>
-    <div class="top-runner" id="topRunner"></div>
-    <div class="top-right-tag">@K4Z3X0R · 10.8°N 106.7°E · UTC+7</div>
+  <div class="stage">
+    <canvas id="bgCanvas" width="1920" height="880"></canvas>
+    <div class="top-specular"></div>
+    <div class="top-beam" id="topBeam"></div>
 
-    <div class="hero-left">
-      <div class="status-row">
-        <div class="live-pill">
-          <span class="live-dot-wrap">
-            <span class="live-ring" id="liveRing"></span>
-            <span class="live-dot"></span>
-          </span>
-          <span>INFORMATION SECURITY</span>
-        </div>
-        <div class="ver-pill">
-          <span class="ver-dot"></span>
-          <span>ED25519 SIGNED</span>
-          <span class="pill-sheen" id="pillSheen"></span>
-        </div>
+    <div class="editorial">
+      <div class="eyebrow">
+        <span class="eyebrow-dot-wrap">
+          <span class="eyebrow-ring" id="liveRing"></span>
+          <span class="eyebrow-dot"></span>
+        </span>
+        <span>INFORMATION SECURITY</span>
+        <span class="eyebrow-sep">/</span>
+        <span class="eyebrow-handle">@K4Z3X0R</span>
+        <span class="eyebrow-sep">·</span>
+        <span class="eyebrow-sig">ED25519</span>
       </div>
 
-      <div class="hero-name" id="heroName">Nguyễn Ngọc Anh Tú</div>
-      <div class="name-rail"><div class="name-laser" id="nameLaser"></div></div>
-      <div class="hero-role">Security Researcher · Reverse Engineering · Network Defense</div>
+      <h1 class="hero-name" id="heroName">Nguyễn Ngọc Anh Tú</h1>
 
-      <div class="prompt-line">
-        <span class="prompt-chev">&gt;</span>
-        <span id="bioText">how is the system used?</span>
-        <span class="prompt-cur" id="promptCur"></span>
+      <div class="hero-manifesto">
+        <strong>Security Researcher</strong>
+        <span class="accent-slash">/</span>
+        Reverse Engineering
+        <span class="accent-slash">/</span>
+        Network Defense
       </div>
 
-      <div class="specs">
-        <div class="spec-item" id="sp0" data-color="crimson">
-          <span class="spec-bar" style="background: var(--crimson);"></span>
-          <span class="spec-num" style="color: var(--crimson);">01</span>
-          <span class="spec-title">Mobile Binary RE</span>
-          <span class="spec-sub">DEX · Smali · ELF64</span>
+      <div class="discipline-grid">
+        <div class="disc-item" id="d0">
+          <div class="disc-tick" id="dt0"></div>
+          <div class="disc-title">Mobile Binary RE</div>
+          <div class="disc-meta">DEX · Smali · ELF64</div>
         </div>
-        <div class="spec-item" id="sp1" data-color="cyan">
-          <span class="spec-bar" style="background: var(--cyan);"></span>
-          <span class="spec-num" style="color: var(--cyan);">02</span>
-          <span class="spec-title">Network &amp; DNS Defense</span>
-          <span class="spec-sub">iOS MITM · Adblock</span>
+        <div class="disc-item" id="d1">
+          <div class="disc-tick" id="dt1"></div>
+          <div class="disc-title">Network &amp; DNS Defense</div>
+          <div class="disc-meta">iOS MITM · Traffic Filter</div>
         </div>
-        <div class="spec-item" id="sp2" data-color="amber">
-          <span class="spec-bar" style="background: var(--amber);"></span>
-          <span class="spec-num" style="color: var(--amber);">03</span>
-          <span class="spec-title">Web Anti-Detection</span>
-          <span class="spec-sub">DOM · M3U8 Bypass</span>
+        <div class="disc-item" id="d2">
+          <div class="disc-tick" id="dt2"></div>
+          <div class="disc-title">Web Anti-Detection</div>
+          <div class="disc-meta">DOM · M3U8 Handoff</div>
         </div>
-        <div class="spec-item" id="sp3" data-color="emerald">
-          <span class="spec-bar" style="background: var(--emerald);"></span>
-          <span class="spec-num" style="color: var(--emerald);">04</span>
-          <span class="spec-title">Supply-Chain Trust</span>
-          <span class="spec-sub">SLSA · SHA-256 · Ed25519</span>
+        <div class="disc-item" id="d3">
+          <div class="disc-tick" id="dt3"></div>
+          <div class="disc-title">Supply-Chain Trust</div>
+          <div class="disc-meta">SLSA · SHA-256 · Ed25519</div>
         </div>
       </div>
     </div>
 
-    <div class="hud-bar">
-      <div class="hud-sheen" id="hudSheen"></div>
-      <div class="hud-left">
-        <canvas id="eqCanvas" width="168" height="56"></canvas>
-        <div class="hud-live-meta">
-          <div class="hud-ship">
-            <span class="hud-ship-dot" id="shipDot"></span>
-            <span id="hudShipText">NguyenNgocAnhTu@f3c4a97 · v3.2.6-apex</span>
+    <div class="telemetry-strip">
+      <div class="strip-left">
+        <canvas id="waveCanvas" width="144" height="52"></canvas>
+        <div class="live-meta">
+          <div class="live-commit">
+            <span class="live-commit-dot" id="commitDot"></span>
+            <span id="shipText">kazexor-patches@41488c3 · v1.128.0</span>
           </div>
-          <div class="hud-time" id="hudTimeText">REAL-TIME SYNC · 11 DEC 06:19 ICT</div>
+          <div class="live-sub" id="syncTime">REAL-TIME SYNC · 13 DEC 04:22 ICT · UTC+7</div>
         </div>
       </div>
-      <div class="hud-stats">
-        <div class="hud-stat"><span class="hud-stat-val crimson" id="stOps">2,003</span><span class="hud-stat-lbl">ops/yr</span></div>
-        <div class="hud-sep"></div>
-        <div class="hud-stat"><span class="hud-stat-val" id="stStars">167</span><span class="hud-stat-lbl">stars</span></div>
-        <div class="hud-sep"></div>
-        <div class="hud-stat"><span class="hud-stat-val" id="stForks">46</span><span class="hud-stat-lbl">forks</span></div>
-        <div class="hud-sep"></div>
-        <div class="hud-stat"><span class="hud-stat-val" id="stFollow">78</span><span class="hud-stat-lbl">followers</span></div>
-        <div class="hud-sep"></div>
-        <div class="hud-stat"><span class="hud-stat-val emerald" id="stStreak">143d</span><span class="hud-stat-lbl">streak</span></div>
+
+      <div class="strip-stats">
+        <div class="stat-col">
+          <span class="stat-val crimson" id="stOps">2,254</span>
+          <span class="stat-lbl">OPS / YR</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-col">
+          <span class="stat-val" id="stStars">185</span>
+          <span class="stat-lbl">STARS</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-col">
+          <span class="stat-val" id="stForks">47</span>
+          <span class="stat-lbl">FORKS</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-col">
+          <span class="stat-val" id="stFollowers">83</span>
+          <span class="stat-lbl">FOLLOWERS</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-col">
+          <span class="stat-val cyan" id="stStreak">143d</span>
+          <span class="stat-lbl">STREAK</span>
+        </div>
       </div>
     </div>
   </div>
 
 <script>
-const THEME_CFG = {
-  dark: {
-    outerBg: '#0d1117',
-    stageBg: 'radial-gradient(circle at 74% 46%, #131f36 0%, #090e18 48%, #04060b 100%)',
-    border: '#1e2a3f',
-    ink: '#f8fafc',
-    inkSoft: '#cbd5e1',
-    inkMuted: '#64748b',
-    crimson: '#ff2e58',
-    cyan: '#00e5ff',
-    emerald: '#10b981',
-    amber: '#f59e0b',
-    pillBg: 'rgba(13, 21, 38, 0.78)',
-    pillBorder: 'rgba(148, 163, 184, 0.24)',
-    emPillBg: 'rgba(16, 185, 129, 0.14)',
-    emPillBorder: 'rgba(16, 185, 129, 0.42)',
-    railLine: 'rgba(148, 163, 184, 0.18)',
-    hudBg: 'rgba(7, 11, 20, 0.80)',
-    hudBorder: 'rgba(148, 163, 184, 0.18)',
-    hudSep: 'rgba(148, 163, 184, 0.18)',
-    hudSheen: 'rgba(255, 255, 255, 0.09)',
-    nameGrad: 'linear-gradient(108deg, #cbd5e1 0%, #ffffff 30%, #00e5ff 44%, #ff6b86 52%, #ffffff 64%, #e2e8f0 100%)',
-    globeFill0: '#182844',
-    globeFill1: '#0a1222',
-    globeFill2: '#04070e',
-    atmoA: 'rgba(0, 229, 255, 0.28)',
-    atmoB: 'rgba(255, 46, 88, 0.22)',
-    dotFront: [125, 211, 252],
-    dotLand: [248, 250, 252],
-    dotBack: [51, 65, 85],
-    gridStroke: 'rgba(56, 189, 248, 0.10)',
-    ringA: 'rgba(0, 229, 255, 0.45)',
-    ringB: 'rgba(255, 46, 88, 0.42)',
-    ringC: 'rgba(16, 185, 129, 0.34)',
-    hexCol: 'rgba(0, 229, 255, 0.22)',
-    hexLead: 'rgba(255, 46, 88, 0.72)',
-    specHiBg: 'rgba(255, 255, 255, 0.045)',
-    specHiBorder: 'rgba(148, 163, 184, 0.22)',
-    isDark: true,
-  },
-  light: {
-    outerBg: '#ffffff',
-    stageBg: 'radial-gradient(circle at 74% 46%, #e8f1ff 0%, #f7fafe 52%, #ffffff 100%)',
-    border: '#d4dfee',
-    ink: '#08101e',
-    inkSoft: '#334155',
-    inkMuted: '#64748b',
-    crimson: '#e11d48',
-    cyan: '#0284c7',
-    emerald: '#059669',
-    amber: '#d97706',
-    pillBg: 'rgba(255, 255, 255, 0.88)',
-    pillBorder: 'rgba(15, 23, 42, 0.13)',
-    emPillBg: 'rgba(5, 150, 105, 0.11)',
-    emPillBorder: 'rgba(5, 150, 105, 0.32)',
-    railLine: 'rgba(15, 23, 42, 0.12)',
-    hudBg: 'rgba(255, 255, 255, 0.86)',
-    hudBorder: 'rgba(15, 23, 42, 0.12)',
-    hudSep: 'rgba(15, 23, 42, 0.12)',
-    hudSheen: 'rgba(2, 132, 199, 0.08)',
-    nameGrad: 'linear-gradient(108deg, #0f172a 0%, #08101e 32%, #0284c7 46%, #e11d48 54%, #08101e 66%, #334155 100%)',
-    globeFill0: '#ffffff',
-    globeFill1: '#e8f0fc',
-    globeFill2: '#d0dff5',
-    atmoA: 'rgba(2, 132, 199, 0.22)',
-    atmoB: 'rgba(225, 29, 72, 0.15)',
-    dotFront: [2, 132, 199],
-    dotLand: [15, 23, 42],
-    dotBack: [148, 163, 184],
-    gridStroke: 'rgba(2, 132, 199, 0.11)',
-    ringA: 'rgba(2, 132, 199, 0.44)',
-    ringB: 'rgba(225, 29, 72, 0.38)',
-    ringC: 'rgba(5, 150, 105, 0.32)',
-    hexCol: 'rgba(2, 132, 199, 0.18)',
-    hexLead: 'rgba(225, 29, 72, 0.58)',
-    specHiBg: 'rgba(2, 132, 199, 0.055)',
-    specHiBorder: 'rgba(2, 132, 199, 0.22)',
-    isDark: false,
-  }
-};
+let METRICS = {};
+const bgCanvas = document.getElementById('bgCanvas');
+const ctx = bgCanvas.getContext('2d');
+const waveCanvas = document.getElementById('waveCanvas');
+const wctx = waveCanvas.getContext('2d');
 
-function isLand(lat, lon) {
-  if (lat >= 8 && lat <= 70 && lon >= 25 && lon <= 145) {
-    if (lat < 20 && lon < 68) return false;
-    if (lat < 22 && lon >= 80 && lon <= 95) return false;
-    if (lat < 23 && lon > 110 && lon < 145) return false;
-    return true;
-  }
-  if (lat >= 36 && lat <= 68 && lon >= -10 && lon < 25) return true;
-  if (lat >= -34 && lat <= 35 && lon >= -17 && lon <= 50) {
-    if (lat < 5 && lon < 8) return false;
-    if (lat < -15 && lon > 38) return false;
-    return true;
-  }
-  if (lat >= 16 && lat <= 70 && lon >= -138 && lon <= -55) {
-    if (lat < 28 && lon > -85) return false;
-    return true;
-  }
-  if (lat >= -52 && lat <= 12 && lon >= -80 && lon <= -35) {
-    if (lat < -20 && lon < -72) return false;
-    if (lat > -5 && lon < -76) return false;
-    return true;
-  }
-  if (lat >= -38 && lat <= -11 && lon >= 114 && lon <= 153) return true;
-  if (lat >= -8 && lat <= 5 && lon >= 98 && lon <= 126) return true;
-  if (lat >= 31 && lat <= 44 && lon >= 130 && lon <= 145) return true;
-  return false;
-}
-
-// High-density 1,400-point holographic Earth
+// 3D Fibonacci sphere points (refined density)
+const N_PTS = 300;
 const SPHERE_PTS = [];
-const N_PTS = 1400;
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 for (let i = 0; i < N_PTS; i++) {
   const y = 1 - (i / (N_PTS - 1)) * 2;
   const r = Math.sqrt(Math.max(0, 1 - y * y));
-  const phi = GOLDEN * i;
-  const x = Math.cos(phi) * r;
-  const z = Math.sin(phi) * r;
-  const lat = Math.asin(y) * 180 / Math.PI;
-  const lon = Math.atan2(z, x) * 180 / Math.PI;
-  SPHERE_PTS.push({ x, y, z, land: isLand(lat, lon), lat });
+  const th = GOLDEN * i;
+  SPHERE_PTS.push({
+    x: Math.cos(th) * r,
+    y,
+    z: Math.sin(th) * r,
+    accent: i % 19 === 0 ? 'crimson' : (i % 23 === 0 ? 'cyan' : 'silver'),
+  });
 }
 
-function latLonToXYZ(latDeg, lonDeg) {
-  const lat = latDeg * Math.PI / 180;
-  const lon = lonDeg * Math.PI / 180;
-  const cl = Math.cos(lat);
-  return [cl * Math.cos(lon), Math.sin(lat), cl * Math.sin(lon)];
-}
-
+// Geodesic icosahedron-like outer wireframe vertices (octahedral/dodecahedral ring nodes)
 const NODES = [
-  { name: 'VN', lat: 10.8, lon: 106.7, home: true },
-  { name: 'SG', lat: 1.3, lon: 103.8 },
-  { name: 'JP', lat: 35.7, lon: 139.7 },
-  { name: 'DE', lat: 50.1, lon: 8.7 },
-  { name: 'UK', lat: 51.5, lon: -0.1 },
-  { name: 'US-E', lat: 40.7, lon: -74.0 },
-  { name: 'US-W', lat: 37.8, lon: -122.4 },
-  { name: 'AU', lat: -33.9, lon: 151.2 },
-  { name: 'BR', lat: -23.5, lon: -46.6 },
-  { name: 'KR', lat: 37.5, lon: 127.0 },
-].map(n => ({ ...n, p: latLonToXYZ(n.lat, n.lon) }));
+  { lat: 0.42, lon: 0.35, color: '#FF2E4C' },
+  { lat: -0.28, lon: 1.45, color: '#38BDF8' },
+  { lat: 0.62, lon: 2.55, color: '#FF2E4C' },
+  { lat: -0.45, lon: 3.70, color: '#38BDF8' },
+  { lat: 0.18, lon: 4.85, color: '#FF2E4C' },
+  { lat: -0.15, lon: 5.80, color: '#38BDF8' },
+];
 
-// 14 simultaneous high-energy cyber arcs criss-crossing the 3D planet!
 const ARCS = [
-  { from: 5, to: 0, color: 'crimson', phase: 0.00 },
-  { from: 3, to: 0, color: 'cyan',    phase: 0.08 },
-  { from: 2, to: 0, color: 'cyan',    phase: 0.16 },
-  { from: 6, to: 0, color: 'crimson', phase: 0.24 },
-  { from: 4, to: 0, color: 'crimson', phase: 0.32 },
-  { from: 7, to: 0, color: 'cyan',    phase: 0.40 },
-  { from: 8, to: 4, color: 'crimson', phase: 0.48 },
-  { from: 5, to: 3, color: 'cyan',    phase: 0.54 },
-  { from: 0, to: 1, color: 'emerald', phase: 0.62 },
-  { from: 9, to: 0, color: 'cyan',    phase: 0.68 },
-  { from: 6, to: 2, color: 'crimson', phase: 0.74 },
-  { from: 3, to: 9, color: 'cyan',    phase: 0.80 },
-  { from: 7, to: 2, color: 'emerald', phase: 0.86 },
-  { from: 4, to: 6, color: 'crimson', phase: 0.92 },
+  { a: 0, b: 1, phase: 0.00, color: '#FF2E4C' },
+  { a: 1, b: 2, phase: 0.25, color: '#38BDF8' },
+  { a: 2, b: 3, phase: 0.50, color: '#FF2E4C' },
+  { a: 3, b: 4, phase: 0.72, color: '#38BDF8' },
+  { a: 4, b: 5, phase: 0.14, color: '#FF2E4C' },
+  { a: 5, b: 0, phase: 0.62, color: '#38BDF8' },
 ];
 
-const ORB_TAGS = [
-  { txt: 'ELF64',   ring: 0, off: 0.00 },
-  { txt: 'DEX',     ring: 0, off: 0.34 },
-  { txt: 'TLS1.3',  ring: 0, off: 0.67 },
-  { txt: 'ED25519', ring: 1, off: 0.15 },
-  { txt: 'SLSA',    ring: 1, off: 0.65 },
-  { txt: '0-DAY',   ring: 2, off: 0.42 },
-];
-
-// Subtle cascading luxury hex rain columns on the right atmospheric plane
-const HEX_TOKENS = ['7F','45','4C','46','64','65','78','0A','16','03','50','4B','48','89','E5','0F','05','C3','CA','FE','BA','BE'];
-const HEX_COLS = Array.from({ length: 14 }, (_, i) => ({
-  x: 492 + i * 33,
-  speed: 1 + (i % 2),
-  phase: (i * 0.23) % 1.0,
-  seed: i * 5,
-}));
-
-const DUST = Array.from({ length: 44 }, (_, i) => ({
-  x: 470 + ((i * 79) % 476),
-  y: 26 + ((i * 53) % 360),
-  r: 0.9 + (i % 4) * 0.65,
-  sp: 1 + (i % 2),
-  ph: i * 0.59,
-  isCyan: i % 2 === 0,
-}));
-
-let ACTIVE_THEME = THEME_CFG.dark;
-let ACTIVE_METRICS = {
-  name: 'Nguyễn Ngọc Anh Tú',
-  bio: 'how is the system used?',
-  latest_repo: 'NguyenNgocAnhTu',
-  latest_sha: 'f3c4a97',
-  latest_rel_tag: 'v3.2.6-apex',
-  latest_push_ict: '11 Dec 06:19 ICT',
-  total_contributions: 2003,
-  total_stars: 167,
-  total_forks: 46,
-  followers: 78,
-  best_streak: 143,
-};
-
-const bgCanvas = document.getElementById('bgCanvas');
-const ctx = bgCanvas.getContext('2d');
-const eqCanvas = document.getElementById('eqCanvas');
-const eqCtx = eqCanvas.getContext('2d');
-
-function rotPoint(p, yaw, pitch, roll) {
-  const cy = Math.cos(yaw), sy = Math.sin(yaw);
-  const x1 = p[0] * cy + p[2] * sy;
-  const z1 = -p[0] * sy + p[2] * cy;
-  const y1 = p[1];
-  const cx = Math.cos(pitch), sx = Math.sin(pitch);
-  const y2 = y1 * cx - z1 * sx;
-  const z2 = y1 * sx + z1 * cx;
-  const x2 = x1;
-  const cz = Math.cos(roll), sz = Math.sin(roll);
-  return [x2 * cz - y2 * sz, x2 * sz + y2 * cz, z2];
+// Subtle depth dust particles (no cheap Matrix rain)
+const DUST = [];
+for (let i = 0; i < 42; i++) {
+  const seed = (i * 16807) % 2147483647;
+  DUST.push({
+    x: 420 + (seed % 520),
+    y: 24 + ((seed * 7) % 340),
+    r: 0.7 + (i % 3) * 0.45,
+    speed: 0.5 + (i % 4) * 0.35,
+    phase: (i / 42) * Math.PI * 2,
+    tint: i % 5 === 0 ? '#FF2E4C' : (i % 7 === 0 ? '#38BDF8' : '#94A3B8'),
+  });
 }
 
-function slerp3(a, b, t) {
-  const dot = Math.max(-1, Math.min(1, a[0]*b[0] + a[1]*b[1] + a[2]*b[2]));
-  const omega = Math.acos(dot);
-  if (omega < 0.001) return a;
-  const s = Math.sin(omega);
-  const w1 = Math.sin((1 - t) * omega) / s;
-  const w2 = Math.sin(t * omega) / s;
-  return [a[0]*w1 + b[0]*w2, a[1]*w1 + b[1]*w2, a[2]*w1 + b[2]*w2];
+function latLonTo3D(lat, lon) {
+  return {
+    x: Math.cos(lat) * Math.cos(lon),
+    y: Math.sin(lat),
+    z: Math.cos(lat) * Math.sin(lon),
+  };
 }
 
-window.initScene = function(themeName, metrics) {
-  ACTIVE_THEME = THEME_CFG[themeName] || THEME_CFG.dark;
-  if (metrics) ACTIVE_METRICS = { ...ACTIVE_METRICS, ...metrics };
-  const t = ACTIVE_THEME;
-  const r = document.documentElement.style;
-  r.setProperty('--outer-bg', t.outerBg);
-  r.setProperty('--stage-bg', t.stageBg);
-  r.setProperty('--border', t.border);
-  r.setProperty('--ink', t.ink);
-  r.setProperty('--ink-soft', t.inkSoft);
-  r.setProperty('--ink-muted', t.inkMuted);
-  r.setProperty('--crimson', t.crimson);
-  r.setProperty('--cyan', t.cyan);
-  r.setProperty('--emerald', t.emerald);
-  r.setProperty('--amber', t.amber);
-  r.setProperty('--pill-bg', t.pillBg);
-  r.setProperty('--pill-border', t.pillBorder);
-  r.setProperty('--em-pill-bg', t.emPillBg);
-  r.setProperty('--em-pill-border', t.emPillBorder);
-  r.setProperty('--rail-line', t.railLine);
-  r.setProperty('--hud-bg', t.hudBg);
-  r.setProperty('--hud-border', t.hudBorder);
-  r.setProperty('--hud-sep', t.hudSep);
-  r.setProperty('--hud-sheen', t.hudSheen);
-  r.setProperty('--name-grad', t.nameGrad);
-
-  document.getElementById('heroName').textContent = ACTIVE_METRICS.name;
-  const rel = ACTIVE_METRICS.latest_rel_tag ? ` · ${ACTIVE_METRICS.latest_rel_tag}` : '';
-  document.getElementById('hudShipText').textContent = `${ACTIVE_METRICS.latest_repo}@${ACTIVE_METRICS.latest_sha}${rel}`;
-  document.getElementById('hudTimeText').textContent = `REAL-TIME SYNC · ${String(ACTIVE_METRICS.latest_push_ict).toUpperCase()}`;
-  document.getElementById('stOps').textContent = Number(ACTIVE_METRICS.total_contributions).toLocaleString('en-US');
-  document.getElementById('stStars').textContent = Number(ACTIVE_METRICS.total_stars).toLocaleString('en-US');
-  document.getElementById('stForks').textContent = Number(ACTIVE_METRICS.total_forks).toLocaleString('en-US');
-  document.getElementById('stFollow').textContent = Number(ACTIVE_METRICS.followers).toLocaleString('en-US');
-  document.getElementById('stStreak').textContent = `${ACTIVE_METRICS.best_streak}d`;
-};
-
-const HEX_GLYPHS = '0123456789ABCDEF';
-function scrambleBio(base, u) {
-  // Smooth cyber-decryption wave sweeping cleanly twice per loop
-  const p2 = (u * 2.0) % 1.0;
-  if (p2 < 0.20 || p2 > 0.44) return base;
-  const p = (p2 - 0.20) / 0.24;
-  const center = p * base.length;
-  let out = '';
-  for (let i = 0; i < base.length; i++) {
-    const ch = base[i];
-    if (ch === ' ' || ch === '?') { out += ch; continue; }
-    if (Math.abs(i - center) < 2.0) out += HEX_GLYPHS[(i * 7 + Math.floor(u * 180)) % 16];
-    else out += ch;
-  }
-  return out;
+function rotY(p, a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return { x: p.x * c + p.z * s, y: p.y, z: -p.x * s + p.z * c };
+}
+function rotX(p, a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return { x: p.x, y: p.y * c - p.z * s, z: p.y * s + p.z * c };
+}
+function rotZ(p, a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return { x: p.x * c - p.y * s, y: p.x * s + p.y * c, z: p.z };
 }
 
-window.renderFrame = function(u) {
-  const t = ACTIVE_THEME;
-  const theta = u * Math.PI * 2;
-  const DPR = 2;
-  const W = 960, H = 468;
+function project(p, cx, cy, R) {
+  const fov = 3.4;
+  const scale = fov / (fov - p.z * 0.65);
+  return { x: cx + p.x * R * scale, y: cy + p.y * R * scale, scale, z: p.z };
+}
 
-  // 1. Hyper-kinetic CSS animations
-  document.getElementById('topRunner').style.left = `${(-190 + u * 1150).toFixed(1)}px`;
-  document.getElementById('heroName').style.backgroundPosition = `${((1.0 - u) * 260).toFixed(1)}% 0%`;
-  document.getElementById('nameLaser').style.left = `${(-120 + ((u * 2.0) % 1.0) * 460).toFixed(1)}px`;
-  document.getElementById('pillSheen').style.left = `${(-45 + ((u * 2.0) % 1.0) * 220).toFixed(1)}px`;
-  document.getElementById('hudSheen').style.left = `${(-120 + u * 1080).toFixed(1)}px`;
-
-  const ringP = (u * 3.0) % 1.0;
-  const liveRing = document.getElementById('liveRing');
-  liveRing.style.transform = `scale(${(0.75 + ringP * 1.65).toFixed(2)})`;
-  liveRing.style.opacity = `${((1.0 - ringP) * 0.90).toFixed(2)}`;
-
-  document.getElementById('bioText').textContent = scrambleBio(ACTIVE_METRICS.bio, u);
-  document.getElementById('promptCur').style.opacity = Math.sin(theta * 4) >= -0.15 ? '1' : '0.10';
-  document.getElementById('shipDot').style.opacity = `${(0.50 + 0.50 * Math.sin(theta * 3)).toFixed(2)}`;
-
-  // Active glowing scanner spotlight stepping continuously 01 -> 02 -> 03 -> 04
-  for (let i = 0; i < 4; i++) {
-    const el = document.getElementById(`sp${i}`);
-    const center = (i + 0.5) / 4;
-    const dist = Math.min(Math.abs(u - center), 1 - Math.abs(u - center));
-    const lift = Math.pow(Math.max(0, 1 - dist * 4.2), 1.6);
-    el.style.opacity = `${(0.68 + 0.32 * lift).toFixed(2)}`;
-    el.style.background = lift > 0.12 ? t.specHiBg : 'transparent';
-    el.style.borderColor = lift > 0.12 ? t.specHiBorder : 'transparent';
-  }
-
-  // 2. 20-bar hyper-fluid liquid RF spectrum equalizer
-  eqCtx.clearRect(0, 0, 168, 56);
-  const bars = 20;
-  const bw = 4.5, gap = 3.8;
-  for (let b = 0; b < bars; b++) {
-    const frac = b / (bars - 1);
-    const w1 = Math.sin(theta * 3 + b * 0.58);
-    const w2 = Math.cos(theta * 2 - b * 0.42);
-    const amp = 0.5 + 0.5 * (0.6 * w1 + 0.4 * w2);
-    const env = Math.sin(frac * Math.PI) * 0.72 + 0.28;
-    const bh = Math.max(6, amp * env * 48);
-    const x = b * (bw + gap) + 2;
-    const y = (56 - bh) / 2;
-    const grad = eqCtx.createLinearGradient(0, y, 0, y + bh);
-    grad.addColorStop(0, t.crimson);
-    grad.addColorStop(0.55, t.cyan);
-    grad.addColorStop(1, t.emerald);
-    eqCtx.fillStyle = grad;
-    eqCtx.beginPath();
-    eqCtx.roundRect(x, y, bw, bh, 2.2);
-    eqCtx.fill();
-  }
-
-  // 3. Main 3D Cyber Threat Globe + Plasma Nebula + Hex Rain + 3 Gyroscopic Rings + 14 Attack Arcs
+function drawRing3D(cx, cy, R, tiltX, tiltZ, spin, color, alpha, width, dashed) {
   ctx.save();
-  ctx.scale(DPR, DPR);
-  ctx.clearRect(0, 0, W, H);
-
-  const cx = 720;
-  const cy = 216;
-  const R = 142;
-
-  // Breathing animated plasma aurora pools behind globe
-  const orbX1 = cx - 42 + Math.cos(theta) * 32;
-  const orbY1 = cy - 28 + Math.sin(theta) * 24;
-  const orbX2 = cx + 48 + Math.sin(theta) * 28;
-  const orbY2 = cy + 32 + Math.cos(theta) * 22;
-  const neb1 = ctx.createRadialGradient(orbX1, orbY1, 15, orbX1, orbY1, 225);
-  neb1.addColorStop(0, t.atmoA);
-  neb1.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = neb1;
-  ctx.beginPath(); ctx.arc(orbX1, orbY1, 225, 0, Math.PI * 2); ctx.fill();
-
-  const neb2 = ctx.createRadialGradient(orbX2, orbY2, 15, orbX2, orbY2, 215);
-  neb2.addColorStop(0, t.atmoB);
-  neb2.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = neb2;
-  ctx.beginPath(); ctx.arc(orbX2, orbY2, 215, 0, Math.PI * 2); ctx.fill();
-
-  // Architectural right grid
-  ctx.strokeStyle = t.gridStroke;
-  ctx.lineWidth = 0.7;
-  for (let gx = 468; gx < W; gx += 28) {
-    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+  ctx.beginPath();
+  const segs = 96;
+  for (let i = 0; i <= segs; i++) {
+    const a = (i / segs) * Math.PI * 2 + spin;
+    let p = { x: Math.cos(a), y: 0, z: Math.sin(a) };
+    p = rotX(p, tiltX);
+    p = rotZ(p, tiltZ);
+    const pr = project(p, cx, cy, R);
+    if (i === 0) ctx.moveTo(pr.x, pr.y);
+    else ctx.lineTo(pr.x, pr.y);
   }
-  for (let gy = 0; gy < H; gy += 28) {
-    ctx.beginPath(); ctx.moveTo(468, gy); ctx.lineTo(W, gy); ctx.stroke();
+  ctx.strokeStyle = color;
+  ctx.globalAlpha = alpha;
+  ctx.lineWidth = width;
+  if (dashed) ctx.setLineDash(dashed);
+  ctx.stroke();
+  ctx.restore();
+}
+
+window.initScene = function(theme, metrics) {
+  METRICS = metrics || {};
+  document.getElementById('heroName').textContent = METRICS.name || 'Nguyễn Ngọc Anh Tú';
+  const rel = METRICS.latest_rel_tag ? ` · ${METRICS.latest_rel_tag}` : '';
+  document.getElementById('shipText').textContent = `${METRICS.latest_repo || 'kazexor-patches'}@${METRICS.latest_sha || 'HEAD'}${rel}`;
+  document.getElementById('syncTime').textContent = `REAL-TIME SYNC · ${(METRICS.latest_push_ict || 'LIVE ICT').toUpperCase()} · UTC+7`;
+  document.getElementById('stOps').textContent = Number(METRICS.total_contributions || 2254).toLocaleString('en-US');
+  document.getElementById('stStars').textContent = Number(METRICS.total_stars || 185).toLocaleString('en-US');
+  document.getElementById('stForks').textContent = Number(METRICS.total_forks || 47).toLocaleString('en-US');
+  document.getElementById('stFollowers').textContent = Number(METRICS.followers || 83).toLocaleString('en-US');
+  document.getElementById('stStreak').textContent = `${METRICS.best_streak || 143}d`;
+};
+
+window.renderFrame = function(t) {
+  const TAU = Math.PI * 2;
+  const angle = t * TAU;
+
+  // 1. Subtle metallic sheen on Name & top specular beam
+  document.getElementById('heroName').style.backgroundPosition = `${(t * 260) % 260}% 0%`;
+  document.getElementById('topBeam').style.left = `${-140 + t * 1160}px`;
+
+  // 2. Eyebrow pulse ring & commit dot
+  const ringT = (t * 2) % 1;
+  const ringEl = document.getElementById('liveRing');
+  ringEl.style.transform = `scale(${1 + ringT * 1.45})`;
+  ringEl.style.opacity = `${Math.max(0, 0.85 * (1 - ringT))}`;
+  document.getElementById('commitDot').style.opacity = `${0.55 + 0.45 * Math.sin(angle * 2)}`;
+
+  // 3. Subtle scanning highlight across the 4 discipline ticks
+  const activeIdx = Math.floor(t * 4) % 4;
+  for (let i = 0; i < 4; i++) {
+    const tick = document.getElementById('dt' + i);
+    const col = i % 2 === 0 ? '#FF2E4C' : '#38BDF8';
+    tick.style.background = i === activeIdx ? col : 'rgba(148, 163, 184, 0.22)';
+    tick.style.boxShadow = i === activeIdx ? `0 0 10px ${col}` : 'none';
   }
 
-  // Luxury subtle cascading cryptographic hex rain on right backdrop
-  ctx.font = '700 8.5px JetBrainsMono, monospace';
-  ctx.textAlign = 'center';
-  for (const hc of HEX_COLS) {
-    const streamP = (u * hc.speed + hc.phase) % 1.0;
-    const headY = 26 + streamP * 365;
-    for (let k = 0; k < 6; k++) {
-      const y = headY - k * 15;
-      if (y < 24 || y > 390) continue;
-      // Avoid cluttering right behind the brightest left text
-      const tok = HEX_TOKENS[(hc.seed + k + Math.floor(u * 12)) % HEX_TOKENS.length];
-      ctx.fillStyle = k === 0 ? t.hexLead : t.hexCol;
-      ctx.globalAlpha = (1 - k / 6.5) * (t.isDark ? 0.55 : 0.40);
-      ctx.fillText(tok, hc.x, y);
-    }
-  }
-  ctx.globalAlpha = 1;
+  // 4. Render 2x Retina 3D Obsidian Cyber-Defense Core on right (cx=724, cy=190 — safe from top-right GitHub button!)
+  ctx.save();
+  ctx.scale(2, 2);
+  ctx.clearRect(0, 0, 960, 440);
 
-  // Floating ambient sparks
+  const cx = 724;
+  const cy = 190;
+  const R = 114;
+
+  // Atmospheric volumetric glow behind core (controlled, editorial, non-garish)
+  const g1 = ctx.createRadialGradient(cx, cy, 12, cx, cy, 240);
+  g1.addColorStop(0, 'rgba(255, 46, 76, 0.14)');
+  g1.addColorStop(0.42, 'rgba(56, 189, 248, 0.075)');
+  g1.addColorStop(1, 'rgba(4, 5, 8, 0)');
+  ctx.fillStyle = g1;
+  ctx.fillRect(420, 0, 540, 380);
+
+  // Subtle architectural radial hairlines behind globe
+  ctx.save();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.055)';
+  ctx.lineWidth = 0.8;
+  ctx.beginPath();
+  ctx.arc(cx, cy, R + 34, 0, TAU);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cx, cy, R + 58, 0, TAU);
+  ctx.stroke();
+  ctx.restore();
+
+  // Floating subtle dust particles
   for (const d of DUST) {
-    const dy = 24 + ((d.y - 24 - u * 360 * d.sp) % 360 + 360) % 360;
-    const dx = d.x + Math.sin(theta * 2 + d.ph) * 10;
-    const tw = 0.35 + 0.65 * Math.sin(theta * 3 + d.ph);
-    const fade = Math.min(1, (dy - 24) / 36, (384 - dy) / 36);
-    ctx.fillStyle = d.isCyan ? t.cyan : t.crimson;
-    ctx.globalAlpha = tw * fade * (t.isDark ? 0.65 : 0.42);
+    const dy = Math.sin(angle + d.phase) * 5;
+    const op = 0.14 + 0.22 * (0.5 + 0.5 * Math.sin(angle * 2 + d.phase));
+    ctx.fillStyle = d.tint;
+    ctx.globalAlpha = op;
     ctx.beginPath();
-    ctx.arc(dx, dy, d.r, 0, Math.PI * 2);
+    ctx.arc(d.x, d.y + dy, d.r, 0, TAU);
     ctx.fill();
   }
   ctx.globalAlpha = 1;
 
-  // 3 Counter-Rotating 3D Gyroscopic Defense Gimbal Rings
-  const ringConfigs = [
-    { rx: R * 1.34, tiltX: 1.16, tiltZ: -0.34, color: t.ringA, speed: 1,  dashed: false },
-    { rx: R * 1.22, tiltX: 1.24, tiltZ:  0.46, color: t.ringB, speed: -1, dashed: true  },
-    { rx: R * 1.12, tiltX: 0.52, tiltZ: -0.78, color: t.ringC, speed: 2,  dashed: true  },
-  ];
+  // Outer Gyro Orbital Rings (3D tilted, rotating smoothly)
+  drawRing3D(cx, cy, R + 28, 1.12, 0.34, angle, '#38BDF8', 0.28, 1.1, [4, 6]);
+  drawRing3D(cx, cy, R + 42, -0.92, -0.28, -angle, '#FF2E4C', 0.24, 1.0, [2, 8]);
+  drawRing3D(cx, cy, R + 16, 0.38, 0.72, angle * 0.5, '#E2E8F0', 0.12, 0.8, null);
 
-  function drawRingHalf(cfg, frontHalf) {
-    ctx.save();
-    ctx.strokeStyle = cfg.color;
-    ctx.lineWidth = frontHalf ? 1.4 : 0.85;
-    if (cfg.dashed) ctx.setLineDash(frontHalf ? [14, 8] : [6, 10]);
+  // Inner dark obsidian sphere body with Fresnel rim
+  const sphereGrad = ctx.createRadialGradient(cx - 34, cy - 36, 14, cx, cy, R);
+  sphereGrad.addColorStop(0, 'rgba(22, 30, 46, 0.82)');
+  sphereGrad.addColorStop(0.68, 'rgba(7, 10, 16, 0.94)');
+  sphereGrad.addColorStop(1, 'rgba(3, 5, 9, 0.98)');
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, TAU);
+  ctx.fillStyle = sphereGrad;
+  ctx.fill();
+
+  // Subtle Fresnel rim highlight
+  const rimGrad = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+  rimGrad.addColorStop(0, 'rgba(56, 189, 248, 0.32)');
+  rimGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.06)');
+  rimGrad.addColorStop(1, 'rgba(255, 46, 76, 0.38)');
+  ctx.strokeStyle = rimGrad;
+  ctx.lineWidth = 1.25;
+  ctx.stroke();
+
+  // Latitude / Longitude subtle meridian wireframes
+  const spinY = angle;
+  const tiltX = 0.28;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+  ctx.lineWidth = 0.7;
+  for (let m = 0; m < 6; m++) {
+    const lon = (m / 6) * Math.PI + spinY;
     ctx.beginPath();
-    let started = false;
-    const steps = 96;
-    for (let s = 0; s <= steps; s++) {
-      const a = (s / steps) * Math.PI * 2;
-      const rp = rotPoint([Math.cos(a), 0, Math.sin(a)], theta * cfg.speed, cfg.tiltX, cfg.tiltZ);
-      const isFront = rp[2] >= 0;
-      if (isFront === frontHalf) {
-        const px = cx + rp[0] * cfg.rx;
-        const py = cy - rp[1] * cfg.rx;
-        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
-      } else started = false;
+    for (let s = 0; s <= 48; s++) {
+      const lat = (s / 48) * TAU;
+      let p = { x: Math.cos(lat) * Math.cos(lon), y: Math.sin(lat), z: Math.cos(lat) * Math.sin(lon) };
+      p = rotX(p, tiltX);
+      const pr = project(p, cx, cy, R);
+      if (s === 0) ctx.moveTo(pr.x, pr.y);
+      else ctx.lineTo(pr.x, pr.y);
     }
     ctx.stroke();
+  }
+  ctx.restore();
+
+  // 3D Fibonacci Lattice Points (depth-sorted)
+  const projectedPts = SPHERE_PTS.map(pt => {
+    let p = rotY(pt, spinY);
+    p = rotX(p, tiltX);
+    const pr = project(p, cx, cy, R);
+    return { ...pr, accent: pt.accent };
+  }).sort((a, b) => a.z - b.z);
+
+  for (const pt of projectedPts) {
+    const depth = (pt.z + 1) * 0.5;
+    const rad = (0.7 + depth * 1.15) * pt.scale;
+    const alpha = 0.10 + depth * 0.78;
+    ctx.fillStyle = pt.accent === 'crimson' ? '#FF2E4C' : (pt.accent === 'cyan' ? '#38BDF8' : '#E2E8F0');
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, rad, 0, TAU);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // Project 6 active threat/defense nodes
+  const projNodes = NODES.map(n => {
+    let p = latLonTo3D(n.lat, n.lon);
+    p = rotY(p, spinY);
+    p = rotX(p, tiltX);
+    return { ...project(p, cx, cy, R), p3: p, color: n.color };
+  });
+
+  // Glowing 3D Parabolic Packet-Interception Arcs
+  for (const arc of ARCS) {
+    const A = projNodes[arc.a];
+    const B = projNodes[arc.b];
+    const prog = (t + arc.phase) % 1;
+
+    ctx.save();
+    ctx.beginPath();
+    const steps = 36;
+    let headPt = null;
+    for (let s = 0; s <= steps; s++) {
+      const u = s / steps;
+      // Spherical slerp-like interpolation elevated above surface
+      const mx = A.p3.x * (1 - u) + B.p3.x * u;
+      const my = A.p3.y * (1 - u) + B.p3.y * u;
+      const mz = A.p3.z * (1 - u) + B.p3.z * u;
+      const len = Math.hypot(mx, my, mz) || 1;
+      const elev = 1 + Math.sin(u * Math.PI) * 0.34;
+      const pr = project({ x: (mx / len) * elev, y: (my / len) * elev, z: (mz / len) * elev }, cx, cy, R);
+      if (s === 0) ctx.moveTo(pr.x, pr.y);
+      else ctx.lineTo(pr.x, pr.y);
+      if (Math.abs(u - prog) < 0.025) headPt = pr;
+    }
+    ctx.strokeStyle = arc.color;
+    ctx.globalAlpha = 0.24;
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+
+    // Glowing packet comet head
+    if (headPt) {
+      const g = ctx.createRadialGradient(headPt.x, headPt.y, 0.5, headPt.x, headPt.y, 9);
+      g.addColorStop(0, '#FFFFFF');
+      g.addColorStop(0.35, arc.color);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = 0.95;
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(headPt.x, headPt.y, 9, 0, TAU);
+      ctx.fill();
+    }
     ctx.restore();
   }
 
-  for (const rc of ringConfigs) drawRingHalf(rc, false);
-
-  // Full 360° smooth Earth rotation + subtle harmonic tilt
-  const yaw = -2.08 + theta;
-  const pitch = 0.24 + 0.06 * Math.sin(theta * 2);
-  const roll = -0.14;
-
-  // Shaded 3D Planet Sphere Body
-  const spGrad = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.35, R * 0.08, cx, cy, R);
-  spGrad.addColorStop(0, t.globeFill0);
-  spGrad.addColorStop(0.62, t.globeFill1);
-  spGrad.addColorStop(1, t.globeFill2);
-  ctx.fillStyle = spGrad;
-  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
-
-  // Animated rotating Fresnel planetary rim glow
-  const rimAng = theta;
-  const rimGrad = ctx.createLinearGradient(
-    cx + Math.cos(rimAng) * R, cy + Math.sin(rimAng) * R,
-    cx - Math.cos(rimAng) * R, cy - Math.sin(rimAng) * R
-  );
-  rimGrad.addColorStop(0, t.cyan);
-  rimGrad.addColorStop(0.5, 'rgba(255,255,255,0.28)');
-  rimGrad.addColorStop(1, t.crimson);
-  ctx.strokeStyle = rimGrad;
-  ctx.lineWidth = 1.6;
-  ctx.globalAlpha = t.isDark ? 0.78 : 0.55;
-  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-  ctx.globalAlpha = 1;
-
-  // 3D Latitude/Longitude wireframes clipped inside sphere
-  ctx.save();
-  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
-  ctx.strokeStyle = t.isDark ? 'rgba(0,229,255,0.14)' : 'rgba(2,132,199,0.13)';
-  ctx.lineWidth = 0.7;
-  for (let lat = -60; lat <= 60; lat += 30) {
+  // Draw glowing front-facing nodes with shockwave pulse
+  for (let i = 0; i < projNodes.length; i++) {
+    const n = projNodes[i];
+    if (n.z < -0.15) continue;
+    const pulse = (t * 2 + i * 0.17) % 1;
+    ctx.save();
+    ctx.strokeStyle = n.color;
+    ctx.globalAlpha = Math.max(0, 0.75 * (1 - pulse));
+    ctx.lineWidth = 1.1;
     ctx.beginPath();
-    let on = false;
-    for (let lon = -180; lon <= 180; lon += 8) {
-      const rp = rotPoint(latLonToXYZ(lat, lon), yaw, pitch, roll);
-      if (rp[2] > -0.05) {
-        const px = cx + rp[0] * R, py = cy - rp[1] * R;
-        if (!on) { ctx.moveTo(px, py); on = true; } else ctx.lineTo(px, py);
-      } else on = false;
-    }
-    ctx.stroke();
-  }
-  ctx.restore();
-
-  // 3D Surface Scanning Latitude Wave (sweeps South -> North continuously, lighting up continent dots!)
-  const scanLat = -82 + ((u * 2.0) % 1.0) * 164;
-
-  for (const pt of SPHERE_PTS) {
-    const rp = rotPoint([pt.x, pt.y, pt.z], yaw, pitch, roll);
-    const z = rp[2];
-    const px = cx + rp[0] * R;
-    const py = cy - rp[1] * R;
-    if (z < 0) {
-      if (!pt.land) continue;
-      const a = (z + 1) * 0.16;
-      ctx.fillStyle = `rgba(${t.dotBack[0]},${t.dotBack[1]},${t.dotBack[2]},${a.toFixed(2)})`;
-      ctx.fillRect(px - 0.65, py - 0.65, 1.3, 1.3);
-    } else {
-      const depth = 0.25 + 0.75 * z;
-      const scanHit = Math.max(0, 1 - Math.abs(pt.lat - scanLat) / 14);
-      if (pt.land) {
-        const rad = 1.0 + z * 1.15 + scanHit * 0.9;
-        if (scanHit > 0.25) {
-          ctx.fillStyle = t.isDark ? t.cyan : t.crimson;
-          ctx.globalAlpha = 0.55 + 0.45 * scanHit;
-        } else {
-          ctx.fillStyle = `rgba(${t.dotLand[0]},${t.dotLand[1]},${t.dotLand[2]},${(0.32 + 0.66 * depth).toFixed(2)})`;
-          ctx.globalAlpha = 1;
-        }
-        ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill();
-        ctx.globalAlpha = 1;
-      } else {
-        ctx.fillStyle = scanHit > 0.35
-          ? (t.isDark ? 'rgba(0,229,255,0.45)' : 'rgba(2,132,199,0.35)')
-          : `rgba(${t.dotFront[0]},${t.dotFront[1]},${t.dotFront[2]},${(0.14 * depth).toFixed(2)})`;
-        ctx.beginPath(); ctx.arc(px, py, 0.8 + scanHit * 0.5, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-  }
-
-  // 14 Live 3D High-Energy Great-Circle Attack & Defense Arcs + Impact Bursts!
-  ctx.save();
-  if (t.isDark) ctx.globalCompositeOperation = 'lighter';
-  for (const arc of ARCS) {
-    const a0 = NODES[arc.from].p;
-    const a1 = NODES[arc.to].p;
-    const head = (u * 2.0 + arc.phase) % 1.0; // fires TWICE per loop for double motion energy!
-    const tailLen = 0.44;
-    const steps = 28;
-    const col = arc.color === 'crimson' ? t.crimson : (arc.color === 'emerald' ? t.emerald : t.cyan);
-
-    // Subtle track
-    ctx.strokeStyle = col;
-    ctx.lineWidth = 0.65;
-    ctx.globalAlpha = t.isDark ? 0.14 : 0.12;
-    ctx.beginPath();
-    let started = false;
-    for (let s = 0; s <= steps; s++) {
-      const f = s / steps;
-      const sp = slerp3(a0, a1, f);
-      const lift = 1 + Math.sin(f * Math.PI) * 0.28;
-      const rp = rotPoint([sp[0]*lift, sp[1]*lift, sp[2]*lift], yaw, pitch, roll);
-      if (rp[2] > -0.18) {
-        const px = cx + rp[0] * R, py = cy - rp[1] * R;
-        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
-      } else started = false;
-    }
+    ctx.arc(n.x, n.y, 3 + pulse * 10, 0, TAU);
     ctx.stroke();
 
-    // Glowing plasma comet trail
-    const segSteps = 16;
-    for (let s = 0; s < segSteps; s++) {
-      const f0 = head - (1 - s / segSteps) * tailLen;
-      const f1 = head - (1 - (s + 1) / segSteps) * tailLen;
-      if (f1 < 0 || f0 > 1) continue;
-      const cf0 = Math.max(0, Math.min(1, f0));
-      const cf1 = Math.max(0, Math.min(1, f1));
-      const pA = slerp3(a0, a1, cf0);
-      const pB = slerp3(a0, a1, cf1);
-      const lA = 1 + Math.sin(cf0 * Math.PI) * 0.28;
-      const lB = 1 + Math.sin(cf1 * Math.PI) * 0.28;
-      const rA = rotPoint([pA[0]*lA, pA[1]*lA, pA[2]*lA], yaw, pitch, roll);
-      const rB = rotPoint([pB[0]*lB, pB[1]*lB, pB[2]*lB], yaw, pitch, roll);
-      if (rB[2] < -0.15) continue;
-      const intensity = (s + 1) / segSteps;
-      ctx.strokeStyle = col;
-      ctx.globalAlpha = intensity * (t.isDark ? 0.95 : 0.80);
-      ctx.lineWidth = 0.9 + intensity * 2.2;
-      ctx.beginPath();
-      ctx.moveTo(cx + rA[0]*R, cy - rA[1]*R);
-      ctx.lineTo(cx + rB[0]*R, cy - rB[1]*R);
-      ctx.stroke();
-    }
-
-    // Blazing comet head
-    const pH = slerp3(a0, a1, head);
-    const lH = 1 + Math.sin(head * Math.PI) * 0.28;
-    const rH = rotPoint([pH[0]*lH, pH[1]*lH, pH[2]*lH], yaw, pitch, roll);
-    if (rH[2] > -0.1) {
-      const hx = cx + rH[0]*R, hy = cy - rH[1]*R;
-      const g = ctx.createRadialGradient(hx, hy, 0.5, hx, hy, 10);
-      g.addColorStop(0, '#ffffff');
-      g.addColorStop(0.38, col);
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.globalAlpha = 0.96;
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(hx, hy, 10, 0, Math.PI * 2); ctx.fill();
-    }
-
-    // Impact shockwave burst at destination when head arrives (head in [0.85..1.0] or [0.0..0.15])
-    const imp = head > 0.86 ? (head - 0.86) / 0.14 : (head < 0.14 ? (head + 0.14) / 0.28 : -1);
-    if (imp >= 0 && imp <= 1) {
-      const rDst = rotPoint(a1, yaw, pitch, roll);
-      if (rDst[2] > 0.05) {
-        const dx = cx + rDst[0]*R, dy = cy - rDst[1]*R;
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 1.4;
-        ctx.globalAlpha = (1 - imp) * 0.85;
-        ctx.beginPath();
-        ctx.arc(dx, dy, 3 + imp * 16, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-    }
+    ctx.globalAlpha = 0.95;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, 2.4, 0, TAU);
+    ctx.fill();
+    ctx.restore();
   }
+
+  // Center holographic hex reticle (crisp, subtle precision)
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(angle * 0.25);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+  ctx.lineWidth = 0.9;
+  ctx.beginPath();
+  for (let k = 0; k < 6; k++) {
+    const a = (k / 6) * TAU;
+    const hx = Math.cos(a) * 26;
+    const hy = Math.sin(a) * 26;
+    if (k === 0) ctx.moveTo(hx, hy);
+    else ctx.lineTo(hx, hy);
+  }
+  ctx.closePath();
+  ctx.stroke();
   ctx.restore();
 
-  // Pulsing global nodes + LIVE 3D TRACKING CALLOUT ON VIETNAM HOME HUB!
-  for (const n of NODES) {
-    const rp = rotPoint(n.p, yaw, pitch, roll);
-    if (rp[2] < 0.04) continue;
-    const nx = cx + rp[0]*R, ny = cy - rp[1]*R;
-    const col = n.home ? t.crimson : t.cyan;
-    if (n.home) {
-      for (let k = 0; k < 2; k++) {
-        const rip = ((u * 2.0) + k * 0.5) % 1.0;
-        ctx.strokeStyle = t.crimson;
-        ctx.lineWidth = 1.4;
-        ctx.globalAlpha = (1 - rip) * 0.85;
-        ctx.beginPath(); ctx.arc(nx, ny, 4 + rip * 20, 0, Math.PI * 2); ctx.stroke();
-      }
-      // Crisp dynamic HUD callout tag locked to Vietnam when facing front
-      if (rp[2] > 0.35) {
-        const tagA = Math.min(1, (rp[2] - 0.35) * 3.0);
-        ctx.globalAlpha = tagA;
-        const tx = nx + 26, ty = ny - 20;
-        ctx.strokeStyle = t.crimson;
-        ctx.lineWidth = 1.0;
-        ctx.beginPath(); ctx.moveTo(nx + 4, ny - 3); ctx.lineTo(tx, ty + 8); ctx.lineTo(tx + 84, ty + 8); ctx.stroke();
-        ctx.font = '700 8.5px JetBrainsMono, monospace';
-        ctx.textAlign = 'left';
-        ctx.fillStyle = t.ink;
-        ctx.fillText('VN · K4 HUB', tx + 4, ty + 3);
-      }
-    }
-    ctx.globalAlpha = 0.96;
-    ctx.fillStyle = col;
-    ctx.beginPath(); ctx.arc(nx, ny, n.home ? 4.4 : 2.6, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath(); ctx.arc(nx, ny, n.home ? 1.9 : 1.0, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-
-  // Front halves of all 3 3D Gyroscopic Rings
-  for (const rc of ringConfigs) drawRingHalf(rc, true);
-
-  // Orbiting cryptographic payload pills
-  ctx.font = '700 8.4px JetBrainsMono, monospace';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  for (const tag of ORB_TAGS) {
-    const cfg = ringConfigs[tag.ring];
-    const a = (tag.off + u * cfg.speed) * Math.PI * 2;
-    const rp = rotPoint([Math.cos(a), 0, Math.sin(a)], 0, cfg.tiltX, cfg.tiltZ);
-    if (rp[2] < 0.06) continue;
-    const px = cx + rp[0] * cfg.rx;
-    const py = cy - rp[1] * cfg.rx;
-    const alpha = Math.min(1, rp[2] * 1.45);
-    const tw = ctx.measureText(tag.txt).width + 12;
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = t.isDark ? 'rgba(7, 11, 20, 0.88)' : 'rgba(255, 255, 255, 0.92)';
-    ctx.strokeStyle = tag.ring === 0 ? t.cyan : (tag.ring === 1 ? t.crimson : t.emerald);
-    ctx.lineWidth = 0.95;
-    ctx.beginPath(); ctx.roundRect(px - tw / 2, py - 8.5, tw, 17, 4); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = t.ink;
-    ctx.fillText(tag.txt, px, py + 0.5);
-  }
-  ctx.globalAlpha = 1;
   ctx.restore();
+
+  // 5. Render smooth audio-style telemetry heartbeat in bottom strip
+  wctx.save();
+  wctx.scale(2, 2);
+  wctx.clearRect(0, 0, 72, 26);
+  const bars = 18;
+  for (let i = 0; i < bars; i++) {
+    const u = i / (bars - 1);
+    const env = Math.sin(u * Math.PI);
+    const h = 3 + env * (11 + 8 * Math.sin(angle * 2 + i * 0.62));
+    const x = i * 4;
+    const y = (26 - h) * 0.5;
+    wctx.fillStyle = i < 9 ? '#38BDF8' : '#FF2E4C';
+    wctx.globalAlpha = 0.45 + env * 0.55;
+    wctx.fillRect(x, y, 2, h);
+  }
+  wctx.restore();
 };
-
-window.initScene('dark', ACTIVE_METRICS);
-window.renderFrame(0.18);
 </script>
 </body>
 </html>

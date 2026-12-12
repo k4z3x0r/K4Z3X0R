@@ -1,18 +1,18 @@
 {
-  "state_hash": "3a64ee76836297fe",
+  "state_hash": "19e3775a31f3db26",
   "metrics": {
-    "total_contributions": 2157,
-    "total_commits": 1353,
-    "total_prs": 31,
+    "total_contributions": 2258,
+    "total_commits": 1844,
+    "total_prs": 280,
     "total_stars": 185,
     "total_forks": 47,
     "followers": 83,
-    "active_days": 197,
+    "active_days": 198,
     "best_streak": 143,
     "latest_repo": "kazexor-patches",
-    "latest_sha": "41488c3",
-    "latest_push_iso": "2026-12-12T21:22:07Z",
-    "latest_rel_tag": "v1.128.0",
+    "latest_sha": "9188e1f",
+    "latest_push_iso": "2026-12-12T21:38:58Z",
+    "latest_rel_tag": "v1.129.0",
     "repos": {
       "NguyenNgocAnhTu": {
         "stars": 74,
@@ -23,8 +23,8 @@
       "kazexor-patches": {
         "stars": 55,
         "forks": 8,
-        "release": "v1.128.0",
-        "sha": "41488c3"
+        "release": "v1.129.0",
+        "sha": "9188e1f"
       },
       "bypass-webfilm": {
         "stars": 18,
@@ -48,19 +48,19 @@
     "languages": [
       [
         "Java",
-        64.6
+        64.5
       ],
       [
         "Kotlin",
-        18.9
+        20.3
       ],
       [
         "JavaScript",
-        12.7
+        11.7
       ],
       [
         "Python",
-        3.8
+        3.5
       ]
     ]
   }
