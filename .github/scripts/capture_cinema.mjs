@@ -53,7 +53,7 @@ function getFreePort() {
   });
 }
 
-async function waitForWsUrl(port, timeoutMs = 15000) {
+async function waitForWsUrl(port, timeoutMs = 30000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {

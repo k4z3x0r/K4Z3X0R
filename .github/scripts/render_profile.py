@@ -150,8 +150,8 @@ ARSENAL_REPOS = [
         "repo": "kazexor-patches",
         "display_name": "kazexor-patches",
         "domain": "BINARY & BYTECODE RE",
-        "line1": "408 non-root Android patches (Zalo, Locket, Netflix)",
-        "line2": "with ELF64 scanner, Aurora X0R UI & SLSA builds.",
+        "line1": "1,000+ non-root Android patches (20 apps, Morphe)",
+        "line2": "with Aurora X0R v5.1, ELF64 scanner & SLSA builds.",
         "accent_key": "cyan",
         "icon": "hex_core",
         "tags": ["DEX", "ELF64"],
@@ -453,10 +453,15 @@ def capture_scene_gif(
             "--theme", theme_name,
             "--metrics", str(metrics_json),
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True, check=False)
-        if res.returncode != 0:
-            raise RuntimeError(f"Chromium capture failed ({scene_file} {theme_name}): {res.stderr or res.stdout}")
-        return encode_frames_to_gif(frames_dir, out_path, duration_ms=duration_ms, colors=colors, dither=dither)
+        last_err = ""
+        for attempt in range(1, 3):
+            res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+            if res.returncode == 0:
+                return encode_frames_to_gif(frames_dir, out_path, duration_ms=duration_ms, colors=colors, dither=dither)
+            last_err = res.stderr or res.stdout
+            if attempt < 2:
+                shutil.rmtree(frames_dir, ignore_errors=True)
+        raise RuntimeError(f"Chromium capture failed ({scene_file} {theme_name}) after 2 attempts: {last_err}")
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
