@@ -1,13 +1,13 @@
 {
-  "state_hash": "476710ac2baf0e5f",
+  "state_hash": "3af29c2a50938d5c",
   "metrics": {
-    "total_contributions": 2398,
-    "total_commits": 1976,
-    "total_prs": 289,
+    "total_contributions": 2382,
+    "total_commits": 1515,
+    "total_prs": 40,
     "total_stars": 212,
     "total_forks": 48,
     "followers": 86,
-    "active_days": 200,
+    "active_days": 199,
     "best_streak": 143,
     "latest_repo": "NguyenNgocAnhTu",
     "latest_sha": "6ae335b",
