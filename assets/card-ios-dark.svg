@@ -95,7 +95,7 @@
       <circle cx="3" cy="3" r="1.6"/><circle cx="9.5" cy="3" r="1.6"/><circle cx="6.25" cy="10.2" r="1.6"/>
       <path d="M 3 4.6 C 3 7 6.25 7 6.25 8.6 M 9.5 4.6 C 9.5 7 6.25 7 6.25 8.6"/>
     </g>
-    <text x="443" y="160.5" fill="#94A3B8" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.6" font-weight="600">20</text>
+    <text x="443" y="160.5" fill="#94A3B8" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.6" font-weight="600">21</text>
   </g>
 
   <rect x="0.5" y="0.5" width="473" height="181" rx="14" fill="none" stroke="#1B2332" stroke-width="1"/>
