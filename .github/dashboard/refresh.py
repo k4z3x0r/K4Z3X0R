@@ -76,11 +76,17 @@ def pr_codeql(base, name, number):
     checks = api(f"{base}/commits/{sha}/check-runs?check_name=CodeQL&per_page=100")["check_runs"]
     candidates = [c for c in checks if c["name"] == "CodeQL" and
                   (c.get("app") or {}).get("slug") == "github-advanced-security"]
-    if not candidates:
-        return None
-    check = max(candidates, key=lambda row: row["id"])
+    matched = [c for c in candidates if any(p["number"] == number for p in c.get("pull_requests") or [])]
+    eligible = matched or [c for c in candidates if not c.get("pull_requests")]
+    check = max(eligible, key=lambda row: row["id"], default=None)
+    if check is None or check.get("conclusion") == "skipped":
+        # Hai kho có CodeQL chạy cho PR. Commit xuất bản tự động có thể bỏ qua CI.
+        if name not in {"kazexor-patches", "GDrive_Turbo_Copy"}:
+            return None
+        url = f"https://github.com/k4z3x0r/{name}/pull/{number}/checks"
+        return f"[{REPOS[name]} · PR #{number} · CodeQL chưa có kết quả · {sha[:8]}]({url})"
     state = check.get("conclusion")
-    if state in ("success", "skipped"):
+    if state == "success":
         return None
     count = check["output"].get("annotations_count", 0)
     if state == "failure":

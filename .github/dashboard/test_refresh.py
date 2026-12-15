@@ -63,6 +63,27 @@ class DashboardTest(unittest.TestCase):
                 else:
                     self.assertIsNone(alert)
 
+    def test_pr_without_applicable_check(self):
+        sha = "c" * 40
+        other = dict(name="CodeQL", id=33, app={"slug": "github-advanced-security"},
+                     pull_requests=[{"number": 238}], conclusion="success")
+        for checks in ([], [other], [dict(other, pull_requests=[], conclusion="skipped")]):
+            with patch.object(d, "api", side_effect=[{"head": {"sha": sha}}, {"check_runs": checks}]):
+                alert = d.pr_codeql("base", "kazexor-patches", 237)
+                self.assertIn("chưa có kết quả", alert)
+                self.assertIn("cccccccc", alert)
+                self.assertIn("/pull/237/checks", alert)
+        with patch.object(d, "api", side_effect=[{"head": {"sha": sha}}, {"check_runs": []}]):
+            self.assertIsNone(d.pr_codeql("base", "K4Z3X0R", 88))
+
+    def test_pr_result_takes_precedence_over_another_pr_on_same_sha(self):
+        sha = "d" * 40
+        check = dict(name="CodeQL", id=33, app={"slug": "github-advanced-security"},
+                     pull_requests=[{"number": 237}], conclusion="failure", output={"annotations_count": 2})
+        checks = [check, dict(check, id=34, pull_requests=[{"number": 238}], conclusion="success")]
+        with patch.object(d, "api", side_effect=[{"head": {"sha": sha}}, {"check_runs": checks}]):
+            self.assertIn("2 cảnh báo", d.pr_codeql("base", "kazexor-patches", 237))
+
     def test_pagination(self):
         with patch.object(d, "api", side_effect=[list(range(100)), [100]]):
             self.assertEqual(list(d.pages("releases")), list(range(101)))
