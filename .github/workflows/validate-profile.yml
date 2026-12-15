@@ -24,6 +24,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Kiểm tra bảng tổng hợp
+        run: python .github/dashboard/test_refresh.py
+
       - name: Install Pillow validator dependency
         run: python -m pip install --disable-pip-version-check --quiet pillow
 

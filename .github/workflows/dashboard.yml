@@ -1,0 +1,43 @@
+name: Tổng hợp sáu dự án
+
+on:
+  schedule:
+    - cron: "17 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: daily-dashboard
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Kiểm thử trước khi cập nhật
+        run: python .github/dashboard/test_refresh.py
+      - name: Đọc trạng thái các kho công khai
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python .github/dashboard/refresh.py
+      - name: Cập nhật riêng bảng và lịch sử số liệu
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- README.md .github/dashboard/history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: cập nhật tình trạng sáu dự án"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

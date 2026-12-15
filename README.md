@@ -10,6 +10,24 @@
   <a href="https://github.com/k4z3x0r/bypass-webfilm"><img src="assets/card-webfilm-dark.svg" width="32.6%" alt="bypass-webfilm — Web Anti-Detection" /></a>&nbsp;&nbsp;<a href="https://github.com/k4z3x0r/GDrive_Turbo_Copy"><img src="assets/card-gdrive-dark.svg" width="32.6%" alt="GDrive_Turbo_Copy — Resilient Cloud Ops" /></a>&nbsp;&nbsp;<a href="https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom"><img src="assets/card-vmware-dark.svg" width="32.6%" alt="VMware Archive — Hypervisor Lab" /></a>
 </p>
 
+<!-- dashboard:start -->
+## Tình trạng dự án
+
+Cập nhật lúc 19:33 ngày 15/12/2026 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
+
+| Dự án | CI | Ổn định | Thử nghiệm | Vấn đề | PR | Sao | Lượt tải | Đẩy mã |
+| :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| [Android](https://github.com/k4z3x0r/kazexor-patches) | [✅ Đạt](https://github.com/k4z3x0r/kazexor-patches/actions/runs/49506709809) | [v1.152.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.152.0) | [v1.153.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.153.0-dev.1) | [29](https://github.com/k4z3x0r/kazexor-patches/issues) | [1](https://github.com/k4z3x0r/kazexor-patches/pulls) | 86 | 191,707 | 15/12 |
+| [iOS](https://github.com/k4z3x0r/NguyenNgocAnhTu) | [✅ Đạt](https://github.com/k4z3x0r/NguyenNgocAnhTu/actions/runs/49538516152) | [v3.2.7-apex](https://github.com/k4z3x0r/NguyenNgocAnhTu/releases/tag/v3.2.7-apex) | — | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/issues) | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/pulls) | 77 | 1,452 | 15/12 |
+| [GDrive](https://github.com/k4z3x0r/GDrive_Turbo_Copy) | [✅ Đạt](https://github.com/k4z3x0r/GDrive_Turbo_Copy/actions/runs/49538535381) | [v2.5.0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/releases/tag/v2.5.0) | — | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/issues) | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/pulls) | 25 | 0 | 15/12 |
+| [VMware](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom) | [✅ Đạt](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/actions/runs/49540139699) | [v1.0.0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/releases/tag/v1.0.0) | — | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/issues) | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/pulls) | 10 | 0 | 15/12 |
+| [WebFilm](https://github.com/k4z3x0r/bypass-webfilm) | [✅ Đạt](https://github.com/k4z3x0r/bypass-webfilm/actions/runs/49540134936) | [v5.0.0](https://github.com/k4z3x0r/bypass-webfilm/releases/tag/v5.0.0) | — | [0](https://github.com/k4z3x0r/bypass-webfilm/issues) | [0](https://github.com/k4z3x0r/bypass-webfilm/pulls) | 19 | 0 | 15/12 |
+| [Hồ sơ](https://github.com/k4z3x0r/K4Z3X0R) | [✅ Đạt](https://github.com/k4z3x0r/K4Z3X0R/actions/runs/49499653599) | — | — | [0](https://github.com/k4z3x0r/K4Z3X0R/issues) | [0](https://github.com/k4z3x0r/K4Z3X0R/pulls) | 3 | 0 | 15/12 |
+
+CI hiển thị lần chạy gần nhất trên nhánh chính. Chỉ hiện bản thử nghiệm phát hành sau bản ổn định. Lượt tải tính theo tệp đính kèm các bản phát hành công khai.
+Thay đổi về sao và lượt tải sẽ hiển thị từ lần ghi nhận ngày kế tiếp.
+<!-- dashboard:end -->
+
 <div align="center">
   <img src="assets/secops-dark.gif" width="100%" alt="k4z3x0r — Live Security Telemetry, Cryptographic Attestation & Defense Posture" />
 </div>

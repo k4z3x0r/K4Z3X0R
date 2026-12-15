@@ -1,0 +1,44 @@
+import unittest
+from datetime import datetime
+from unittest.mock import patch
+
+import refresh as d
+
+
+class DashboardTest(unittest.TestCase):
+    def test_versions(self):
+        def release(name, date, preview=False, draft=False):
+            return dict(tag_name=name, published_at=date, prerelease=preview,
+                        draft=draft, assets=[{"download_count": 2}])
+        self.assertEqual(d.releases([release("old", "01"), release("new", "03"),
+                                     release("preview", "04", True), release("draft", "05", False, True)]),
+                         ("new", "preview", 6))
+        self.assertEqual(d.releases([release("old", "01", True), release("new", "02")]),
+                         ("new", None, 4))
+        self.assertEqual(d.releases([]), (None, None, 0))
+
+    def test_history(self):
+        history = {"2026-12-14": {"K4Z3X0R": [1, 15]}}
+        now = datetime(2026, 12, 15, tzinfo=d.TZ)
+        row = dict(name="K4Z3X0R", url="u", ci="c", date="2026-12-14T20:00:00Z", stars=3,
+                   downloads=14, stable=None, preview=None, issues=0, pulls=1, status="success", alerts=[])
+        block = d.section([row], history, now)
+        self.assertEqual(block, d.section([row], history, now))
+        self.assertIn("3 (+2) | 14 (-1) | 15/12", block)
+        self.assertEqual(d.replace_block("a" + block + "b", "new"), "anewb")
+        for text in ("", d.START, d.END + d.START, block * 2):
+            with self.assertRaises(ValueError):
+                d.replace_block(text, "new")
+
+    def test_latest_conclusive_run(self):
+        jobs = [dict(workflow_id=i, conclusion=c) for i, c in
+                [(1, "success"), (1, "failure"), (2, None), (2, "failure"), (3, "cancelled")]]
+        self.assertEqual(list(d.failed_jobs(jobs)), [jobs[3]])
+
+    def test_pagination(self):
+        with patch.object(d, "api", side_effect=[list(range(100)), [100]]):
+            self.assertEqual(list(d.pages("releases")), list(range(101)))
+
+
+if __name__ == "__main__":
+    unittest.main()
