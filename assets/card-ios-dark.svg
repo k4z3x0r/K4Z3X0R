@@ -81,7 +81,7 @@
     <!-- Hairline Footer Divider -->
     <line x1="24" y1="136" x2="450" y2="136" stroke="#141B28" stroke-width="1"/>
     <rect x="24.0" y="146" width="82.2" height="20" rx="5" fill="#0E131E" stroke="#FF2E4C" stroke-opacity="0.55" stroke-width="0.85"/>
-    <text x="65.1" y="159.2" text-anchor="middle" fill="#FF2E4C" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.0" font-weight="600">v3.2.6-apex</text>
+    <text x="65.1" y="159.2" text-anchor="middle" fill="#FF2E4C" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.0" font-weight="600">v3.2.7-apex</text>
     <rect x="112.2" y="146" width="34.0" height="20" rx="5" fill="#0E131E" stroke="#1F293B" stroke-opacity="0.9" stroke-width="0.85"/>
     <text x="129.2" y="159.2" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.0" font-weight="600">DNS</text>
     <rect x="152.2" y="146" width="38.8" height="20" rx="5" fill="#0E131E" stroke="#1F293B" stroke-opacity="0.9" stroke-width="0.85"/>
@@ -95,7 +95,7 @@
       <circle cx="3" cy="3" r="1.6"/><circle cx="9.5" cy="3" r="1.6"/><circle cx="6.25" cy="10.2" r="1.6"/>
       <path d="M 3 4.6 C 3 7 6.25 7 6.25 8.6 M 9.5 4.6 C 9.5 7 6.25 7 6.25 8.6"/>
     </g>
-    <text x="443" y="160.5" fill="#94A3B8" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.6" font-weight="600">21</text>
+    <text x="443" y="160.5" fill="#94A3B8" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.6" font-weight="600">20</text>
   </g>
 
   <rect x="0.5" y="0.5" width="473" height="181" rx="14" fill="none" stroke="#1B2332" stroke-width="1"/>
