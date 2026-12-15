@@ -108,9 +108,12 @@ def get_repo(name):
     workflow = "validate-profile.yml" if name == "K4Z3X0R" else "ci.yml"
     checks = api(f"{base}/actions/workflows/{workflow}/runs?branch={branch}&per_page=1")["workflow_runs"]
     run = checks[0] if checks else {}
-    stable, preview, downloads = releases(pages(base + "/releases"))
+    published = [item for item in pages(base + "/releases") if not item["draft"] and item["published_at"]]
+    stable, preview, downloads = releases(published)
+    latest = sorted(((item["published_at"], item["tag_name"], item["prerelease"]) for item in published),
+                    reverse=True)[:3]
     alerts = []
-    pulls = issues = 0
+    pulls = issues = bugs = 0
     for item in pages(base + "/issues"):
         if "pull_request" in item:
             pulls += 1
@@ -123,10 +126,13 @@ def get_repo(name):
                 alerts.append(alert)
         else:
             issues += 1
+            bugs += any(label["name"].casefold() == "bug" for label in item.get("labels", []))
+    failures = 0
     branches = [branch, "dev"] if name == "kazexor-patches" else [branch]
     for ref in branches:
         recent = api(f"{base}/actions/runs?branch={ref}&per_page=100")["workflow_runs"]
         for job in failed_jobs(recent):
+            failures += 1
             alerts.append(f"[{REPOS[name]} · {ref} · {job['name']}]({job['html_url']})")
     if name == "kazexor-patches":
         for ref, tag in ((branch, stable), ("dev", preview)):
@@ -137,7 +143,8 @@ def get_repo(name):
             except (ValueError, RuntimeError, KeyError, IndexError, OSError, subprocess.SubprocessError) as exc:
                 print(f"::warning::Chưa xác minh được gói {ref}: {exc}")
                 alerts.append(f"[Android · chưa xác minh được gói {ref}]({info['html_url']}/actions/workflows/release.yml)")
-    return dict(name=name, url=info["html_url"], issues=issues, pulls=pulls,
+    return dict(name=name, url=info["html_url"], issues=issues, pulls=pulls, bugs=bugs,
+                failures=failures, latest=latest,
                 stable=stable, preview=preview, stars=info["stargazers_count"], downloads=downloads,
                 date=info["pushed_at"], status=run.get("conclusion") or run.get("status"),
                 ci=run.get("html_url", info["html_url"] + "/actions"), alerts=alerts)
@@ -150,10 +157,32 @@ def tag_link(url, tag):
     return f"[{label}]({url}/releases/tag/{quote(tag, safe='')})"
 
 
+def sparkline(values):
+    if len(values) < 2:
+        return ""
+    low, high = min(values), max(values)
+    if high == low:
+        return "▄" * len(values)
+    return "".join("▁▂▃▄▅▆▇█"[round(7 * (value - low) / (high - low))] for value in values)
+
+
+def trends(rows, history, stamp):
+    names = {row["name"] for row in rows}
+    days = sorted(day for day, snapshot in history.items() if day <= stamp and names <= snapshot.keys())[-14:]
+    if len(days) < 2:
+        return []
+    result = ["", f"**Tăng trưởng qua {len(days)} lần ghi nhận từ {days[0]} đến {days[-1]}**", ""]
+    for i, title in enumerate(("Sao", "Lượt tải")):
+        values = [sum(history[day][name][i] for name in names) for day in days]
+        result.append(f"- {title} `{sparkline(values)}` {values[0]:,} → {values[-1]:,} ({values[-1]-values[0]:+,})")
+    return result
+
+
 def section(rows, history, now):
     stamp = now.strftime("%Y-%m-%d")
     previous = max((key for key in history if key < stamp), default=None)
-    history[stamp] = {row["name"]: [row["stars"], row["downloads"]] for row in rows}
+    history[stamp] = {row["name"]: [row["stars"], row["downloads"], row["issues"], row["pulls"],
+                                      row.get("bugs", 0), row.get("failures", 0)] for row in rows}
     lines = [START, "## Tình trạng dự án", "",
              f"Cập nhật lúc {now:%H:%M ngày %d/%m/%Y} (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)", "",
              "| Dự án | CI | Ổn định | Thử nghiệm | Vấn đề | PR | Sao | Lượt tải | Đẩy mã |",
@@ -179,6 +208,19 @@ def section(rows, history, now):
         lines.append(f"Số trong ngoặc là thay đổi so với {previous}.")
     else:
         lines.append("Thay đổi về sao và lượt tải sẽ hiển thị từ lần ghi nhận ngày kế tiếp.")
+    bugs = sum(row.get("bugs", 0) for row in rows)
+    failures = sum(row.get("failures", 0) for row in rows)
+    lines += ["", f"**{bugs} vấn đề đang mở có nhãn `bug`** · {sum(row['pulls'] for row in rows)} PR đang mở · "
+              f"{failures} lượt kiểm tra thất bại ở lần có kết luận gần nhất theo quy trình và nhánh."]
+    lines += trends(rows, history, stamp)
+    recent = sorted(((date, row["name"], tag, preview, row["url"]) for row in rows
+                     for date, tag, preview in row.get("latest", [])), reverse=True)[:6]
+    if recent:
+        lines += ["", "**Các bản phát hành gần đây**", ""]
+        for date, name, tag, preview, url in recent:
+            local = datetime.fromisoformat(date.replace("Z", "+00:00")).astimezone(TZ)
+            channel = "thử nghiệm" if preview else "ổn định"
+            lines.append(f"- {local:%d/%m/%Y} · {REPOS[name]} · {tag_link(url, tag)} · {channel}")
     if alerts:
         lines += ["", "**Cần kiểm tra**", ""] + ["- " + alert for alert in alerts]
     return "\n".join(lines + [END])

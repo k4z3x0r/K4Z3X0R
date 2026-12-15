@@ -30,6 +30,26 @@ class DashboardTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 d.replace_block(text, "new")
 
+    def test_trends_do_not_invent_samples(self):
+        row = {"name": "K4Z3X0R"}
+        history = {"2026-12-01": {"K4Z3X0R": [3, 12]}, "2026-12-02": {}}
+        self.assertEqual(d.trends([row], history, "2026-12-02"), [])
+        history["2026-12-03"] = {"K4Z3X0R": [4, 10, 2, 1, 0, 0]}
+        lines = d.trends([row], history, "2026-12-03")
+        self.assertIn("▁█", lines[-2])
+        self.assertIn("12 → 10 (-2)", lines[-1])
+        self.assertEqual(d.sparkline([5, 5, 5]), "▄▄▄")
+
+    def test_release_time_and_open_bugs(self):
+        row = dict(name="K4Z3X0R", url="u", ci="c", date="2026-12-14T20:00:00Z", stars=3,
+                   downloads=14, stable=None, preview=None, issues=2, pulls=1, status="success", alerts=[],
+                   bugs=1, failures=2, latest=[("2026-12-14T20:00:00Z", "v1/dev", True)])
+        block = d.section([row], {}, datetime(2026, 12, 15, tzinfo=d.TZ))
+        self.assertIn("1 vấn đề đang mở có nhãn", block)
+        self.assertIn("15/12/2026 · Hồ sơ", block)
+        self.assertIn("/tag/v1%2Fdev", block)
+        self.assertIn("2 lượt kiểm tra thất bại", block)
+
     def test_latest_conclusive_run(self):
         jobs = [dict(workflow_id=i, conclusion=c) for i, c in
                 [(1, "success"), (1, "failure"), (2, None), (2, "failure"), (3, "cancelled")]]
