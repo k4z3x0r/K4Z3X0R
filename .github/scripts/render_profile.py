@@ -150,7 +150,7 @@ ARSENAL_REPOS = [
         "repo": "kazexor-patches",
         "display_name": "kazexor-patches",
         "domain": "BINARY & BYTECODE RE",
-        "line1": "1,000+ non-root Android patches (20 apps, Morphe)",
+        "line1": "{patches:,} non-root Android patches ({apps} apps, Morphe)",
         "line2": "with Aurora X0R v5.1, ELF64 scanner & SLSA builds.",
         "accent_key": "cyan",
         "icon": "hex_core",
@@ -244,6 +244,22 @@ def fetch_github_data() -> dict[str, Any]:
     return body["data"]["user"]
 
 
+def catalog_counts(catalog: dict[str, Any], tag: str) -> dict[str, int]:
+    if not tag or "v" + str(catalog.get("version")) != tag:
+        raise ValueError("Phiên bản danh mục Android không khớp thẻ phát hành")
+    patches = catalog["patches"]
+    packages = {pkg["packageName"] for patch in patches for pkg in patch["compatiblePackages"]}
+    if not patches or not packages or not all(packages):
+        raise ValueError("Danh mục Android trống hoặc thiếu mã ứng dụng")
+    return {"patches": len(patches), "apps": len(packages)}
+
+
+def fetch_catalog_counts(tag: str) -> dict[str, int]:
+    url = f"https://raw.githubusercontent.com/{OWNER}/kazexor-patches/{tag}/patches-list.json"
+    with urllib.request.urlopen(url, timeout=25) as response:
+        return catalog_counts(json.load(response), tag)
+
+
 def compute_metrics(data: dict[str, Any]) -> dict[str, Any]:
     repos_nodes = data["repositories"]["nodes"]
     repo_map = {r["name"]: r for r in repos_nodes}
@@ -330,6 +346,9 @@ def compute_metrics(data: dict[str, Any]) -> dict[str, Any]:
             "release": (info.get("latestRelease") or {}).get("tagName") or "",
             "sha": ((info.get("defaultBranchRef") or {}).get("target") or {}).get("abbreviatedOid") or "",
         }
+
+    android = repo_summary["kazexor-patches"]
+    android.update(fetch_catalog_counts(android["release"]))
 
     fingerprint_obj = {
         "total_contributions": int(cal["totalContributions"]),
@@ -650,7 +669,7 @@ def build_arsenal_card_svg(theme_name: str, spec: dict[str, Any], m: dict[str, A
     <text x="{pad}" y="{title_y}" fill="{t['ink']}" font-family="{DISPLAY_FONT_SVG}" font-size="{title_fs}" font-weight="700" letter-spacing="-0.4">{esc(spec['display_name'])}</text>
 
     <!-- Airy 2-line Description -->
-    <text x="{pad}" y="{d1_y}" fill="{t['ink_sub']}" font-family="{SANS_FONT_SVG}" font-size="{desc_fs}">{esc(spec['line1'])}</text>
+    <text x="{pad}" y="{d1_y}" fill="{t['ink_sub']}" font-family="{SANS_FONT_SVG}" font-size="{desc_fs}">{esc(spec['line1'].format(**info))}</text>
     <text x="{pad}" y="{d2_y}" fill="{t['ink_sub']}" font-family="{SANS_FONT_SVG}" font-size="{desc_fs}">{esc(spec['line2'])}</text>
 
     <!-- Hairline Footer Divider -->
