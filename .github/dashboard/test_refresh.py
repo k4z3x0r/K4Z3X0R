@@ -46,6 +46,23 @@ class DashboardTest(unittest.TestCase):
                      ("dev", "expected", "other")):
             self.assertFalse(d.android.matches([proof], *args))
 
+    def test_pr_checks_use_current_sha_and_trusted_check(self):
+        sha = "a" * 40
+        check = dict(id=8, name="CodeQL", conclusion="failure", output={"annotations_count": 5},
+                     app={"slug": "github-advanced-security"})
+        other = dict(check, id=9, conclusion="success", app={"slug": "other"})
+        for state, label in (("failure", "5 cảnh báo"), ("success", None), ("neutral", "chưa có kết luận"),
+                             ("cancelled", "chưa hoàn tất"), (None, "chưa có kết luận")):
+            runs = [check, other, dict(check, id=10, conclusion=state)]
+            with patch.object(d, "api", side_effect=[{"head": {"sha": sha}}, {"check_runs": runs}]) as api:
+                alert = d.pr_codeql("base", "kazexor-patches", 237)
+                self.assertIn(f"/commits/{sha}/", api.call_args.args[0])
+                if label:
+                    self.assertIn(label, alert)
+                    self.assertIn("/runs/10", alert)
+                else:
+                    self.assertIsNone(alert)
+
     def test_pagination(self):
         with patch.object(d, "api", side_effect=[list(range(100)), [100]]):
             self.assertEqual(list(d.pages("releases")), list(range(101)))

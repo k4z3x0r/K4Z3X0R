@@ -67,6 +67,34 @@ def failed_jobs(runs):
             yield job
 
 
+def pr_codeql(base, name, number):
+    # Lấy SHA trực tiếp từ PR để tránh dùng kết quả của lần đẩy trước.
+    pr = api(f"{base}/pulls/{number}")
+    sha = pr["head"]["sha"]
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise ValueError("SHA của PR không hợp lệ")
+    checks = api(f"{base}/commits/{sha}/check-runs?check_name=CodeQL&per_page=100")["check_runs"]
+    candidates = [c for c in checks if c["name"] == "CodeQL" and
+                  (c.get("app") or {}).get("slug") == "github-advanced-security"]
+    if not candidates:
+        return None
+    check = max(candidates, key=lambda row: row["id"])
+    state = check.get("conclusion")
+    if state in ("success", "skipped"):
+        return None
+    count = check["output"].get("annotations_count", 0)
+    if state == "failure":
+        label = f"{count} cảnh báo" if count else "không đạt"
+    elif state in ("cancelled", "timed_out", "action_required"):
+        label = "chưa hoàn tất"
+    elif not state or state == "neutral":
+        label = "chưa có kết luận"
+    else:
+        label = "cần xem lại"
+    url = f"https://github.com/k4z3x0r/{name}/runs/{check['id']}"
+    return f"[{REPOS[name]} · PR #{number} · CodeQL {label} · {sha[:8]}]({url})"
+
+
 def get_repo(name):
     base = f"repos/k4z3x0r/{name}"
     info = api(base)
@@ -75,13 +103,20 @@ def get_repo(name):
     checks = api(f"{base}/actions/workflows/{workflow}/runs?branch={branch}&per_page=1")["workflow_runs"]
     run = checks[0] if checks else {}
     stable, preview, downloads = releases(pages(base + "/releases"))
+    alerts = []
     pulls = issues = 0
     for item in pages(base + "/issues"):
         if "pull_request" in item:
             pulls += 1
+            number = int(item["number"])
+            try:
+                alert = pr_codeql(base, name, number)
+            except (RuntimeError, KeyError, ValueError, subprocess.TimeoutExpired):
+                alert = f"[{REPOS[name]} · PR #{number} · không đọc được CodeQL]({info['html_url']}/pull/{number}/checks)"
+            if alert:
+                alerts.append(alert)
         else:
             issues += 1
-    alerts = []
     branches = [branch, "dev"] if name == "kazexor-patches" else [branch]
     for ref in branches:
         recent = api(f"{base}/actions/runs?branch={ref}&per_page=100")["workflow_runs"]
