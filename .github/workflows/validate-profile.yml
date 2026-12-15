@@ -1,6 +1,8 @@
 name: Validate Profile
 
 on:
+  schedule:
+    - cron: "27 21 * * 0"
   push:
     branches: ["main"]
   pull_request:
