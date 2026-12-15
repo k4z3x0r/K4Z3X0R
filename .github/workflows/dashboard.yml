@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   actions: read
+  attestations: read
   issues: read
   pull-requests: read
 

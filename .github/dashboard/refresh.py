@@ -1,5 +1,5 @@
 """Tổng hợp số liệu công khai. Chỉ ghi khi đã đọc đủ sáu kho."""
-import base64
+import android
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import json
@@ -89,11 +89,13 @@ def get_repo(name):
             alerts.append(f"[{REPOS[name]} · {ref} · {job['name']}]({job['html_url']})")
     if name == "kazexor-patches":
         for ref, tag in ((branch, stable), ("dev", preview)):
-            manifest = api(f"{base}/contents/patches-bundle.json?ref={ref}")
-            bundle = json.loads(base64.b64decode(manifest["content"]))
-            if "v" + bundle["version"] != tag or not bundle["download_url"].endswith(
-                    f"/{tag}/patches-{bundle['version']}.mpp"):
-                alerts.append(f"[Android · kiểm tra phiên bản {ref}]({info['html_url']}/blob/{ref}/patches-bundle.json)")
+            if ref == "dev" and not tag:
+                continue
+            try:
+                android.verify(api, ref, tag)
+            except (ValueError, RuntimeError, KeyError, IndexError, OSError, subprocess.SubprocessError) as exc:
+                print(f"::warning::Chưa xác minh được gói {ref}: {exc}")
+                alerts.append(f"[Android · chưa xác minh được gói {ref}]({info['html_url']}/actions/workflows/release.yml)")
     return dict(name=name, url=info["html_url"], issues=issues, pulls=pulls,
                 stable=stable, preview=preview, stars=info["stargazers_count"], downloads=downloads,
                 date=info["pushed_at"], status=run.get("conclusion") or run.get("status"),

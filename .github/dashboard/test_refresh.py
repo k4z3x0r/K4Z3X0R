@@ -35,6 +35,17 @@ class DashboardTest(unittest.TestCase):
                 [(1, "success"), (1, "failure"), (2, None), (2, "failure"), (3, "cancelled")]]
         self.assertEqual(list(d.failed_jobs(jobs)), [jobs[3]])
 
+    def test_provenance(self):
+        dep = {"uri": "git+https://github.com/k4z3x0r/kazexor-patches@refs/heads/dev",
+               "digest": {"gitCommit": "source"}}
+        proof = {"verificationResult": {"statement": {
+            "subject": [{"digest": {"sha256": "expected"}}],
+            "predicate": {"buildDefinition": {"resolvedDependencies": [dep]}}}}}
+        self.assertTrue(d.android.matches([proof], "dev", "expected", "source"))
+        for args in (("main", "expected", "source"), ("dev", "wrong", "source"),
+                     ("dev", "expected", "other")):
+            self.assertFalse(d.android.matches([proof], *args))
+
     def test_pagination(self):
         with patch.object(d, "api", side_effect=[list(range(100)), [100]]):
             self.assertEqual(list(d.pages("releases")), list(range(101)))
