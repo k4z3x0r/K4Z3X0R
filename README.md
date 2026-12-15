@@ -13,11 +13,11 @@
 <!-- dashboard:start -->
 ## Tình trạng dự án
 
-Cập nhật lúc 21:18 ngày 15/12/2026 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
+Cập nhật lúc 21:45 ngày 15/12/2026 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
 
 | Dự án | CI | Ổn định | Thử nghiệm | Vấn đề | PR | Sao | Lượt tải | Đẩy mã |
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| [Android](https://github.com/k4z3x0r/kazexor-patches) | [✅ Đạt](https://github.com/k4z3x0r/kazexor-patches/actions/runs/49506709809) | [v1.152.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.152.0) | [v1.153.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.153.0-dev.3) | [31](https://github.com/k4z3x0r/kazexor-patches/issues) | [1](https://github.com/k4z3x0r/kazexor-patches/pulls) | 86 | 193,949 | 15/12 |
+| [Android](https://github.com/k4z3x0r/kazexor-patches) | [✅ Đạt](https://github.com/k4z3x0r/kazexor-patches/actions/runs/49506709809) | [v1.152.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.152.0) | [v1.153.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.153.0-dev.5) | [31](https://github.com/k4z3x0r/kazexor-patches/issues) | [1](https://github.com/k4z3x0r/kazexor-patches/pulls) | 86 | 195,017 | 15/12 |
 | [iOS](https://github.com/k4z3x0r/NguyenNgocAnhTu) | [✅ Đạt](https://github.com/k4z3x0r/NguyenNgocAnhTu/actions/runs/49538516152) | [v3.2.7-apex](https://github.com/k4z3x0r/NguyenNgocAnhTu/releases/tag/v3.2.7-apex) | — | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/issues) | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/pulls) | 77 | 1,452 | 15/12 |
 | [GDrive](https://github.com/k4z3x0r/GDrive_Turbo_Copy) | [✅ Đạt](https://github.com/k4z3x0r/GDrive_Turbo_Copy/actions/runs/49538535381) | [v2.5.0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/releases/tag/v2.5.0) | — | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/issues) | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/pulls) | 25 | 0 | 15/12 |
 | [VMware](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom) | [✅ Đạt](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/actions/runs/49540139699) | [v1.0.0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/releases/tag/v1.0.0) | — | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/issues) | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/pulls) | 10 | 0 | 15/12 |
@@ -29,7 +29,7 @@ Thay đổi về sao và lượt tải sẽ hiển thị từ lần ghi nhận n
 
 **Cần kiểm tra**
 
-- [Android · PR #237 · CodeQL chưa có kết luận · 5132bba8](https://github.com/k4z3x0r/kazexor-patches/runs/152596724674)
+- [Android · PR #237 · CodeQL chưa có kết luận · d0f8c9e1](https://github.com/k4z3x0r/kazexor-patches/runs/152620254412)
 <!-- dashboard:end -->
 
 <div align="center">
