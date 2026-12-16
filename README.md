@@ -1,30 +1,41 @@
-![Hồ sơ GitHub](.github/brand/banner.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/brand/banner.png">
+  <img src="assets/hero-dark.gif" width="100%" alt="Nguyễn Ngọc Anh Tú · An ninh mạng · Phân tích ngược DEX và ELF64 · Phòng vệ mạng và DNS trên iOS">
+</picture>
 
-# Nguyễn Ngọc Anh Tú
+# Nguyễn Ngọc Anh Tú · An ninh mạng
 
-Mình nghiên cứu bảo mật ứng dụng di động và phát triển công cụ cho Android, iOS và Google Drive. Ở đây bạn có thể tìm bản phát hành, đọc cách kiểm tra tệp tải về và báo lỗi cho từng dự án.
+Mình chuyên **phân tích ngược DEX và ELF64** và nghiên cứu **phòng vệ mạng và DNS trên iOS**. Với Android, mình phân tích bytecode để hiểu những thay đổi giữa các phiên bản ứng dụng. Với iOS, mình kiểm tra cách các quy tắc lọc tên miền và định tuyến lưu lượng ảnh hưởng đến quyền riêng tư và kết nối.
 
-[Danh mục dự án](https://k4z3x0r.github.io/#projects) · [Lộ trình](ROADMAP.md) · [Tài liệu](https://k4z3x0r.github.io/#docs) · [Thống kê](https://k4z3x0r.github.io/#stats)
+[Hồ sơ nghiên cứu](https://k4z3x0r.github.io/) · [Báo cáo bảo mật](SECURITY.md) · [Trang cá nhân](https://nguyenngocanhtu.duckdns.org/)
+
+## Nghiên cứu và dự án
+
+**[Phân tích ngược Android · KazeXor Patches](https://github.com/k4z3x0r/kazexor-patches)**
+
+Đọc [ghi chép nghiên cứu theo ứng dụng](https://github.com/k4z3x0r/kazexor-patches/blob/main/research/INDEX.md), đối chiếu [phiên bản đã thử trên thiết bị](https://k4z3x0r.github.io/#android) và [kiểm tra nguồn gốc bản dựng](https://github.com/k4z3x0r/kazexor-patches/blob/main/docs/PATCHES.md).
+
+**[Phòng vệ mạng và DNS trên iOS · NguyenNgocAnhTu](https://github.com/k4z3x0r/NguyenNgocAnhTu)**
+
+Xem [danh mục quy tắc mạng](https://github.com/k4z3x0r/NguyenNgocAnhTu/blob/master/Rules/README.md) và [tra cứu theo chính sách định tuyến](https://k4z3x0r.github.io/#ios).
 
 <details>
-<summary>English · About me and selected projects</summary>
+<summary>English · Cybersecurity research</summary>
 
-I research mobile application security and build tools for Android, iOS and Google Drive. Start with [Android patches](https://k4z3x0r.github.io/?lang=en#android), [iOS network rules](https://k4z3x0r.github.io/?lang=en#ios) or [resumable Drive copies](https://k4z3x0r.github.io/?lang=en#drive). Browse the [English portfolio](https://k4z3x0r.github.io/?lang=en) for releases and documentation.
+I work in information security, focusing on **reverse engineering DEX and ELF64 binaries** and **network and DNS defense on iOS**. My public work includes [Android research notes](https://github.com/k4z3x0r/kazexor-patches/blob/main/research/INDEX.md), [release provenance checks](https://github.com/k4z3x0r/kazexor-patches/blob/main/docs/PATCHES.md) and [iOS network rules](https://k4z3x0r.github.io/?lang=en#ios).
 
 </details>
 
-## Dự án nổi bật
-
-- **[KazeXor Patches](https://github.com/k4z3x0r/kazexor-patches)** · Tùy chỉnh ứng dụng Android bằng Morphe trên máy không cần root. [Bản ổn định](https://github.com/k4z3x0r/kazexor-patches/releases/latest) · [Tất cả phiên bản](https://github.com/k4z3x0r/kazexor-patches/releases)
-- **[Cấu hình mạng iOS](https://github.com/k4z3x0r/NguyenNgocAnhTu)** · Tra cứu quy tắc DNS và chọn cấu hình phù hợp với ứng dụng proxy đang dùng.
-- **[GDrive Turbo Copy](https://github.com/k4z3x0r/GDrive_Turbo_Copy)** · Sao chép thư mục giữa hai vị trí trên Google Drive và tiếp tục khi công việc bị gián đoạn.
-
-## Công cụ khác
+<details>
+<summary>Công cụ và tài nguyên khác</summary>
 
 - [VMware Workstation và Fusion](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom) · Tra cứu phiên bản, nguồn tải và mã SHA-256.
-- [WebFilm](https://github.com/k4z3x0r/bypass-webfilm) · Điều khiển trình phát video trên trình duyệt bằng phím tắt.
+- [GDrive Turbo Copy](https://github.com/k4z3x0r/GDrive_Turbo_Copy) · Sao chép thư mục và tiếp tục sau khi gián đoạn.
+- [WebFilm](https://github.com/k4z3x0r/bypass-webfilm) · Phím tắt cho trình phát video trên trình duyệt.
 
-[Trang cá nhân](https://nguyenngocanhtu.duckdns.org/) · [Hướng dẫn đóng góp](CONTRIBUTING.md) · [Báo cáo bảo mật](SECURITY.md)
+[Lộ trình](ROADMAP.md) · [Tài liệu](https://k4z3x0r.github.io/#docs) · [Thống kê](https://k4z3x0r.github.io/#stats) · [Đóng góp](CONTRIBUTING.md)
+
+</details>
 
 <details>
 <summary><strong>Tình trạng kiểm thử và các bản phát hành gần đây</strong></summary>
@@ -72,10 +83,6 @@ Số trong ngoặc là thay đổi so với 2026-12-16.
 
 <details>
 <summary><strong>Hình ảnh dự án và liên kết cá nhân</strong></summary>
-
-<div align="center">
-  <img src="assets/hero-dark.gif" width="100%" alt="Nguyễn Ngọc Anh Tú (k4z3x0r) — Information Security · Reverse Engineering · Network Defense" />
-</div>
 
 <p align="center">
   <a href="https://github.com/k4z3x0r/NguyenNgocAnhTu"><img src="assets/card-ios-dark.svg" width="49.4%" alt="NguyenNgocAnhTu — Network & DNS Defense" /></a>&nbsp;&nbsp;<a href="https://github.com/k4z3x0r/kazexor-patches"><img src="assets/card-android-dark.svg" width="49.4%" alt="kazexor-patches — Binary & Bytecode Reverse Engineering" /></a>
