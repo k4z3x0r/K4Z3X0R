@@ -5,7 +5,7 @@
 <!-- dashboard:start -->
 ## Tình trạng dự án
 
-Cập nhật lúc 03:55 ngày 17/12/2026 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
+Cập nhật lúc 03:56 ngày 17/12/2026 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
 
 **234 sao** · **224,231 lượt tải** trên 6 kho
 
@@ -16,7 +16,7 @@ Cập nhật lúc 03:55 ngày 17/12/2026 (UTC+7) · [Lịch sử kiểm tra](htt
 | [GDrive](https://github.com/k4z3x0r/GDrive_Turbo_Copy) | [✅ Đạt](https://github.com/k4z3x0r/GDrive_Turbo_Copy/actions/runs/49877474586) | [v2.5.0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/releases/tag/v2.5.0) | — | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/issues) | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/pulls) | 25 | 0 | 17/12 |
 | [VMware](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom) | [✅ Đạt](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/actions/runs/49877486309) | [v1.0.0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/releases/tag/v1.0.0) | — | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/issues) | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/pulls) | 10 | 0 | 17/12 |
 | [WebFilm](https://github.com/k4z3x0r/bypass-webfilm) | [✅ Đạt](https://github.com/k4z3x0r/bypass-webfilm/actions/runs/49877495638) | [v5.0.0](https://github.com/k4z3x0r/bypass-webfilm/releases/tag/v5.0.0) | — | [0](https://github.com/k4z3x0r/bypass-webfilm/issues) | [0](https://github.com/k4z3x0r/bypass-webfilm/pulls) | 19 | 0 | 17/12 |
-| [Hồ sơ](https://github.com/k4z3x0r/K4Z3X0R) | [✅ Đạt](https://github.com/k4z3x0r/K4Z3X0R/actions/runs/49900514400) | — | — | [0](https://github.com/k4z3x0r/K4Z3X0R/issues) | [0](https://github.com/k4z3x0r/K4Z3X0R/pulls) | 3 | 0 | 17/12 |
+| [Hồ sơ](https://github.com/k4z3x0r/K4Z3X0R) | [✅ Đạt](https://github.com/k4z3x0r/K4Z3X0R/actions/runs/49902797333) | — | — | [0](https://github.com/k4z3x0r/K4Z3X0R/issues) | [0](https://github.com/k4z3x0r/K4Z3X0R/pulls) | 3 | 0 | 17/12 |
 
 CI hiển thị lần chạy gần nhất trên nhánh chính. Chỉ hiện bản thử nghiệm phát hành sau bản ổn định. Lượt tải tính theo tệp đính kèm các bản phát hành công khai.
 Số trong ngoặc là thay đổi so với 2026-12-16.
@@ -39,9 +39,9 @@ Số trong ngoặc là thay đổi so với 2026-12-16.
 
 **Cần kiểm tra**
 
-- [Android · PR #261 · CodeQL chưa có kết quả · 8827d13a](https://github.com/k4z3x0r/kazexor-patches/pull/261/checks)
+- [Android · PR #261 · CodeQL chưa có kết luận · 8827d13a](https://github.com/k4z3x0r/kazexor-patches/runs/153793935458)
+- [Android · dev · Release](https://github.com/k4z3x0r/kazexor-patches/actions/runs/49902606741)
 - [Android · dev · CI](https://github.com/k4z3x0r/kazexor-patches/actions/runs/49899386604)
-- [Android · dev · Release](https://github.com/k4z3x0r/kazexor-patches/actions/runs/49899372925)
 <!-- dashboard:end -->
 
 ## Tìm hiểu thêm
