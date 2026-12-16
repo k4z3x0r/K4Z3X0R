@@ -104,6 +104,63 @@ class DashboardTest(unittest.TestCase):
         with patch.object(d, "api", side_effect=[{"head": {"sha": sha}}, {"check_runs": checks}]):
             self.assertIn("2 cảnh báo", d.pr_codeql("base", "kazexor-patches", 237))
 
+    def sample_rows(self):
+        return [dict(name=name, url="https://github.com/k4z3x0r/" + name, ci="c",
+                     date="2026-12-14T20:00:00Z", stars=4, downloads=17, stable="v1.0.0",
+                     preview=None, issues=0, pulls=0, status="success", alerts=[])
+                for name in d.REPOS]
+
+    def test_published_summary_is_visible_and_refreshable(self):
+        rows = self.sample_rows()
+        rows[0]["preview"] = "v1.1.0-dev.2"
+        now = datetime(2026, 12, 17, 3, 41, tzinfo=d.TZ)
+        original = ("Hồ sơ" + d.SUMMARY_START + "cũ" + d.SUMMARY_END
+                    + "Nghiên cứu<details>" + d.START + d.END + "</details>")
+        state = {}
+        first = d.update_readme(original, rows, state, now)
+        visible = first.split("<details>")[0]
+        self.assertIn("24 sao", visible)
+        self.assertIn("102 lượt tải", visible)
+        self.assertIn("03:41 · 17/12/2026", visible)
+        self.assertIn("/tag/v1.1.0-dev.2", visible)
+        self.assertIn("NguyenNgocAnhTu/releases/tag/v1.0.0", visible)
+        self.assertEqual(first, d.update_readme(first, rows, state, now))
+        self.assertEqual(len(state), 1)
+        rows[0].update(stable="v1.1.0", preview=None)
+        updated = d.update_readme(first, rows, state, now)
+        self.assertNotIn("dev.2", updated)
+        self.assertIn("Nghiên cứu<details>", updated)
+        self.assertTrue(updated.startswith("Hồ sơ"))
+        self.assertTrue(updated.endswith("</details>"))
+
+    def test_reject_incomplete_snapshot_and_bad_boundaries(self):
+        rows = self.sample_rows()
+        now = datetime(2026, 12, 17, tzinfo=d.TZ)
+        with self.assertRaises(ValueError):
+            d.featured(rows[:-1], now)
+        with self.assertRaises(ValueError):
+            d.featured(rows + [rows[0]], now)
+        for raw in (d.START + d.END, d.SUMMARY_START + d.START + d.SUMMARY_END + d.END,
+                    d.SUMMARY_START * 2 + d.SUMMARY_END + d.START + d.END):
+            hist = {}
+            with self.assertRaises(ValueError):
+                d.update_readme(raw, rows, hist, now)
+            self.assertEqual(hist, {})
+
+    def test_safe_release_label(self):
+        rows = self.sample_rows()
+        rows[0]["stable"] = "v7](bad)/tag"
+        output = d.featured(rows, datetime(2026, 12, 17, tzinfo=d.TZ))
+        self.assertNotIn("](bad)", output)
+        self.assertIn("v7%5D%28bad%29%2Ftag", output)
+
+    def test_schedule_skips_clock_only_edits(self):
+        before = "Đồng bộ lúc **03:11 · 17/12**\nCập nhật lúc 03:11 ngày 17/12\n123 sao"
+        after = before.replace("03:11", "03:41")
+        self.assertTrue(d.same_snapshot(before, after))
+        self.assertFalse(d.same_snapshot(before, after.replace("123 sao", "124 sao")))
+        self.assertFalse(d.same_snapshot(before, after.replace("17/12", "18/12")))
+
     def test_pagination(self):
         with patch.object(d, "api", side_effect=[list(range(100)), [100]]):
             self.assertEqual(list(d.pages("releases")), list(range(101)))

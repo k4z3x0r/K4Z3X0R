@@ -3,6 +3,7 @@ import android
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -232,17 +233,74 @@ def replace_block(text, block):
     return text.split(START)[0] + block + text.split(END)[1]
 
 
+SUMMARY_START = "<!-- featured:start -->"
+SUMMARY_END = "<!-- featured:end -->"
+WORKFLOW = "https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml"
+
+
+def featured(rows, now):
+    by_name = {row["name"]: row for row in rows}
+    if set(by_name) != set(REPOS) or len(rows) != len(REPOS):
+        raise ValueError("Thiếu hoặc trùng dữ liệu kho công khai")
+    android_row = by_name["kazexor-patches"]
+    ios_row = by_name["NguyenNgocAnhTu"]
+    stars = sum(row["stars"] for row in rows)
+    downloads = sum(row["downloads"] for row in rows)
+    lines = [
+        SUMMARY_START,
+        "### Bản phát hành mới",
+        "",
+        f"**Android** · Ổn định {tag_link(android_row['url'], android_row['stable'])}"
+        + (f" · Thử nghiệm {tag_link(android_row['url'], android_row['preview'])}"
+           if android_row["preview"] else ""),
+        "",
+        f"**iOS** · Ổn định {tag_link(ios_row['url'], ios_row['stable'])}"
+        + (f" · Thử nghiệm {tag_link(ios_row['url'], ios_row['preview'])}"
+           if ios_row["preview"] else ""),
+        "",
+        f"**{stars:,} sao** · **{downloads:,} lượt tải** trên {len(rows)} kho · "
+        f"[Thống kê](https://k4z3x0r.github.io/#stats)",
+        "",
+        f"Đồng bộ lúc **{now:%H:%M · %d/%m/%Y}** (UTC+7) · [Lịch sử tự cập nhật]({WORKFLOW})",
+        SUMMARY_END,
+    ]
+    return "\n".join(lines)
+
+
+def update_readme(original, rows, history, now):
+    # Chỉ thay hai vùng do công cụ quản lý. Không để mất nội dung viết tay.
+    markers = (SUMMARY_START, SUMMARY_END, START, END)
+    if any(original.count(token) != 1 for token in markers):
+        raise ValueError("Thiếu hoặc trùng mốc tự cập nhật")
+    positions = [original.index(token) for token in markers]
+    if positions != sorted(positions):
+        raise ValueError("Sai thứ tự các vùng tự cập nhật")
+    summary = featured(rows, now)
+    block = section(rows, history, now)
+    text = original[:positions[0]] + summary + original[positions[1] + len(SUMMARY_END):]
+    return replace_block(text, block)
+
+
+def same_snapshot(before, after):
+    # Lịch chạy vẫn có trong Actions. Không ghi commit chỉ để đổi giờ.
+    def without_clock(text):
+        return re.sub(r"(?m)^(Đồng bộ lúc [*][*]|Cập nhật lúc )\d{2}:\d{2}", r"\1", text)
+    return without_clock(before) == without_clock(after)
+
+
 def main():
     with ThreadPoolExecutor(max_workers=3) as pool:
         rows = list(pool.map(get_repo, REPOS))
     readme = ROOT / "README.md"
     history = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
-    block = section(rows, history, datetime.now(TZ))
-    text = replace_block(readme.read_text(encoding="utf-8"), block)
+    original = readme.read_text(encoding="utf-8")
+    text = update_readme(original, rows, history, datetime.now(TZ))
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and same_snapshot(original, text):
+        text = original
     history = {key: history[key] for key in sorted(history)[-91:]}
     STATE.write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8", newline="\n")
     readme.write_text(text, encoding="utf-8", newline="\n")
-    print(block)
+    print(text.split(SUMMARY_START)[1].split(SUMMARY_END)[0])
 
 
 if __name__ == "__main__":

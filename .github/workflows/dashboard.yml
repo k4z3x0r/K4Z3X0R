@@ -2,8 +2,13 @@ name: Tổng hợp sáu dự án
 
 on:
   schedule:
-    - cron: "17 23 * * *"
+    - cron: "11,41 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/dashboard/*.py
+      - .github/workflows/dashboard.yml
 
 permissions:
   contents: write
@@ -14,7 +19,7 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: daily-dashboard
+  group: profile-publish
   cancel-in-progress: false
 
 jobs:
@@ -24,6 +29,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -35,8 +42,10 @@ jobs:
         run: python .github/dashboard/refresh.py
       - name: Cập nhật riêng bảng và lịch sử số liệu
         run: |
+          python3 .github/check_public_docs.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --check
           git add -- README.md .github/dashboard/history.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: cập nhật tình trạng sáu dự án"

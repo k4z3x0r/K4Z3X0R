@@ -12,8 +12,12 @@ for path, size in [('banner.png', (1280, 305)), ('social.png', (1280, 640))]:
 assert 'https://k4z3x0r.github.io/#' in text and '.github/brand/banner.png' in text
 assert (root / 'ROADMAP.md').is_file()
 intro = text.split('<details>', 1)[0]
-assert all(term in intro for term in ('An ninh mạng', 'DEX', 'ELF64', 'DNS', 'assets/hero-dark.gif'))
+assert all(term in intro for term in ('An ninh mạng', 'DEX', 'ELF64', 'DNS', 'assets/cybersecurity.svg'))
 assert text.count('<!-- dashboard:start -->') == text.count('<!-- dashboard:end -->') == 1
+assert text.startswith('<img src="assets/cybersecurity.svg"')
+assert text.count('<!-- featured:start -->') == text.count('<!-- featured:end -->') == 1
+assert intro.index('<!-- featured:start -->') < intro.index('Đồng bộ lúc') < intro.index('<!-- featured:end -->')
+assert (root / 'assets/cybersecurity.svg').is_file()
 links = re.findall(r'\]\(([^)\s]+)\)', text)
 for link in links:
     url = urlsplit(link)

@@ -3,7 +3,7 @@ name: Real-Time Profile Telemetry
 on:
   schedule:
     # Real-time sync every 15 minutes — rebuilds & commits ONLY when live GitHub telemetry changes
-    - cron: "*/15 * * * *"
+    - cron: "4,19,34,49 * * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -17,17 +17,20 @@ on:
       - ".github/fonts/**"
 
 concurrency:
-  group: realtime-profile-telemetry
-  cancel-in-progress: true
+  group: profile-publish
+  cancel-in-progress: false
 
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     permissions:
       contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
 
       - uses: actions/setup-python@v7
         with:
