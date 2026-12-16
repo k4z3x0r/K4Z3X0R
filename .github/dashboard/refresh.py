@@ -239,7 +239,7 @@ def main():
     history = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     block = section(rows, history, datetime.now(TZ))
     text = replace_block(readme.read_text(encoding="utf-8"), block)
-    history = {key: history[key] for key in sorted(history)[-31:]}
+    history = {key: history[key] for key in sorted(history)[-91:]}
     STATE.write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8", newline="\n")
     readme.write_text(text, encoding="utf-8", newline="\n")
     print(block)
