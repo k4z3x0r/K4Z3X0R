@@ -110,28 +110,29 @@ class DashboardTest(unittest.TestCase):
                      preview=None, issues=0, pulls=0, status="success", alerts=[])
                 for name in d.REPOS]
 
-    def test_published_summary_is_visible_and_refreshable(self):
+    def test_short_profile_and_separate_report(self):
         rows = self.sample_rows()
         rows[0]["preview"] = "v1.1.0-dev.2"
         now = datetime(2026, 12, 17, 3, 41, tzinfo=d.TZ)
-        original = ("Hồ sơ" + d.SUMMARY_START + "cũ" + d.SUMMARY_END
-                    + "Nghiên cứu<details>" + d.START + d.END + "</details>")
+        original = "Hồ sơ<details>" + d.SUMMARY_START + "cũ" + d.SUMMARY_END + "</details>"
+        report = "Thống kê" + d.START + d.END + "Ảnh"
         state = {}
-        first = d.update_readme(original, rows, state, now)
-        visible = first.split("<details>")[0]
-        self.assertIn("24 sao", visible)
-        self.assertIn("102 lượt tải", visible)
-        self.assertIn("03:41 · 17/12/2026", visible)
-        self.assertIn("/tag/v1.1.0-dev.2", visible)
-        self.assertIn("NguyenNgocAnhTu/releases/tag/v1.0.0", visible)
-        self.assertEqual(first, d.update_readme(first, rows, state, now))
+        first, detail = d.update_documents(original, report, rows, state, now)
+        self.assertIn("24 sao", detail)
+        self.assertIn("102 lượt tải", detail)
+        self.assertNotIn("lượt tải", first)
+        self.assertIn("03:41 · 17/12/2026", first)
+        self.assertIn("/tag/v1.1.0-dev.2", first)
+        self.assertIn("NguyenNgocAnhTu/releases/tag/v1.0.0", first)
+        self.assertEqual((first, detail), d.update_documents(first, detail, rows, state, now))
         self.assertEqual(len(state), 1)
         rows[0].update(stable="v1.1.0", preview=None)
-        updated = d.update_readme(first, rows, state, now)
-        self.assertNotIn("dev.2", updated)
-        self.assertIn("Nghiên cứu<details>", updated)
-        self.assertTrue(updated.startswith("Hồ sơ"))
+        updated, table = d.update_documents(first, detail, rows, state, now)
+        self.assertNotIn("dev.2", updated + table)
+        self.assertTrue(updated.startswith("Hồ sơ<details>"))
         self.assertTrue(updated.endswith("</details>"))
+        self.assertTrue(table.startswith("Thống kê"))
+        self.assertTrue(table.endswith("Ảnh"))
 
     def test_reject_incomplete_snapshot_and_bad_boundaries(self):
         rows = self.sample_rows()
@@ -144,8 +145,12 @@ class DashboardTest(unittest.TestCase):
                     d.SUMMARY_START * 2 + d.SUMMARY_END + d.START + d.END):
             hist = {}
             with self.assertRaises(ValueError):
-                d.update_readme(raw, rows, hist, now)
+                d.update_documents(raw, d.START + d.END, rows, hist, now)
             self.assertEqual(hist, {})
+
+        for bad in ("", d.END + d.START, d.START * 2 + d.END, d.SUMMARY_START + d.START + d.END):
+            with self.assertRaises(ValueError):
+                d.update_documents(d.SUMMARY_START + d.SUMMARY_END, bad, rows, {}, now)
 
     def test_safe_release_label(self):
         rows = self.sample_rows()

@@ -46,7 +46,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --check
-          git add -- README.md .github/dashboard/history.json
+          git add -- README.md STATUS.md .github/dashboard/history.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: cập nhật tình trạng sáu dự án"
             git pull --rebase origin main

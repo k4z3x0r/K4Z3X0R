@@ -2,7 +2,7 @@ name: Kiểm tra tài liệu
 on:
   push:
     branches: [main]
-    paths: ['README.md', 'ROADMAP.md', '.github/brand/**', '.github/check_public_docs.py', '.github/workflows/public-docs.yml']
+    paths: ['README.md', 'STATUS.md', 'ROADMAP.md', '.github/brand/**', '.github/check_public_docs.py', '.github/workflows/public-docs.yml']
   pull_request:
   workflow_dispatch:
   schedule:

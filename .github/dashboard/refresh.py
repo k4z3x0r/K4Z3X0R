@@ -184,8 +184,11 @@ def section(rows, history, now):
     previous = max((key for key in history if key < stamp), default=None)
     history[stamp] = {row["name"]: [row["stars"], row["downloads"], row["issues"], row["pulls"],
                                       row.get("bugs", 0), row.get("failures", 0)] for row in rows}
+    stars = sum(row["stars"] for row in rows)
+    downloads = sum(row["downloads"] for row in rows)
     lines = [START, "## Tình trạng dự án", "",
              f"Cập nhật lúc {now:%H:%M ngày %d/%m/%Y} (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)", "",
+             f"**{stars:,} sao** · **{downloads:,} lượt tải** trên {len(rows)} kho", "",
              "| Dự án | CI | Ổn định | Thử nghiệm | Vấn đề | PR | Sao | Lượt tải | Đẩy mã |",
              "| :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |"]
     alerts = []
@@ -229,7 +232,7 @@ def section(rows, history, now):
 
 def replace_block(text, block):
     if text.count(START) != 1 or text.count(END) != 1 or text.index(END) < text.index(START):
-        raise ValueError("Thiếu hoặc trùng mốc bảng trong README")
+        raise ValueError("Thiếu hoặc trùng mốc bảng trong STATUS.md")
     return text.split(START)[0] + block + text.split(END)[1]
 
 
@@ -244,12 +247,8 @@ def featured(rows, now):
         raise ValueError("Thiếu hoặc trùng dữ liệu kho công khai")
     android_row = by_name["kazexor-patches"]
     ios_row = by_name["NguyenNgocAnhTu"]
-    stars = sum(row["stars"] for row in rows)
-    downloads = sum(row["downloads"] for row in rows)
     lines = [
         SUMMARY_START,
-        "### Bản phát hành mới",
-        "",
         f"**Android** · Ổn định {tag_link(android_row['url'], android_row['stable'])}"
         + (f" · Thử nghiệm {tag_link(android_row['url'], android_row['preview'])}"
            if android_row["preview"] else ""),
@@ -258,27 +257,21 @@ def featured(rows, now):
         + (f" · Thử nghiệm {tag_link(ios_row['url'], ios_row['preview'])}"
            if ios_row["preview"] else ""),
         "",
-        f"**{stars:,} sao** · **{downloads:,} lượt tải** trên {len(rows)} kho · "
-        f"[Thống kê](https://k4z3x0r.github.io/#stats)",
-        "",
         f"Đồng bộ lúc **{now:%H:%M · %d/%m/%Y}** (UTC+7) · [Lịch sử tự cập nhật]({WORKFLOW})",
         SUMMARY_END,
     ]
     return "\n".join(lines)
 
 
-def update_readme(original, rows, history, now):
-    # Chỉ thay hai vùng do công cụ quản lý. Không để mất nội dung viết tay.
-    markers = (SUMMARY_START, SUMMARY_END, START, END)
-    if any(original.count(token) != 1 for token in markers):
-        raise ValueError("Thiếu hoặc trùng mốc tự cập nhật")
-    positions = [original.index(token) for token in markers]
-    if positions != sorted(positions):
-        raise ValueError("Sai thứ tự các vùng tự cập nhật")
+def update_documents(readme, status, rows, history, now):
+    for text, start, end in ((readme, SUMMARY_START, SUMMARY_END), (status, START, END)):
+        if text.count(start) != 1 or text.count(end) != 1 or text.index(start) >= text.index(end):
+            raise ValueError("Thiếu, trùng hoặc đảo thứ tự mốc cập nhật")
+    if START in readme or END in readme or SUMMARY_START in status or SUMMARY_END in status:
+        raise ValueError("Mốc tự cập nhật nằm sai tệp")
     summary = featured(rows, now)
-    block = section(rows, history, now)
-    text = original[:positions[0]] + summary + original[positions[1] + len(SUMMARY_END):]
-    return replace_block(text, block)
+    updated = readme.split(SUMMARY_START)[0] + summary + readme.split(SUMMARY_END)[1]
+    return updated, replace_block(status, section(rows, history, now))
 
 
 def same_snapshot(before, after):
@@ -293,13 +286,17 @@ def main():
         rows = list(pool.map(get_repo, REPOS))
     readme = ROOT / "README.md"
     history = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    status = ROOT / "STATUS.md"
     original = readme.read_text(encoding="utf-8")
-    text = update_readme(original, rows, history, datetime.now(TZ))
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and same_snapshot(original, text):
-        text = original
+    report = status.read_text(encoding="utf-8")
+    text, updated = update_documents(original, report, rows, history, datetime.now(TZ))
+    if (os.environ.get("GITHUB_EVENT_NAME") == "schedule" and
+            same_snapshot(original, text) and same_snapshot(report, updated)):
+        text, updated = original, report
     history = {key: history[key] for key in sorted(history)[-91:]}
     STATE.write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8", newline="\n")
     readme.write_text(text, encoding="utf-8", newline="\n")
+    status.write_text(updated, encoding="utf-8", newline="\n")
     print(text.split(SUMMARY_START)[1].split(SUMMARY_END)[0])
 
 

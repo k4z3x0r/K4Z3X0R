@@ -50,6 +50,7 @@ jobs:
               print("ERROR: README.md is empty", file=sys.stderr)
               sys.exit(1)
 
+          readme += "\n" + (root / "STATUS.md").read_text(encoding="utf-8")
           raw_refs = re.findall(r'(?:src|srcset)="([^"]+)"', readme)
           local_refs = sorted({
               ref for ref in raw_refs
@@ -90,7 +91,7 @@ jobs:
           all_assets = {f"assets/{p.name}" for p in (root / "assets").iterdir() if p.is_file()}
           orphans = sorted(all_assets - set(local_refs))
           if orphans:
-              print("ERROR: Orphan assets not referenced in README: " + ", ".join(orphans), file=sys.stderr)
+              print("ERROR: Orphan assets not referenced in README or STATUS: " + ", ".join(orphans), file=sys.stderr)
               sys.exit(1)
 
           print(f"OK: Validated {len(gifs)} animated GIFs, {len(svgs)} SVGs, {len(local_refs)} refs, 0 orphans.")
