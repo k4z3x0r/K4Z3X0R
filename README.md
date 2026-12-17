@@ -11,11 +11,11 @@ Mình làm về an ninh mạng. Mình thích mày mò xem các ứng dụng trê
 <summary>Xem bản cập nhật mới nhất</summary>
 
 <!-- featured:start -->
-**Android** · Ổn định [v1.153.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.153.0) · Thử nghiệm [v1.154.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.154.0-dev.2)
+**Android** · Ổn định [v1.154.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.154.0) · Thử nghiệm [v1.154.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.154.0-dev.4)
 
 **iOS** · Ổn định [v3.2.7-apex](https://github.com/k4z3x0r/NguyenNgocAnhTu/releases/tag/v3.2.7-apex)
 
-Đồng bộ lúc **15:22 · 17/12/2026** (UTC+7) · [Lịch sử tự cập nhật](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
+Đồng bộ lúc **22:22 · 17/12/2026** (UTC+7) · [Lịch sử tự cập nhật](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
 <!-- featured:end -->
 
 [Xem thống kê và lịch sử dự án](STATUS.md)
