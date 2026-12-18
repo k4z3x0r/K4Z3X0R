@@ -5,13 +5,13 @@
 <!-- dashboard:start -->
 ## Tình trạng dự án
 
-Cập nhật lúc 03:29 ngày 19/12/2026 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
+Cập nhật lúc 06:53 ngày 19/12/2026 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
 
-**252 sao** · **271,385 lượt tải** trên 6 kho
+**253 sao** · **274,099 lượt tải** trên 6 kho
 
 | Dự án | CI | Ổn định | Thử nghiệm | Vấn đề | PR | Sao | Lượt tải | Đẩy mã |
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| [Android](https://github.com/k4z3x0r/kazexor-patches) | [✅ Đạt](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50327665564) | [v1.159.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.0) | [v1.159.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.0-dev.2) | [52](https://github.com/k4z3x0r/kazexor-patches/issues) | [1](https://github.com/k4z3x0r/kazexor-patches/pulls) | 108 (+1) | 269,899 (+4,749) | 19/12 |
+| [Android](https://github.com/k4z3x0r/kazexor-patches) | [✅ Đạt](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50400342485) | [v1.159.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.0) | [v1.159.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.0-dev.2) | [52](https://github.com/k4z3x0r/kazexor-patches/issues) | [1](https://github.com/k4z3x0r/kazexor-patches/pulls) | 109 (+2) | 272,613 (+7,463) | 19/12 |
 | [iOS](https://github.com/k4z3x0r/NguyenNgocAnhTu) | [✅ Đạt](https://github.com/k4z3x0r/NguyenNgocAnhTu/actions/runs/50172468210) | [v3.2.7-apex](https://github.com/k4z3x0r/NguyenNgocAnhTu/releases/tag/v3.2.7-apex) | — | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/issues) | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/pulls) | 83 (+1) | 1,486 (+8) | 18/12 |
 | [GDrive](https://github.com/k4z3x0r/GDrive_Turbo_Copy) | [✅ Đạt](https://github.com/k4z3x0r/GDrive_Turbo_Copy/actions/runs/49877474586) | [v2.5.0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/releases/tag/v2.5.0) | — | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/issues) | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/pulls) | 26 | 0 | 17/12 |
 | [VMware](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom) | [✅ Đạt](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/actions/runs/49877486309) | [v1.0.0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/releases/tag/v1.0.0) | — | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/issues) | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/pulls) | 11 | 0 | 17/12 |
@@ -21,12 +21,12 @@ Cập nhật lúc 03:29 ngày 19/12/2026 (UTC+7) · [Lịch sử kiểm tra](htt
 CI hiển thị lần chạy gần nhất trên nhánh chính. Chỉ hiện bản thử nghiệm phát hành sau bản ổn định. Lượt tải tính theo tệp đính kèm các bản phát hành công khai.
 Số trong ngoặc là thay đổi so với 2026-12-18.
 
-**20 vấn đề đang mở có nhãn `bug`** · 1 PR đang mở · 1 lượt kiểm tra thất bại ở lần có kết luận gần nhất theo quy trình và nhánh.
+**20 vấn đề đang mở có nhãn `bug`** · 1 PR đang mở · 3 lượt kiểm tra thất bại ở lần có kết luận gần nhất theo quy trình và nhánh.
 
 **Tăng trưởng qua 5 lần ghi nhận từ 2026-12-15 đến 2026-12-19**
 
-- Sao `▁▂▅██` 221 → 252 (+31)
-- Lượt tải `▁▃▅██` 198,493 → 271,385 (+72,892)
+- Sao `▁▂▅▇█` 221 → 253 (+32)
+- Lượt tải `▁▂▅▇█` 198,493 → 274,099 (+75,606)
 
 **Các bản phát hành gần đây**
 
@@ -39,8 +39,10 @@ Số trong ngoặc là thay đổi so với 2026-12-18.
 
 **Cần kiểm tra**
 
-- [Android · PR #333 · CodeQL chưa có kết quả · edf1cfd5](https://github.com/k4z3x0r/kazexor-patches/pull/333/checks)
-- [Android · main · Release](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50327665350)
+- [Android · main · Release](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50400342618)
+- [Android · dev · CI](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50411724279)
+- [Android · dev · Release](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50411718042)
+- [Android · chưa xác minh được gói main](https://github.com/k4z3x0r/kazexor-patches/actions/workflows/release.yml)
 <!-- dashboard:end -->
 
 ## Tìm hiểu thêm
