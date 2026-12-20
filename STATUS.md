@@ -5,13 +5,13 @@
 <!-- dashboard:start -->
 ## Tình trạng dự án
 
-Cập nhật lúc 05:59 ngày 20/12/2026 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
+Cập nhật lúc 08:52 ngày 20/12/2026 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
 
-**255 sao** · **290,658 lượt tải** trên 6 kho
+**256 sao** · **292,009 lượt tải** trên 6 kho
 
 | Dự án | CI | Ổn định | Thử nghiệm | Vấn đề | PR | Sao | Lượt tải | Đẩy mã |
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| [Android](https://github.com/k4z3x0r/kazexor-patches) | [✅ Đạt](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50400342485) | [v1.159.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.0) | [v1.159.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.1-dev.2) | [15](https://github.com/k4z3x0r/kazexor-patches/issues) | [4](https://github.com/k4z3x0r/kazexor-patches/pulls) | 111 | 289,168 (+4,675) | 20/12 |
+| [Android](https://github.com/k4z3x0r/kazexor-patches) | [✅ Đạt](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50400342485) | [v1.159.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.0) | [v1.159.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.1-dev.2) | [15](https://github.com/k4z3x0r/kazexor-patches/issues) | [4](https://github.com/k4z3x0r/kazexor-patches/pulls) | 112 (+1) | 290,519 (+6,026) | 20/12 |
 | [iOS](https://github.com/k4z3x0r/NguyenNgocAnhTu) | [✅ Đạt](https://github.com/k4z3x0r/NguyenNgocAnhTu/actions/runs/50172468210) | [v3.2.7-apex](https://github.com/k4z3x0r/NguyenNgocAnhTu/releases/tag/v3.2.7-apex) | — | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/issues) | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/pulls) | 83 | 1,490 (+2) | 18/12 |
 | [GDrive](https://github.com/k4z3x0r/GDrive_Turbo_Copy) | [✅ Đạt](https://github.com/k4z3x0r/GDrive_Turbo_Copy/actions/runs/49877474586) | [v2.5.0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/releases/tag/v2.5.0) | — | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/issues) | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/pulls) | 26 | 0 | 17/12 |
 | [VMware](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom) | [✅ Đạt](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/actions/runs/49877486309) | [v1.0.0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/releases/tag/v1.0.0) | — | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/issues) | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/pulls) | 11 | 0 | 17/12 |
@@ -25,8 +25,8 @@ Số trong ngoặc là thay đổi so với 2026-12-19.
 
 **Tăng trưởng qua 6 lần ghi nhận từ 2026-12-15 đến 2026-12-20**
 
-- Sao `▁▂▅▇██` 221 → 255 (+34)
-- Lượt tải `▁▂▄▆██` 198,493 → 290,658 (+92,165)
+- Sao `▁▂▅▇██` 221 → 256 (+35)
+- Lượt tải `▁▂▄▆██` 198,493 → 292,009 (+93,516)
 
 **Các bản phát hành gần đây**
 
