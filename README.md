@@ -19,11 +19,11 @@ Mình còn đang học, có gì làm chưa ổn thì chỉ mình với nha :D
 <summary>Xem bản cập nhật mới nhất</summary>
 
 <!-- featured:start -->
-**Android** · Ổn định [v1.160.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0) · Thử nghiệm [v1.160.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.1-dev.2)
+**Android** · Ổn định [v1.162.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.162.0) · Thử nghiệm [v1.163.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.163.0-dev.1)
 
 **iOS** · Ổn định [v3.2.7-apex](https://github.com/k4z3x0r/NguyenNgocAnhTu/releases/tag/v3.2.7-apex)
 
-Đồng bộ lúc **08:20 · 23/12/2026** (UTC+7) · [Lịch sử tự cập nhật](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
+Đồng bộ lúc **14:50 · 23/12/2026** (UTC+7) · [Lịch sử tự cập nhật](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
 <!-- featured:end -->
 
 [Xem thống kê và lịch sử dự án](STATUS.md)
