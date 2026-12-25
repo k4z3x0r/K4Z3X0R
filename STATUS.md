@@ -5,41 +5,41 @@
 <!-- dashboard:start -->
 ## Tình trạng dự án
 
-Cập nhật lúc 23:31 ngày 25/12/2026 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
+Cập nhật lúc 04:36 ngày 26/12/2026 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
 
-**268 sao** · **390,899 lượt tải** trên 6 kho
+**269 sao** · **396,736 lượt tải** trên 6 kho
 
 | Dự án | CI | Ổn định | Thử nghiệm | Vấn đề | PR | Sao | Lượt tải | Đẩy mã |
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| [Android](https://github.com/k4z3x0r/kazexor-patches) | [✅ Đạt](https://github.com/k4z3x0r/kazexor-patches/actions/runs/51667103995) | [v1.163.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.163.0) | [v1.164.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.164.0-dev.8) | [28](https://github.com/k4z3x0r/kazexor-patches/issues) | [1](https://github.com/k4z3x0r/kazexor-patches/pulls) | 120 (+1) | 389,367 (+24,627) | 25/12 |
-| [iOS](https://github.com/k4z3x0r/NguyenNgocAnhTu) | [✅ Đạt](https://github.com/k4z3x0r/NguyenNgocAnhTu/actions/runs/50671449003) | [v3.2.7-apex](https://github.com/k4z3x0r/NguyenNgocAnhTu/releases/tag/v3.2.7-apex) | — | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/issues) | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/pulls) | 87 (+2) | 1,532 (+5) | 21/12 |
+| [Android](https://github.com/k4z3x0r/kazexor-patches) | [✅ Đạt](https://github.com/k4z3x0r/kazexor-patches/actions/runs/51667103995) | [v1.163.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.163.0) | [v1.164.0-dev.22](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.164.0-dev.22) | [27](https://github.com/k4z3x0r/kazexor-patches/issues) | [2](https://github.com/k4z3x0r/kazexor-patches/pulls) | 121 (+1) | 395,204 (+5,837) | 26/12 |
+| [iOS](https://github.com/k4z3x0r/NguyenNgocAnhTu) | [✅ Đạt](https://github.com/k4z3x0r/NguyenNgocAnhTu/actions/runs/50671449003) | [v3.2.7-apex](https://github.com/k4z3x0r/NguyenNgocAnhTu/releases/tag/v3.2.7-apex) | — | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/issues) | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/pulls) | 87 | 1,532 | 21/12 |
 | [GDrive](https://github.com/k4z3x0r/GDrive_Turbo_Copy) | [✅ Đạt](https://github.com/k4z3x0r/GDrive_Turbo_Copy/actions/runs/50700688229) | [v2.5.0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/releases/tag/v2.5.0) | — | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/issues) | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/pulls) | 26 | 0 | 17/12 |
 | [VMware](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom) | [✅ Đạt](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/actions/runs/50702374748) | [v1.0.0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/releases/tag/v1.0.0) | — | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/issues) | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/pulls) | 11 | 0 | 17/12 |
 | [WebFilm](https://github.com/k4z3x0r/bypass-webfilm) | [✅ Đạt](https://github.com/k4z3x0r/bypass-webfilm/actions/runs/50702832056) | [v5.0.0](https://github.com/k4z3x0r/bypass-webfilm/releases/tag/v5.0.0) | — | [0](https://github.com/k4z3x0r/bypass-webfilm/issues) | [0](https://github.com/k4z3x0r/bypass-webfilm/pulls) | 20 | 0 | 17/12 |
-| [Hồ sơ](https://github.com/k4z3x0r/K4Z3X0R) | [✅ Đạt](https://github.com/k4z3x0r/K4Z3X0R/actions/runs/50701399440) | — | — | [0](https://github.com/k4z3x0r/K4Z3X0R/issues) | [0](https://github.com/k4z3x0r/K4Z3X0R/pulls) | 4 | 0 | 25/12 |
+| [Hồ sơ](https://github.com/k4z3x0r/K4Z3X0R) | [✅ Đạt](https://github.com/k4z3x0r/K4Z3X0R/actions/runs/50701399440) | — | — | [0](https://github.com/k4z3x0r/K4Z3X0R/issues) | [0](https://github.com/k4z3x0r/K4Z3X0R/pulls) | 4 | 0 | 26/12 |
 
 CI hiển thị lần chạy gần nhất trên nhánh chính. Chỉ hiện bản thử nghiệm phát hành sau bản ổn định. Lượt tải tính theo tệp đính kèm các bản phát hành công khai.
-Số trong ngoặc là thay đổi so với 2026-12-24.
+Số trong ngoặc là thay đổi so với 2026-12-25.
 
-**7 vấn đề đang mở có nhãn `bug`** · 1 PR đang mở · 0 lượt kiểm tra thất bại ở lần có kết luận gần nhất theo quy trình và nhánh.
+**7 vấn đề đang mở có nhãn `bug`** · 2 PR đang mở · 0 lượt kiểm tra thất bại ở lần có kết luận gần nhất theo quy trình và nhánh.
 
-**Tăng trưởng qua 11 lần ghi nhận từ 2026-12-15 đến 2026-12-25**
+**Tăng trưởng qua 12 lần ghi nhận từ 2026-12-15 đến 2026-12-26**
 
-- Sao `▁▂▄▅▆▆▆▇▇██` 221 → 268 (+47)
-- Lượt tải `▁▂▃▃▄▅▅▆▆▇█` 198,493 → 390,899 (+192,406)
+- Sao `▁▂▄▅▆▆▆▇▇▇██` 221 → 269 (+48)
+- Lượt tải `▁▂▃▃▄▅▅▆▆▇██` 198,493 → 396,736 (+198,243)
 
 **Các bản phát hành gần đây**
 
-- 25/12/2026 · Android · [v1.164.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.164.0-dev.8) · thử nghiệm
-- 25/12/2026 · Android · [v1.164.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.164.0-dev.7) · thử nghiệm
-- 25/12/2026 · Android · [v1.164.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.164.0-dev.6) · thử nghiệm
+- 26/12/2026 · Android · [v1.164.0-dev.22](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.164.0-dev.22) · thử nghiệm
+- 26/12/2026 · Android · [v1.164.0-dev.21](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.164.0-dev.21) · thử nghiệm
+- 26/12/2026 · Android · [v1.164.0-dev.20](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.164.0-dev.20) · thử nghiệm
 - 15/12/2026 · iOS · [v3.2.7-apex](https://github.com/k4z3x0r/NguyenNgocAnhTu/releases/tag/v3.2.7-apex) · ổn định
 - 04/12/2026 · VMware · [v1.0.0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/releases/tag/v1.0.0) · ổn định
 - 04/12/2026 · WebFilm · [v5.0.0](https://github.com/k4z3x0r/bypass-webfilm/releases/tag/v5.0.0) · ổn định
 
 **Cần kiểm tra**
 
-- [Android · PR #407 · CodeQL chưa có kết quả · bb249767](https://github.com/k4z3x0r/kazexor-patches/pull/407/checks)
+- [Android · PR #407 · CodeQL chưa có kết quả · 24dc4f37](https://github.com/k4z3x0r/kazexor-patches/pull/407/checks)
 <!-- dashboard:end -->
 
 ## Tìm hiểu thêm
