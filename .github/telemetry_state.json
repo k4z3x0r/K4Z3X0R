@@ -1,17 +1,17 @@
 {
-  "state_hash": "6ac0ea2c7533802a",
+  "state_hash": "d9d2028aea1a81a7",
   "metrics": {
     "total_contributions": 3370,
     "total_commits": 2322,
     "total_prs": 94,
-    "total_stars": 288,
+    "total_stars": 289,
     "total_forks": 60,
     "followers": 99,
     "active_days": 213,
     "best_streak": 143,
     "latest_repo": "kazexor-patches",
-    "latest_sha": "1fec1bc",
-    "latest_push_iso": "2026-12-30T15:37:12Z",
+    "latest_sha": "d1ee1ee",
+    "latest_push_iso": "2026-12-30T20:52:44Z",
     "latest_rel_tag": "v1.167.0",
     "repos": {
       "NguyenNgocAnhTu": {
@@ -21,10 +21,10 @@
         "sha": "b026b57"
       },
       "kazexor-patches": {
-        "stars": 133,
+        "stars": 134,
         "forks": 15,
         "release": "v1.167.0",
-        "sha": "1fec1bc",
+        "sha": "d1ee1ee",
         "patches": 833,
         "apps": 12
       },
@@ -50,19 +50,19 @@
     "languages": [
       [
         "Java",
-        69.3
-      ],
-      [
-        "JavaScript",
-        13.0
+        70.7
       ],
       [
         "Kotlin",
-        11.7
+        14.4
+      ],
+      [
+        "JavaScript",
+        10.1
       ],
       [
         "Python",
-        6.1
+        4.7
       ]
     ]
   }
