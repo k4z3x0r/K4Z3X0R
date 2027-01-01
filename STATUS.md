@@ -5,14 +5,14 @@
 <!-- dashboard:start -->
 ## Tình trạng dự án
 
-Cập nhật lúc 13:43 ngày 01/01/2027 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
+Cập nhật lúc 22:47 ngày 01/01/2027 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
 
-**291 sao** · **530,306 lượt tải** trên 6 kho
+**293 sao** · **540,301 lượt tải** trên 6 kho
 
 | Dự án | CI | Ổn định | Thử nghiệm | Vấn đề | PR | Sao | Lượt tải | Đẩy mã |
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| [Android](https://github.com/k4z3x0r/kazexor-patches) | [✅ Đạt](https://github.com/k4z3x0r/kazexor-patches/actions/runs/53030106884) | [v1.167.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.167.1) | — | [51](https://github.com/k4z3x0r/kazexor-patches/issues) | [5](https://github.com/k4z3x0r/kazexor-patches/pulls) | 137 (+3) | 528,739 (+18,938) | 01/01 |
-| [iOS](https://github.com/k4z3x0r/NguyenNgocAnhTu) | [✅ Đạt](https://github.com/k4z3x0r/NguyenNgocAnhTu/actions/runs/50671449003) | [v3.2.7-apex](https://github.com/k4z3x0r/NguyenNgocAnhTu/releases/tag/v3.2.7-apex) | — | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/issues) | [1](https://github.com/k4z3x0r/NguyenNgocAnhTu/pulls) | 93 | 1,567 (+4) | 27/12 |
+| [Android](https://github.com/k4z3x0r/kazexor-patches) | [✅ Đạt](https://github.com/k4z3x0r/kazexor-patches/actions/runs/53133790877) | [v1.168.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.168.0) | — | [49](https://github.com/k4z3x0r/kazexor-patches/issues) | [1](https://github.com/k4z3x0r/kazexor-patches/pulls) | 137 (+3) | 538,732 (+28,931) | 01/01 |
+| [iOS](https://github.com/k4z3x0r/NguyenNgocAnhTu) | [✅ Đạt](https://github.com/k4z3x0r/NguyenNgocAnhTu/actions/runs/50671449003) | [v3.2.7-apex](https://github.com/k4z3x0r/NguyenNgocAnhTu/releases/tag/v3.2.7-apex) | — | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/issues) | [1](https://github.com/k4z3x0r/NguyenNgocAnhTu/pulls) | 95 (+2) | 1,569 (+6) | 27/12 |
 | [GDrive](https://github.com/k4z3x0r/GDrive_Turbo_Copy) | [✅ Đạt](https://github.com/k4z3x0r/GDrive_Turbo_Copy/actions/runs/52200511098) | [v2.5.0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/releases/tag/v2.5.0) | — | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/issues) | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/pulls) | 26 | 0 | 17/12 |
 | [VMware](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom) | [✅ Đạt](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/actions/runs/52203435888) | [v1.0.0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/releases/tag/v1.0.0) | — | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/issues) | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/pulls) | 11 | 0 | 17/12 |
 | [WebFilm](https://github.com/k4z3x0r/bypass-webfilm) | [✅ Đạt](https://github.com/k4z3x0r/bypass-webfilm/actions/runs/52204154562) | [v5.0.0](https://github.com/k4z3x0r/bypass-webfilm/releases/tag/v5.0.0) | — | [0](https://github.com/k4z3x0r/bypass-webfilm/issues) | [0](https://github.com/k4z3x0r/bypass-webfilm/pulls) | 20 | 0 | 17/12 |
@@ -21,32 +21,27 @@ Cập nhật lúc 13:43 ngày 01/01/2027 (UTC+7) · [Lịch sử kiểm tra](htt
 CI hiển thị lần chạy gần nhất trên nhánh chính. Chỉ hiện bản thử nghiệm phát hành sau bản ổn định. Lượt tải tính theo tệp đính kèm các bản phát hành công khai.
 Số trong ngoặc là thay đổi so với 2026-12-31.
 
-**17 vấn đề đang mở có nhãn `bug`** · 6 PR đang mở · 4 lượt kiểm tra thất bại ở lần có kết luận gần nhất theo quy trình và nhánh.
+**18 vấn đề đang mở có nhãn `bug`** · 2 PR đang mở · 3 lượt kiểm tra thất bại ở lần có kết luận gần nhất theo quy trình và nhánh.
 
 **Tăng trưởng qua 14 lần ghi nhận từ 2026-12-19 đến 2027-01-01**
 
-- Sao `▁▁▁▂▃▃▄▄▅▆▇▇▇█` 255 → 291 (+36)
-- Lượt tải `▁▁▂▂▃▃▄▅▅▆▆▇▇█` 285,981 → 530,306 (+244,325)
+- Sao `▁▁▁▂▃▃▃▄▅▆▇▇▇█` 255 → 293 (+38)
+- Lượt tải `▁▁▂▂▃▃▄▅▅▆▆▇▇█` 285,981 → 540,301 (+254,320)
 
 **Các bản phát hành gần đây**
 
+- 01/01/2027 · Android · [v1.168.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.168.0) · ổn định
+- 01/01/2027 · Android · [v1.168.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.168.0-dev.1) · thử nghiệm
 - 01/01/2027 · Android · [v1.167.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.167.1) · ổn định
-- 01/01/2027 · Android · [v1.167.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.167.1-dev.2) · thử nghiệm
-- 31/12/2026 · Android · [v1.167.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.167.1-dev.1) · thử nghiệm
 - 15/12/2026 · iOS · [v3.2.7-apex](https://github.com/k4z3x0r/NguyenNgocAnhTu/releases/tag/v3.2.7-apex) · ổn định
 - 04/12/2026 · VMware · [v1.0.0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/releases/tag/v1.0.0) · ổn định
 - 04/12/2026 · WebFilm · [v5.0.0](https://github.com/k4z3x0r/bypass-webfilm/releases/tag/v5.0.0) · ổn định
 
 **Cần kiểm tra**
 
-- [Android · PR #428 · CodeQL chưa có kết quả · 2c65cb3f](https://github.com/k4z3x0r/kazexor-patches/pull/428/checks)
-- [Android · PR #427 · CodeQL chưa có kết quả · 41c4fe90](https://github.com/k4z3x0r/kazexor-patches/pull/427/checks)
-- [Android · PR #425 · CodeQL chưa có kết quả · 2def3d95](https://github.com/k4z3x0r/kazexor-patches/pull/425/checks)
-- [Android · PR #424 · CodeQL chưa có kết quả · bedb00ed](https://github.com/k4z3x0r/kazexor-patches/pull/424/checks)
-- [Android · main · Release](https://github.com/k4z3x0r/kazexor-patches/actions/runs/53030106845)
-- [Android · dev · Kiểm tra tài liệu](https://github.com/k4z3x0r/kazexor-patches/actions/runs/53029574596)
-- [Android · dev · CodeQL](https://github.com/k4z3x0r/kazexor-patches/actions/runs/53029574578)
-- [Android · dev · CI](https://github.com/k4z3x0r/kazexor-patches/actions/runs/53029574606)
+- [Android · main · Release](https://github.com/k4z3x0r/kazexor-patches/actions/runs/53133790834)
+- [Android · dev · CI](https://github.com/k4z3x0r/kazexor-patches/actions/runs/53141163691)
+- [Android · dev · Release](https://github.com/k4z3x0r/kazexor-patches/actions/runs/53141163676)
 <!-- dashboard:end -->
 
 ## Tìm hiểu thêm
