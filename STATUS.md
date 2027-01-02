@@ -5,13 +5,13 @@
 <!-- dashboard:start -->
 ## Tình trạng dự án
 
-Cập nhật lúc 05:14 ngày 02/01/2027 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
+Cập nhật lúc 09:55 ngày 02/01/2027 (UTC+7) · [Lịch sử kiểm tra](https://github.com/k4z3x0r/K4Z3X0R/actions/workflows/dashboard.yml)
 
-**294 sao** · **548,807 lượt tải** trên 6 kho
+**294 sao** · **553,488 lượt tải** trên 6 kho
 
 | Dự án | CI | Ổn định | Thử nghiệm | Vấn đề | PR | Sao | Lượt tải | Đẩy mã |
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| [Android](https://github.com/k4z3x0r/kazexor-patches) | [✅ Đạt](https://github.com/k4z3x0r/kazexor-patches/actions/runs/53182618882) | [v1.169.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.169.0) | — | [49](https://github.com/k4z3x0r/kazexor-patches/issues) | [0](https://github.com/k4z3x0r/kazexor-patches/pulls) | 138 (+1) | 547,233 (+8,501) | 02/01 |
+| [Android](https://github.com/k4z3x0r/kazexor-patches) | [✅ Đạt](https://github.com/k4z3x0r/kazexor-patches/actions/runs/53182618882) | [v1.169.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.169.0) | — | [49](https://github.com/k4z3x0r/kazexor-patches/issues) | [0](https://github.com/k4z3x0r/kazexor-patches/pulls) | 138 (+1) | 551,914 (+13,182) | 02/01 |
 | [iOS](https://github.com/k4z3x0r/NguyenNgocAnhTu) | [✅ Đạt](https://github.com/k4z3x0r/NguyenNgocAnhTu/actions/runs/50671449003) | [v3.2.7-apex](https://github.com/k4z3x0r/NguyenNgocAnhTu/releases/tag/v3.2.7-apex) | — | [0](https://github.com/k4z3x0r/NguyenNgocAnhTu/issues) | [1](https://github.com/k4z3x0r/NguyenNgocAnhTu/pulls) | 95 | 1,574 (+5) | 27/12 |
 | [GDrive](https://github.com/k4z3x0r/GDrive_Turbo_Copy) | [✅ Đạt](https://github.com/k4z3x0r/GDrive_Turbo_Copy/actions/runs/52200511098) | [v2.5.0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/releases/tag/v2.5.0) | — | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/issues) | [0](https://github.com/k4z3x0r/GDrive_Turbo_Copy/pulls) | 26 | 0 | 17/12 |
 | [VMware](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom) | [✅ Đạt](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/actions/runs/52203435888) | [v1.0.0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/releases/tag/v1.0.0) | — | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/issues) | [0](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/pulls) | 11 | 0 | 17/12 |
@@ -26,7 +26,7 @@ Số trong ngoặc là thay đổi so với 2027-01-01.
 **Tăng trưởng qua 14 lần ghi nhận từ 2026-12-20 đến 2027-01-02**
 
 - Sao `▁▁▂▂▃▃▄▅▅▆▇▇██` 257 → 294 (+37)
-- Lượt tải `▁▁▂▂▃▄▄▅▅▆▆▇██` 302,031 → 548,807 (+246,776)
+- Lượt tải `▁▁▂▂▃▃▄▅▅▆▆▇██` 302,031 → 553,488 (+251,457)
 
 **Các bản phát hành gần đây**
 
